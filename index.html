@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     
     <meta name="robots" content="noindex, follow">
-    <title>STAR CITIZEN BLUEPRINT FINDER: MISSION &amp; CONTRACTS REWARD GUIDE</title>
+    <title>Star Citizen Blueprint Finder | Mission Contract Rewards</title>
     <style>
         /* ── Fonts ──────────────────────────────────────────────────────── */
         @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
@@ -16,23 +16,29 @@
             --bg-card:      #0c0f14;
             --border:       #172030;
             --text-main:    #e0eaf5;
-            --text-muted:   #5a7a94;
+            --text-muted:   #7f9bb3;
             --accent:       #00e5a0;
             --theme:        #60a0ff;
             --gold:         #ff9500;
             --success:      #00e5a0;
-            --warning:      #ef4444;
+            --warning:      #f15757;
             --weapon-color: #60a0ff;
             --armor-color:  #a78bfa;
             --ammo-color:   #ff9500;
             --component-color: #00e5a0;
             --stanton-color: #60a0ff;
-            --pyro-color:    #ef4444;
+            --pyro-color:    #f15757;
             --nyx-color:     #a78bfa;
 
             --mono:    'Share Tech Mono', monospace;
             --heading: 'Orbitron', sans-serif;
             --ui:      'Rajdhani', system-ui, sans-serif;
+            --fs-2xs:  0.75rem;
+            --fs-xs:   0.8125rem;
+            --fs-sm:   0.875rem;
+            --fs-md:   0.9375rem;
+            --fs-body: 1rem;
+            --fs-read: 1rem;
         }
 
         /* ── Reset & Base ───────────────────────────────────────────────── */
@@ -129,7 +135,7 @@
         /* HUD sync — optional, hidden unless the SDK actually loaded */
         #hudSync {
             display: flex; align-items: center; gap: 8px;
-            margin-top: 6px; font-size: 12px; flex-wrap: wrap;
+            margin-top: 6px; font-size: var(--fs-xs); flex-wrap: wrap;
         }
         #hudSyncBtn {
             background: rgba(0,229,160,.12); color: #00e5a0;
@@ -141,7 +147,7 @@
         #hudSyncState.err { color: #d08a3a; }
         #statusIndicator {
             font-family: var(--mono);
-            font-size: 0.9rem;
+            font-size: var(--fs-sm);
             color: var(--theme);
             margin: 0;
         }
@@ -158,11 +164,11 @@
             flex-shrink: 0;
         }
         .header-sub-text { display: flex; flex-direction: column; gap: 2px; text-align: left; }
-        .header-sub-title { color: var(--text-main); font-size: 0.95rem; font-weight: 700; margin: 0; letter-spacing: 0.2px; }
-        .header-sub-desc { color: var(--text-muted); font-size: 0.75rem; margin: 0; }
+        .header-sub-title { color: var(--text-main); font-size: var(--fs-body); font-weight: 700; margin: 0; letter-spacing: 0.2px; }
+        .header-sub-desc { color: var(--text-muted); font-size: var(--fs-sm); margin: 0; }
 
-        .sub-action-btn { display: inline-flex; align-items: center; background: linear-gradient(180deg, #ff0000 0%, #cc0000 100%); color: #ffffff; text-decoration: none; padding: 8px 18px; border-radius: 6px; font-weight: 800; font-size: 0.9rem; letter-spacing: 0.5px; box-shadow: 0 4px 0 #990000, 0 5px 10px rgba(0, 0, 0, 0.3); transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease; white-space: nowrap; }
-        .sub-action-btn:hover { background: linear-gradient(180deg, #ff1a1a 0%, #e60000 100%); }
+        .sub-action-btn { display: inline-flex; align-items: center; background: linear-gradient(180deg, #ed0000 0%, #cc0000 100%); color: #ffffff; text-decoration: none; padding: 8px 18px; border-radius: 6px; font-weight: 800; font-size: var(--fs-body); letter-spacing: 0.5px; box-shadow: 0 4px 0 #990000, 0 5px 10px rgba(0, 0, 0, 0.3); transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease; white-space: nowrap; }
+        .sub-action-btn:hover { background: linear-gradient(180deg, #e60000 0%, #b80000 100%); }
         .sub-action-btn:active { transform: translateY(4px); box-shadow: 0 0 0 #990000, 0 2px 5px rgba(0, 0, 0, 0.3); }
         .sub-action-logo { width: 20px; height: 20px; border-radius: 50%; margin-right: 8px; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 0 5px rgba(0, 0, 0, 0.2); }
 
@@ -183,7 +189,7 @@
             color: var(--text-main);
             padding: 10px;
             font-family: var(--ui);
-            font-size: 0.9rem;
+            font-size: var(--fs-body);
             outline: none;
             transition: border-color 0.2s;
         }
@@ -229,7 +235,7 @@
             border: 1px solid var(--border);
             border-radius: 4px;
             cursor: pointer;
-            font-size: 0.85rem;
+            font-size: var(--fs-md);
             font-weight: 600;
             letter-spacing: 0.05em;
             text-transform: uppercase;
@@ -247,7 +253,7 @@
         }
 
         .filter-label {
-            font-size: 0.75rem;
+            font-size: var(--fs-sm);
             color: var(--text-muted);
             font-weight: 600;
             text-transform: uppercase;
@@ -260,7 +266,7 @@
             border: 2px solid var(--border);
             border-radius: 4px;
             cursor: pointer;
-            font-size: 0.8rem;
+            font-size: var(--fs-sm);
             font-weight: 700;
             letter-spacing: 0.05em;
             transition: all 0.2s;
@@ -336,7 +342,7 @@
         /* ── Tag ────────────────────────────────────────────────────────── */
         .tag {
             font-family: var(--mono);
-            font-size: 0.68rem;
+            font-size: var(--fs-xs);
             padding: 3px 8px;
             border-radius: 4px;
             background: rgba(255,255,255,0.05);
@@ -362,7 +368,7 @@
         }
         .card-name {
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: var(--fs-body);
             line-height: 1.3;
             flex: 1;
         }
@@ -372,7 +378,7 @@
             justify-content: space-between;
             align-items: center;
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: var(--fs-body);
             color: var(--armor-color);
             flex-shrink: 0;
             margin-bottom: 0;
@@ -386,7 +392,7 @@
         }
 
         .armor-note {
-            font-size: 0.7rem;
+            font-size: var(--fs-xs);
             color: var(--theme);
             margin-top: 8px;
             margin-bottom: 0;
@@ -408,7 +414,7 @@
             border: 1px solid var(--border);
             border-radius: 6px;
             padding: 10px 8px;
-            font-size: 0.78rem;
+            font-size: var(--fs-sm);
             font-weight: 500;
             text-align: center;
             transition: all 0.15s ease;
@@ -448,7 +454,7 @@
 
         .mission-header {
             font-family: var(--heading);
-            font-size: 0.8rem;
+            font-size: var(--fs-sm);
             font-weight: 700;
             color: var(--text-muted);
             text-transform: uppercase;
@@ -502,7 +508,7 @@
 
         .mission-type-tag {
             font-family: var(--mono);
-            font-size: 0.65rem;
+            font-size: var(--fs-sm);
             font-weight: 700;
             color: var(--text-muted);
             text-transform: uppercase;
@@ -511,12 +517,12 @@
             flex-shrink: 0;
         }
         .mission-type-sep {
-            font-size: 0.6rem;
-            color: var(--border);
+            font-size: var(--fs-2xs);
+            color: var(--text-muted);
             flex-shrink: 0;
         }
         .mission-faction-tag {
-            font-size: 0.65rem;
+            font-size: var(--fs-sm);
             font-weight: 600;
             color: var(--theme);
             letter-spacing: 0.02em;
@@ -534,7 +540,7 @@
 
         .mission-system-badge {
             font-family: var(--mono);
-            font-size: 0.6rem;
+            font-size: var(--fs-2xs);
             font-weight: 700;
             padding: 2px 6px;
             border-radius: 3px;
@@ -561,7 +567,7 @@
 
         .mission-badge {
             font-family: var(--mono);
-            font-size: 0.6rem;
+            font-size: var(--fs-2xs);
             font-weight: 700;
             padding: 2px 6px;
             border-radius: 3px;
@@ -574,7 +580,7 @@
         .badge-unverified { background: rgba(239,68,68,0.15);  color: var(--warning); border: 1px solid rgba(239,68,68,0.35); }
 
         .mission-title-text {
-            font-size: 0.85rem;
+            font-size: var(--fs-md);
             color: var(--text-main);
             line-height: 1.3;
         }
@@ -583,7 +589,7 @@
         .expand-btn {
             flex-shrink: 0;
             text-align: center;
-            font-size: 0.75rem;
+            font-size: var(--fs-sm);
             font-weight: 700;
             color: var(--theme);
             text-transform: uppercase;
@@ -643,7 +649,7 @@
 
         .modal-body { overflow-y: auto; padding-right: 10px; }
         .modal-body .mission-list li { margin-bottom: 10px; padding: 9px 12px; }
-        .modal-body .mission-title-text { font-size: 0.95rem; }
+        .modal-body .mission-title-text { font-size: var(--fs-body); }
         .modal-body .mission-header { display: none; }
 
         /* ── Advisory box ───────────────────────────────────────────────── */
@@ -653,14 +659,14 @@
             border-left: 4px solid var(--accent);
             border-radius: 8px;
             padding: 14px 18px;
-            font-size: 0.85rem;
+            font-size: var(--fs-read);
             color: var(--text-muted);
             line-height: 1.6;
         }
         .advisory-box span {
             font-family: var(--heading);
             display: block;
-            font-size: 0.75rem;
+            font-size: var(--fs-sm);
             font-weight: 700;
             color: var(--accent);
             text-transform: uppercase;
@@ -679,7 +685,7 @@
 
         .legend-title {
             font-family: var(--heading);
-            font-size: 0.75rem;
+            font-size: var(--fs-sm);
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.07em;
@@ -713,21 +719,21 @@
         }
 
         .legend-text strong {
-            font-size: 0.8rem;
+            font-size: var(--fs-sm);
             color: var(--text-main);
             line-height: 1.2;
             font-weight: 600;
         }
 
         .legend-text span {
-            font-size: 0.72rem;
+            font-size: var(--fs-sm);
             color: var(--text-muted);
             line-height: 1.4;
         }
 
         .leg-badge {
             font-family: var(--mono);
-            font-size: 0.6rem;
+            font-size: var(--fs-2xs);
             font-weight: 700;
             padding: 2px 7px;
             border-radius: 3px;
@@ -760,7 +766,7 @@
 
         .leg-type {
             font-family: var(--mono);
-            font-size: 0.65rem;
+            font-size: var(--fs-sm);
             font-weight: 700;
             color: var(--text-muted);
             text-transform: uppercase;
@@ -771,7 +777,7 @@
         }
 
         .leg-faction {
-            font-size: 0.65rem;
+            font-size: var(--fs-sm);
             font-weight: 600;
             color: var(--theme);
             padding: 3px 8px;
@@ -781,7 +787,7 @@
 
         .leg-tag {
             font-family: var(--mono);
-            font-size: 0.7rem;
+            font-size: var(--fs-xs);
             padding: 2px 6px;
             border-radius: 4px;
             background: var(--border);
@@ -802,7 +808,7 @@
             border: 2px solid var(--accent);
             border-radius: 4px;
             cursor: pointer;
-            font-size: 0.8rem;
+            font-size: var(--fs-sm);
             font-weight: 700;
             letter-spacing: 0.05em;
             color: var(--accent);
@@ -859,29 +865,29 @@
         .planner-step { margin-bottom: 24px; }
         .planner-step-title {
             font-family: var(--heading);
-            font-size: 0.8rem; font-weight: 700; color: var(--accent);
+            font-size: var(--fs-sm); font-weight: 700; color: var(--accent);
             text-transform: uppercase; letter-spacing: 0.06em;
             margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
         }
         .planner-step-title .step-num {
             background: var(--accent); color: var(--bg-base); width: 22px; height: 22px;
             border-radius: 50%; display: inline-flex; align-items: center;
-            justify-content: center; font-size: 0.75rem; font-weight: 800;
+            justify-content: center; font-size: var(--fs-sm); font-weight: 800;
             font-family: var(--mono);
         }
-        .planner-step-desc { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px; line-height: 1.5; }
+        .planner-step-desc { font-size: var(--fs-read); color: var(--text-muted); margin-bottom: 10px; line-height: 1.5; }
 
         /* Faction selector */
         .planner-faction-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
         .planner-faction-btn {
             padding: 10px 14px; background: var(--bg-base); border: 1px solid var(--border);
-            border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: 600;
+            border-radius: 4px; cursor: pointer; font-size: var(--fs-sm); font-weight: 600;
             color: var(--text-main); text-align: left; transition: all 0.15s;
             display: flex; justify-content: space-between; align-items: center; gap: 6px;
         }
         .planner-faction-btn:hover { border-color: var(--theme); background: rgba(96,160,255,0.05); }
         .planner-faction-btn.active { border-color: var(--accent); background: rgba(0,229,160,0.1); color: var(--accent); }
-        .planner-faction-btn .bp-count { font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); font-weight: 500; }
+        .planner-faction-btn .bp-count { font-family: var(--mono); font-size: var(--fs-xs); color: var(--text-muted); font-weight: 500; }
         .planner-faction-btn.active .bp-count { color: var(--accent); opacity: 0.8; }
 
         /* Blueprint multi-select */
@@ -890,7 +896,7 @@
             width: 100%; padding: 8px 10px; background: var(--bg-card);
             border: 1px solid var(--border); border-radius: 4px; color: var(--text-main);
             font-family: var(--ui);
-            font-size: 0.85rem; margin-bottom: 10px; outline: none;
+            font-size: var(--fs-md); margin-bottom: 10px; outline: none;
         }
         .planner-bp-search:focus { border-color: var(--accent); }
         .planner-bp-list { max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 4px; }
@@ -904,27 +910,27 @@
         .planner-bp-checkbox {
             width: 16px; height: 16px; border: 2px solid var(--border); border-radius: 3px;
             flex-shrink: 0; display: flex; align-items: center; justify-content: center;
-            font-size: 0.7rem; font-weight: 800; color: var(--bg-base); background: transparent;
+            font-size: var(--fs-xs); font-weight: 800; color: var(--bg-base); background: transparent;
         }
         .planner-bp-item.selected .planner-bp-checkbox { background: var(--accent); border-color: var(--accent); }
         .planner-bp-item.selected .planner-bp-checkbox::after { content: '✓'; }
-        .planner-bp-name { font-size: 0.85rem; font-weight: 500; flex: 1; }
+        .planner-bp-name { font-size: var(--fs-md); font-weight: 500; flex: 1; }
         .planner-bp-type {
             font-family: var(--mono);
-            font-size: 0.65rem; font-weight: 700; color: var(--text-muted);
+            font-size: var(--fs-xs); font-weight: 700; color: var(--text-muted);
             text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 6px;
             background: rgba(255,255,255,0.05); border-radius: 3px; flex-shrink: 0;
         }
 
         /* Results */
         .planner-results { background: rgba(0,229,160,0.05); border: 1px solid rgba(0,229,160,0.3); border-radius: 6px; padding: 16px; }
-        .planner-results-empty { color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 20px; font-style: italic; }
+        .planner-results-empty { color: var(--text-muted); font-size: var(--fs-read); text-align: center; padding: 20px; font-style: italic; }
         .planner-summary {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
             gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
         }
         .planner-stat { background: var(--bg-base); padding: 10px; border-radius: 4px; border: 1px solid var(--border); }
-        .planner-stat-label { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 4px; }
+        .planner-stat-label { font-size: var(--fs-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 4px; }
         .planner-stat-value { font-family: var(--mono); font-size: 1.1rem; font-weight: 800; color: var(--accent); }
         .planner-stat-value.theme { color: var(--theme); }
         .planner-stat-value.success { color: var(--success); }
@@ -935,17 +941,17 @@
         }
         .planner-contract.bridge { border-left-color: var(--text-muted); opacity: 0.8; }
         .planner-contract-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
-        .planner-contract-title { font-size: 0.9rem; font-weight: 600; color: var(--text-main); }
-        .planner-contract-meta { display: flex; gap: 6px; align-items: center; font-size: 0.7rem; color: var(--text-muted); flex-wrap: wrap; }
-        .planner-contract-meta .runs { font-family: var(--mono); color: var(--accent); font-weight: 700; font-size: 0.75rem; }
+        .planner-contract-title { font-size: var(--fs-body); font-weight: 600; color: var(--text-main); }
+        .planner-contract-meta { display: flex; gap: 6px; align-items: center; font-size: var(--fs-xs); color: var(--text-muted); flex-wrap: wrap; }
+        .planner-contract-meta .runs { font-family: var(--mono); color: var(--accent); font-weight: 700; font-size: var(--fs-sm); }
         .planner-contract-meta .reward { color: var(--success); font-weight: 600; }
-        .planner-contract-items { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; }
+        .planner-contract-items { font-size: var(--fs-xs); color: var(--text-muted); margin-top: 4px; }
         .planner-contract-items strong { color: var(--armor-color); font-weight: 600; }
 
         /* Rep rank badge (in mission list items) */
         .mission-rep-badge {
             font-family: var(--mono);
-            font-size: 0.6rem; font-weight: 700; padding: 2px 6px; border-radius: 3px;
+            font-size: var(--fs-2xs); font-weight: 700; padding: 2px 6px; border-radius: 3px;
             text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap;
             flex-shrink: 0;
             background: rgba(0,229,160,0.12); color: var(--accent);
@@ -968,10 +974,10 @@
         .planner-rep-input {
             width: 130px; padding: 8px 10px; background: var(--bg-base);
             border: 1px solid var(--border); border-radius: 4px;
-            color: var(--text-main); font-family: var(--mono); font-size: 0.9rem; outline: none;
+            color: var(--text-main); font-family: var(--mono); font-size: var(--fs-body); outline: none;
         }
         .planner-rep-input:focus { border-color: var(--accent); }
-        .planner-rep-current-rank { font-size: 0.8rem; color: var(--theme); font-weight: 600; }
+        .planner-rep-current-rank { font-size: var(--fs-sm); color: var(--theme); font-weight: 600; }
 
         /* Rank path tiers in results */
         .planner-rank-tier {
@@ -979,16 +985,16 @@
             border-left: 3px solid var(--theme); border-radius: 4px;
             padding: 10px 12px; margin-bottom: 6px;
         }
-        .planner-rank-tier.tier-blocked { border-left-color: var(--warning); opacity: 0.7; }
+        .planner-rank-tier.tier-blocked { border-left-color: var(--warning); }
         .planner-rank-tier-header {
             display: flex; justify-content: space-between; align-items: center;
             margin-bottom: 6px; flex-wrap: wrap; gap: 6px;
         }
-        .planner-rank-tier-name { font-size: 0.85rem; font-weight: 700; color: var(--theme); }
-        .planner-rank-tier-rep  { font-family: var(--mono); font-size: 0.75rem; color: var(--text-muted); }
-        .planner-rank-tier-mission { font-size: 0.8rem; color: var(--text-main); margin-bottom: 2px; }
-        .planner-rank-tier-reps  { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); font-weight: 700; }
-        .planner-rank-tier-once  { font-size: 0.72rem; color: var(--success); }
+        .planner-rank-tier-name { font-size: var(--fs-md); font-weight: 700; color: var(--theme); }
+        .planner-rank-tier-rep  { font-family: var(--mono); font-size: var(--fs-sm); color: var(--text-muted); }
+        .planner-rank-tier-mission { font-size: var(--fs-sm); color: var(--text-main); margin-bottom: 2px; }
+        .planner-rank-tier-reps  { font-family: var(--mono); font-size: var(--fs-xs); color: var(--accent); font-weight: 700; }
+        .planner-rank-tier-once  { font-size: var(--fs-xs); color: var(--success); }
 
         /* Rank ladder table */
         .planner-rank-ladder {
@@ -996,7 +1002,7 @@
             border: 1px solid var(--border);
             border-radius: 6px;
             overflow: hidden;
-            font-size: 0.78rem;
+            font-size: var(--fs-sm);
         }
         .planner-rank-row {
             display: flex;
@@ -1015,12 +1021,12 @@
             font-weight: 700;
             border-left: 3px solid var(--accent);
         }
-        .planner-rank-row.locked-rank { opacity: 0.4; }
+        .planner-rank-row.locked-rank { font-weight: 400; }
         .planner-rank-row.unlocked-rank { color: var(--text-main); }
         .planner-rank-name { flex: 1; }
         .planner-rank-rep  { font-family: var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
         .planner-rank-you  {
-            font-size: 0.65rem; font-weight: 800; color: var(--accent);
+            font-size: var(--fs-xs); font-weight: 800; color: var(--accent);
             text-transform: uppercase; letter-spacing: 0.05em;
             white-space: nowrap;
         }
@@ -1029,7 +1035,7 @@
         .mission-partial-badge {
             display: inline-block;
             font-family: var(--mono);
-            font-size: 0.6rem;
+            font-size: var(--fs-2xs);
             font-weight: 700;
             padding: 2px 6px;
             border-radius: 3px;
@@ -1088,7 +1094,7 @@
 
         .search-dropdown-section {
             padding: 6px 10px 2px;
-            font-size: 0.6rem;
+            font-size: var(--fs-2xs);
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.07em;
@@ -1111,7 +1117,7 @@
         }
         .search-suggestion-name {
             flex: 1;
-            font-size: 0.85rem;
+            font-size: var(--fs-md);
             color: var(--text-main);
             line-height: 1.3;
         }
@@ -1122,7 +1128,7 @@
             font-style: normal;
         }
         .search-suggestion-meta {
-            font-size: 0.65rem;
+            font-size: var(--fs-xs);
             color: var(--text-muted);
             white-space: nowrap;
             text-transform: uppercase;
@@ -1130,7 +1136,7 @@
         }
         .search-no-results {
             padding: 14px 12px;
-            font-size: 0.82rem;
+            font-size: var(--fs-read);
             color: var(--text-muted);
             text-align: center;
             font-style: italic;
@@ -1143,7 +1149,7 @@
             border: 2px solid var(--theme);
             border-radius: 4px;
             cursor: pointer;
-            font-size: 0.8rem;
+            font-size: var(--fs-sm);
             font-weight: 700;
             letter-spacing: 0.05em;
             color: var(--theme);
@@ -1163,7 +1169,7 @@
             background: rgba(96,160,255,0.2);
             padding: 1px 7px;
             border-radius: 10px;
-            font-size: 0.7rem;
+            font-size: var(--fs-xs);
         }
 
         /* ══ My Inventory Modal ════════════════════════════════════════════ */
@@ -1209,7 +1215,7 @@
         .inventory-close:hover { color: var(--theme); }
         .inventory-desc {
             padding: 14px 20px 0;
-            font-size: 0.8rem;
+            font-size: var(--fs-read);
             color: var(--text-muted);
             line-height: 1.5;
             flex-shrink: 0;
@@ -1231,7 +1237,7 @@
             border-radius: 4px;
             color: var(--text-main);
             font-family: var(--ui);
-            font-size: 0.85rem;
+            font-size: var(--fs-md);
             outline: none;
         }
         .inventory-search:focus { border-color: var(--theme); }
@@ -1241,7 +1247,7 @@
             border: 1px solid var(--border);
             border-radius: 4px;
             color: var(--text-muted);
-            font-size: 0.72rem;
+            font-size: var(--fs-sm);
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.04em;
@@ -1252,7 +1258,7 @@
         .inventory-toolbar-btn:hover { border-color: var(--theme); color: var(--theme); }
         .inventory-count-label {
             font-family: var(--mono);
-            font-size: 0.75rem;
+            font-size: var(--fs-sm);
             color: var(--text-muted);
             white-space: nowrap;
         }
@@ -1260,7 +1266,7 @@
         .inventory-body { overflow-y: auto; padding: 0 20px 20px; flex: 1; }
         .inventory-group-title {
             font-family: var(--heading);
-            font-size: 0.7rem;
+            font-size: var(--fs-xs);
             font-weight: 700;
             color: var(--text-muted);
             text-transform: uppercase;
@@ -1278,20 +1284,20 @@
         .inventory-checkbox {
             width: 16px; height: 16px; border: 2px solid var(--border); border-radius: 3px;
             flex-shrink: 0; display: flex; align-items: center; justify-content: center;
-            font-size: 0.7rem; font-weight: 800; color: var(--bg-base); background: transparent;
+            font-size: var(--fs-xs); font-weight: 800; color: var(--bg-base); background: transparent;
         }
         .inventory-item.owned .inventory-checkbox { background: var(--theme); border-color: var(--theme); }
         .inventory-item.owned .inventory-checkbox::after { content: '✓'; }
-        .inventory-item-name { font-size: 0.85rem; font-weight: 500; flex: 1; }
+        .inventory-item-name { font-size: var(--fs-md); font-weight: 500; flex: 1; }
         .inventory-item.owned .inventory-item-name { color: var(--text-muted); text-decoration: line-through; }
-        .inventory-item-faction { font-size: 0.7rem; color: var(--text-muted); white-space: nowrap; }
-        .inventory-empty { color: var(--text-muted); font-size: 0.85rem; text-align: center; padding: 30px; font-style: italic; }
+        .inventory-item-faction { font-size: var(--fs-xs); color: var(--text-muted); white-space: nowrap; }
+        .inventory-empty { color: var(--text-muted); font-size: var(--fs-read); text-align: center; padding: 30px; font-style: italic; }
 
         /* Owned tag shown inline on browse-view armor tiles when a piece is owned but siblings remain */
         .owned-piece-tag {
             display: inline-block;
             font-family: var(--mono);
-            font-size: 0.6rem;
+            font-size: var(--fs-2xs);
             font-weight: 700;
             padding: 2px 6px;
             border-radius: 3px;
@@ -1328,7 +1334,7 @@
             border-radius: 0;
             color: var(--text-muted);
             font-family: inherit;
-            font-size: 0.85rem;
+            font-size: var(--fs-md);
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -1346,7 +1352,7 @@
         }
         .mode-tab-sub {
             display: block;
-            font-size: 0.65rem;
+            font-size: var(--fs-sm);
             font-weight: 500;
             letter-spacing: 0.02em;
             text-transform: none;
@@ -1377,7 +1383,7 @@
             flex-wrap: wrap;
         }
         .craft-control-label {
-            font-size: 0.7rem;
+            font-size: var(--fs-xs);
             font-weight: 700;
             letter-spacing: 0.1em;
             text-transform: uppercase;
@@ -1390,7 +1396,7 @@
             border-radius: 4px;
             color: var(--text-main);
             font-family: inherit;
-            font-size: 0.8rem;
+            font-size: var(--fs-sm);
             cursor: pointer;
         }
         .quality-btn {
@@ -1400,7 +1406,7 @@
             border-radius: 4px;
             color: var(--text-muted);
             font-family: inherit;
-            font-size: 0.75rem;
+            font-size: var(--fs-sm);
             font-weight: 600;
             letter-spacing: 0.04em;
             cursor: pointer;
@@ -1431,7 +1437,7 @@
             border-radius: 4px;
             color: var(--text-main);
             font-family: inherit;
-            font-size: 0.8rem;
+            font-size: var(--fs-sm);
             font-variant-numeric: tabular-nums;
             text-align: right;
         }
@@ -1440,7 +1446,7 @@
         .slot-tune-row .q-box { width: 66px; }
 
         .craft-count {
-            font-size: 0.75rem;
+            font-size: var(--fs-sm);
             color: var(--text-muted);
             margin-left: auto;
         }
@@ -1457,12 +1463,12 @@
             overflow: visible;
         }
         .craft-time {
-            font-size: 0.7rem;
+            font-size: var(--fs-sm);
             color: var(--text-muted);
             letter-spacing: 0.04em;
         }
         .craft-section-label {
-            font-size: 0.62rem;
+            font-size: var(--fs-2xs);
             font-weight: 700;
             letter-spacing: 0.14em;
             text-transform: uppercase;
@@ -1475,7 +1481,7 @@
             align-items: baseline;
             gap: 10px;
             padding: 4px 0;
-            font-size: 0.78rem;
+            font-size: var(--fs-sm);
             border-bottom: 1px solid rgba(23,32,48,0.6);
         }
         .stat-row:last-child { border-bottom: none; }
@@ -1483,7 +1489,7 @@
         .stat-figures { display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; }
         .stat-base b { color: var(--text-main); font-weight: 700; }
         .stat-base {
-            font-size: 0.7rem;
+            font-size: var(--fs-xs);
             color: var(--text-muted);
             font-variant-numeric: tabular-nums;
         }
@@ -1498,7 +1504,7 @@
         }
         .stat-row.derived .stat-name { color: var(--text-main); font-weight: 700; }
         .stat-calc {
-            font-size: 0.6rem;
+            font-size: var(--fs-2xs);
             letter-spacing: 0.08em;
             text-transform: uppercase;
             color: var(--text-muted);
@@ -1511,7 +1517,7 @@
             display: flex;
             justify-content: space-between;
             gap: 10px;
-            font-size: 0.76rem;
+            font-size: var(--fs-sm);
             padding: 3px 0;
         }
         .mat-name { color: var(--text-main); }
@@ -1520,12 +1526,12 @@
         a.tool-link:hover { color: var(--accent); }
         .tool-link-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 0 12px; }
         a.tool-link-btn { display: inline-block; background: var(--accent); color: var(--bg-base);
-            font-family: var(--heading); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em;
+            font-family: var(--heading); font-size: var(--fs-sm); font-weight: 800; letter-spacing: 0.06em;
             text-transform: uppercase; text-decoration: none; padding: 8px 12px; border-radius: 4px; }
-        .tool-link-note { color: var(--text-muted); font-size: 0.78rem; }
+        .tool-link-note { color: var(--text-muted); font-size: var(--fs-sm); }
         .mat-qty  { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
         .mat-slot {
-            font-size: 0.6rem;
+            font-size: var(--fs-2xs);
             letter-spacing: 0.08em;
             text-transform: uppercase;
             color: var(--text-muted);
@@ -1539,7 +1545,7 @@
             border-radius: 4px;
             color: var(--text-muted);
             font-family: inherit;
-            font-size: 0.72rem;
+            font-size: var(--fs-sm);
             font-weight: 600;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -1551,7 +1557,7 @@
         .slot-tune-head {
             display: flex;
             justify-content: space-between;
-            font-size: 0.7rem;
+            font-size: var(--fs-xs);
             color: var(--text-muted);
             margin-bottom: 3px;
         }
@@ -1564,7 +1570,7 @@
             border-radius: 4px;
             color: var(--accent);
             font-family: inherit;
-            font-size: 0.78rem;
+            font-size: var(--fs-sm);
             font-weight: 700;
             letter-spacing: 0.06em;
             text-transform: uppercase;
@@ -1579,7 +1585,7 @@
             border-radius: 9px;
             background: var(--accent);
             color: #04120c;
-            font-size: 0.72rem;
+            font-size: var(--fs-xs);
             font-weight: 800;
             text-align: center;
         }
@@ -1592,7 +1598,7 @@
             border-radius: 4px;
             color: var(--accent);
             font-family: inherit;
-            font-size: 0.72rem;
+            font-size: var(--fs-sm);
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -1635,7 +1641,7 @@
         }
         .cart-close:hover { color: var(--text-main); }
         .cart-section-label {
-            font-size: 0.62rem;
+            font-size: var(--fs-2xs);
             font-weight: 700;
             letter-spacing: 0.14em;
             text-transform: uppercase;
@@ -1648,7 +1654,7 @@
             gap: 10px;
             padding: 6px 0;
             border-bottom: 1px solid rgba(23,32,48,0.7);
-            font-size: 0.82rem;
+            font-size: var(--fs-sm);
         }
         .cart-line-name { flex: 1 1 auto; color: var(--text-main); }
         .cart-qty {
@@ -1659,14 +1665,14 @@
             border-radius: 4px;
             color: var(--text-main);
             font-family: inherit;
-            font-size: 0.78rem;
+            font-size: var(--fs-sm);
             text-align: right;
         }
         .cart-remove {
             background: none;
             border: 0;
             color: var(--warning);
-            font-size: 1rem;
+            font-size: var(--fs-body);
             cursor: pointer;
             padding: 0 4px;
         }
@@ -1685,7 +1691,7 @@
             border-radius: 4px;
             color: var(--text-main);
             font-family: inherit;
-            font-size: 0.82rem;
+            font-size: var(--fs-sm);
         }
         .cart-loc-input:focus { outline: none; border-color: var(--accent); }
         .mat-block {
@@ -1699,7 +1705,7 @@
             display: flex;
             justify-content: space-between;
             gap: 10px;
-            font-size: 0.86rem;
+            font-size: var(--fs-md);
             font-weight: 700;
             color: var(--text-main);
             margin-bottom: 6px;
@@ -1709,23 +1715,23 @@
             display: flex;
             justify-content: space-between;
             gap: 10px;
-            font-size: 0.76rem;
+            font-size: var(--fs-sm);
             color: var(--text-muted);
             padding: 2px 0;
         }
         .src-line b { color: var(--text-main); font-weight: 600; }
         .src-here { color: var(--accent); }
         .src-rate { font-variant-numeric: tabular-nums; white-space: nowrap; }
-        .cart-empty { font-size: 0.85rem; color: var(--text-muted); }
+        .cart-empty { font-size: var(--fs-read); color: var(--text-muted); }
         .fav-btn {
             background: none;
             border: 0;
             padding: 0 2px;
             margin-left: 6px;
-            font-size: 0.95rem;
+            font-size: var(--fs-body);
             line-height: 1;
             cursor: pointer;
-            color: var(--border);
+            color: var(--text-muted);
             transition: color 0.15s, transform 0.15s;
         }
         .fav-btn:hover { color: var(--gold); transform: scale(1.15); }
@@ -1739,7 +1745,7 @@
             border-radius: 4px;
             color: var(--ammo-color);
             font-family: inherit;
-            font-size: 0.72rem;
+            font-size: var(--fs-sm);
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -1750,12 +1756,12 @@
             display: flex;
             justify-content: space-between;
             gap: 10px;
-            font-size: 0.76rem;
+            font-size: var(--fs-sm);
             padding: 3px 0;
         }
         .dis-lost { color: var(--text-muted); text-decoration: line-through; }
         .dis-lost-tag {
-            font-size: 0.6rem;
+            font-size: var(--fs-2xs);
             letter-spacing: 0.06em;
             text-transform: uppercase;
             color: var(--warning);
@@ -1763,13 +1769,13 @@
             margin-left: 6px;
         }
         .variant-line {
-            font-size: 0.7rem;
+            font-size: var(--fs-xs);
             color: var(--text-muted);
             line-height: 1.5;
             margin-top: 4px;
         }
         .variant-count {
-            font-size: 0.6rem;
+            font-size: var(--fs-2xs);
             letter-spacing: 0.08em;
             text-transform: uppercase;
             color: var(--armor-color);
@@ -1779,11 +1785,40 @@
             margin-left: 6px;
         }
         .craft-note {
-            font-size: 0.75rem;
+            font-size: var(--fs-sm);
             line-height: 1.6;
             color: var(--text-muted);
         }
         .craft-note b { color: var(--text-main); }
+
+        .mission-meta-right { flex-wrap: wrap; row-gap: 4px; min-width: 0; flex-shrink: 1; }
+        .mission-title-text { line-height: 1.4; }
+        .mission-rep-badge .rep-gain { opacity: 1; }
+        input[type="text"], .planner-bp-search, .planner-rep-input, .inventory-search,
+        .craft-select, .q-box, .cart-loc-input, .cart-qty, .planner-bp-checkbox,
+        .inventory-checkbox { border-color: #54697d; }
+        ::placeholder { color: var(--text-muted); opacity: 1; }
+        .pilot-link-note { font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.4; }
+        .pilot-link-btn {
+            display: inline-flex; align-items: center; min-height: 28px;
+            padding: 3px 10px; border: 1px solid rgba(96,160,255,.45); border-radius: 4px;
+            background: rgba(96,160,255,.10); color: var(--theme);
+            font-size: var(--fs-sm); font-weight: 600; text-decoration: none; white-space: nowrap;
+        }
+        .pilot-link-btn:hover { background: rgba(96,160,255,.20); }
+        #hudSyncState:empty { display: none; }
+        .mode-tab-sub, .explorer-title, .advisory-box span { text-wrap: balance; }
+        @media (max-width: 640px) {
+            .explorer-title { font-size: 1.3125rem; }
+        }
+        @media (max-width: 480px) {
+            .mission-meta { flex-direction: column; align-items: flex-start; }
+            .mission-meta-right { width: 100%; justify-content: flex-start; }
+        }
+        :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+        input:focus-visible, select:focus-visible, .q-box:focus-visible,
+        .cart-loc-input:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+        .tab[role="button"], .expand-btn[role="button"], .modal-close[role="button"] { cursor: pointer; }
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
@@ -1807,17 +1842,19 @@
     <div class="explorer-header">
         <div class="explorer-header-top">
             <div class="explorer-header-titles">
-                <div class="explorer-title">Star Citizen Blueprint Finder: Mission Contract Rewards Guide</div>
+                <h1 class="explorer-title">Star Citizen Blueprint Finder: Mission Contract Rewards Guide</h1>
                 <div id="statusIndicator">Fetching database...</div>
                 <div id="hudSync" hidden>
                     <button id="hudSyncBtn" type="button">Login</button>
+                    <span class="pilot-link-note">Log in with Pilot Link to save your owned blueprints to your account, on any device.</span>
+                    <a class="pilot-link-btn" href="https://citizen-starter-guide.com/profile-hangar/#pilot-link" target="_blank" rel="noopener">What Is Pilot Link?</a>
                     <span id="hudSyncState"></span>
                 </div>
             </div>
 
             <div class="header-sub-cta">
                 <div class="header-sub-text">
-                    <div class="header-sub-title">Enjoying The Tool? Say Thanks!</div>
+                    <div class="header-sub-title">Enjoying The Tool? Say Thanks</div>
                     <div class="header-sub-desc">+ Get Star Citizen Guides & Updates</div>
                 </div>
                 <a href="https://youtube.com/@CMDRQuattro" target="_blank" class="sub-action-btn">
@@ -1830,7 +1867,7 @@
         <div class="explorer-header-bottom">
             <div class="search-container">
                 <div class="search-wrapper">
-                    <input type="text" id="searchInput" placeholder="Search by item name, type, or faction…" autocomplete="off"
+                    <input type="text" id="searchInput" aria-label="Search by item name, type or faction" placeholder="Search by item name, type, or faction…" autocomplete="off"
                         oninput="onSearchInput(this.value)"
                         onkeydown="onSearchKeydown(event)"
                         onfocus="openSearchDropdown()"
@@ -1854,11 +1891,11 @@
 
     <div class="advisory-box">
         <span>⚠️ Contract Reward Advisory</span>
-        Completing a contract grants you a <b>random blueprint</b> from the reward pool tied to that specific mission. If you do not receive the specific blueprint you are looking for, you will need to repeat the contract until it drops. The good news is, most of the pools consist of full armor sets and a handful of weapons. If you do not see the exact contract you need repeat existing contracts for that faction until it appears.
+        Each contract pays out one <b>random blueprint</b> from its reward pool. If you don't get the one you want, run the contract again until it drops. Most pools hold full armor sets and a few weapons. If the contract you need isn't on offer, keep running that faction's other contracts until it appears.
     </div>
 
     <div class="legend-box">
-        <div class="legend-title">How to read a contract entry</div>
+        <div class="legend-title">How To Read A Contract Entry</div>
         <div class="legend-grid">
 
             <div class="legend-item">
@@ -1889,7 +1926,7 @@
                 </div>
                 <div class="legend-text">
                     <strong>Contract Category</strong>
-                    <span>The MobiGlass tab where this mission appears.</span>
+                    <span>The mobiGlas tab where this contract appears.</span>
                 </div>
             </div>
 
@@ -1899,7 +1936,7 @@
                 </div>
                 <div class="legend-text">
                     <strong>Faction / Mission Giver</strong>
-                    <span>Organisation offering the contract and blueprint.</span>
+                    <span>Organization offering the contract and blueprint.</span>
                 </div>
             </div>
 
@@ -1964,15 +2001,15 @@
                 <h2>&#x2713; <span class="accent">My Blueprint Inventory</span></h2>
                 <button class="inventory-close" onclick="closeInventory()">&times;</button>
             </div>
-            <div class="inventory-desc">Check off blueprints you already own. Owned blueprints are removed from the browse lists above and from the Grind Route Planner's target list and results. Your selections are saved on this device — use Download to back them up or move them to another browser/device. Upload accepts a saved Download file, or a plain <code>blueprints.txt</code> list (one blueprint name per line, e.g. from a log-scanning script) — names are matched automatically and merged into your inventory.</div>
+            <div class="inventory-desc">Check off blueprints you already own. Owned blueprints are removed from the browse lists above and from the Grind Route Planner's target list and results. Your selections are saved on this device. Use Download to back them up or to move them to another browser or device. Upload takes a saved Download file or a plain <code>blueprints.txt</code> list with one blueprint name per line, such as one made by a log-scanning script. Names are matched and merged into your inventory.</div>
             <div class="inventory-toolbar">
-                <input type="text" id="inventorySearch" class="inventory-search" placeholder="Search blueprints..." oninput="renderInventoryList()">
+                <input type="text" id="inventorySearch" aria-label="Search your blueprint inventory" class="inventory-search" placeholder="Search blueprints..." oninput="renderInventoryList()">
                 <span class="inventory-count-label"><strong id="invOwnedCount">0</strong> owned</span>
                 <button class="inventory-toolbar-btn" onclick="inventoryCheckAllVisible()">Check All Shown</button>
                 <button class="inventory-toolbar-btn" onclick="inventoryClearAll()">Clear All Owned</button>
                 <button class="inventory-toolbar-btn" onclick="exportInventory()">&#x2B07; Download</button>
                 <button class="inventory-toolbar-btn" onclick="triggerImportInventory()" title="Accepts a Download file (.json) or a blueprints.txt list (one name per line)">&#x2B06; Upload</button>
-                <input type="file" id="inventoryImportInput" accept="application/json,.json,.txt,text/plain" style="display:none;" onchange="handleImportFile(event)">
+                <input type="file" id="inventoryImportInput" aria-label="Upload a saved inventory file" accept="application/json,.json,.txt,text/plain" style="display:none;" onchange="handleImportFile(event)">
             </div>
             <div id="inventoryBody" class="inventory-body"></div>
         </div>
@@ -1996,16 +2033,16 @@
                     <div class="planner-step-title"><span class="step-num">2</span>Select Target Blueprints</div>
                     <div class="planner-step-desc">Pick one or more blueprints to unlock. We'll find the fastest contracts that drop them.</div>
                     <div class="planner-bp-section">
-                        <input type="text" id="plannerBpSearch" class="planner-bp-search" placeholder="Search blueprints..." oninput="renderPlannerBlueprints()">
+                        <input type="text" id="plannerBpSearch" aria-label="Search target blueprints" class="planner-bp-search" placeholder="Search blueprints..." oninput="renderPlannerBlueprints()">
                         <div id="plannerBpList" class="planner-bp-list"></div>
                     </div>
                 </div>
 
                 <div class="planner-step" id="plannerRepStep" style="display:none;">
-                    <div class="planner-step-title"><span class="step-num">3</span>Your Current Rep <span style="font-weight:400;color:var(--text-muted);font-size:0.7rem;text-transform:none;letter-spacing:0;">(optional)</span></div>
+                    <div class="planner-step-title"><span class="step-num">3</span>Your Current Rep <span style="font-weight:400;color:var(--text-muted);font-size:var(--fs-xs);text-transform:none;letter-spacing:0;">(optional)</span></div>
                     <div class="planner-step-desc">Enter your current rep with this faction if you're above Neutral. Leave blank to start from 0.</div>
                     <div class="planner-rep-input-row">
-                        <input type="number" id="plannerRepInput" class="planner-rep-input" placeholder="0 (Neutral)" min="0" oninput="onRepInputChange()">
+                        <input type="number" id="plannerRepInput" aria-label="Your current rep with this faction" class="planner-rep-input" placeholder="0 (Neutral)" min="0" oninput="onRepInputChange()">
                         <span class="planner-rep-current-rank" id="plannerCurrentRank">Starting rank: Neutral (0 rep)</span>
                     </div>
                     <div id="plannerRankLadder"></div>
@@ -2026,16 +2063,16 @@
 
         <div class="advisory-box">
             <span>&#x1F527; Crafting Bench</span>
-            Every blueprint in the build, with the materials it consumes and the
-            stats it is predicted to produce. Deviations <b>sum</b> within a stat
-            and different stats <b>multiply</b>, so DPS is damage multiplied by
-            fire rate rather than the two added together. Quality is modelled
-            <b>per slot</b>, because each slot consumes a different material and
-            the slots do not move the same stats: on the P4-AR the frame and
-            stock shift recoil, and only the barrel touches damage.
-            Drag a bar or type an exact number. Quality <b>500 is the neutral point</b>: the curves are authored to sit
-            at 1.0 there, so a blueprint reading 0% across the board at 500 is
-            correct rather than broken.
+            Every blueprint, with the materials it uses and the stats it is
+            predicted to produce. Changes to the same stat <b>add up</b>, and
+            changes to different stats <b>multiply</b>, so DPS is damage times
+            fire rate, not the two added together. Quality is set <b>per slot</b>,
+            because each slot uses a different material and moves different
+            stats: on the P4-AR the frame and stock change recoil, and only the
+            barrel changes damage. Drag a bar or type an exact number.
+            Quality <b>500 is the neutral point</b>, where every stat sits at its
+            base value, so a blueprint showing 0% everywhere at 500 is working
+            correctly.
         </div>
 
         <div class="controls-container">
@@ -2052,7 +2089,7 @@
             </div>
 
             <div class="craft-controls">
-                <span class="craft-control-label">Sort</span>
+                <label class="craft-control-label" for="craftSort">Sort</label>
                 <select class="craft-select" id="craftSort" onchange="renderCraft()">
                     <option value="name">Name A to Z</option>
                     <option value="dps">Biggest DPS gain</option>
@@ -2061,7 +2098,7 @@
                     <option value="materials">Fewest materials</option>
                 </select>
 
-                <span class="craft-control-label">Material</span>
+                <label class="craft-control-label" for="craftMaterial">Material</label>
                 <select class="craft-select" id="craftMaterial" onchange="renderCraft()">
                     <option value="">Any material</option>
                 </select>
@@ -2386,7 +2423,7 @@
     }
 
     function expandBtn(titleEnc, tagEnc, listEnc) {
-        return `<div class="expand-btn" onclick="openModal('${titleEnc}','${tagEnc}','${listEnc}')">&#x2922; Click to expand full list</div>`;
+        return `<div class="expand-btn" onclick="openModal('${titleEnc}','${tagEnc}','${listEnc}')">&#x2922; Show full list</div>`;
     }
 
     function unownedArmorParts(set) {
@@ -2452,7 +2489,7 @@
 
         const status = document.getElementById('statusIndicator');
         status.style.color = 'var(--success)';
-        status.textContent = `Database Loaded! ${wCount} weapons, ${aCount} ammo, ${sCount} armor sets, ${fsCount} flight suits, ${swCount} ship weapons, ${cCount} components.`;
+        status.textContent = `Loaded ${wCount} weapons, ${aCount} ammo, ${sCount} armor sets, ${fsCount} flight suits, ${swCount} ship weapons, ${cCount} components.`;
 
         
         rebuildSearchTargetCache();
@@ -2618,7 +2655,7 @@
                 const specificList = missions.length > 0
                     ? missionListHTML(`${p} Obtained From:`, missions)
                     : `<div class="mission-header">${p} Obtained From:</div>
-                       <div style="color:var(--warning);font-size:0.8rem;margin-top:5px;padding-left:2px;">Loot Pool Unknown or Filtered Out</div>`;
+                       <div style="color:var(--warning);font-size:var(--fs-sm);margin-top:5px;padding-left:2px;">Loot Pool Unknown or Filtered Out</div>`;
 
                 const expandHTML = missions.length > 0
                     ? expandBtn(enc(p), enc(subtype), enc(specificList))
@@ -2635,11 +2672,11 @@
 
             const incompleteTag = isComplete
                 ? ''
-                : `<span class="tag" style="background:var(--warning);color:#fff;border:none;">INCOMPLETE</span>`;
+                : `<span class="tag" style="background:#d73d3d;color:#fff;border:none;">INCOMPLETE</span>`;
 
             const noteTag = allSame
                 ? ''
-                : `<div class="armor-note">* Pieces have different loot pools — click a tile to filter.</div>`;
+                : `<div class="armor-note">* Pieces have different loot pools. Click a tile to filter.</div>`;
 
             const displayTitle = setName + ' SET';
 
@@ -2821,7 +2858,7 @@
                 const specificList = missions.length > 0
                     ? missionListHTML(`${p} Obtained From:`, missions)
                     : `<div class="mission-header">${p} Obtained From:</div>
-                       <div style="color:var(--warning);font-size:0.8rem;margin-top:5px;padding-left:2px;">Loot Pool Unknown or Filtered Out</div>`;
+                       <div style="color:var(--warning);font-size:var(--fs-sm);margin-top:5px;padding-left:2px;">Loot Pool Unknown or Filtered Out</div>`;
 
                 const expandHTML = missions.length > 0
                     ? expandBtn(enc(p), enc(subtype), enc(specificList))
@@ -2838,11 +2875,11 @@
 
             const incompleteTag = isComplete
                 ? ''
-                : `<span class="tag" style="background:var(--warning);color:#fff;border:none;">INCOMPLETE</span>`;
+                : `<span class="tag" style="background:#d73d3d;color:#fff;border:none;">INCOMPLETE</span>`;
 
             const noteTag = allSame
                 ? ''
-                : `<div class="armor-note">* Pieces have different loot pools — click a tile to filter.</div>`;
+                : `<div class="armor-note">* Pieces have different loot pools. Click a tile to filter.</div>`;
 
             const displayTitle = setName + ' SET';
 
@@ -3043,7 +3080,7 @@
         saveOwnedBlueprints();
         afterOwnershipChange();
         const added = ownedBlueprints.size - before;
-        alert(`Imported ${keys.length} blueprint${keys.length !== 1 ? 's' : ''} ${sourceLabel} (${added} new — merged with your existing inventory).`);
+        alert(`Imported ${keys.length} blueprint${keys.length !== 1 ? 's' : ''} ${sourceLabel} (${added} new, merged with your existing inventory).`);
     }
 
     
@@ -3580,14 +3617,14 @@
 
         if (!filtered.length) {
             document.getElementById('plannerBpList').innerHTML =
-                `<div style="color:var(--text-muted);font-size:0.8rem;text-align:center;padding:20px;">No blueprints match.</div>`;
+                `<div style="color:var(--text-muted);font-size:var(--fs-sm);text-align:center;padding:20px;">No blueprints match.</div>`;
             return;
         }
         const groups = {};
         filtered.forEach(bp => { if (!groups[bp.category]) groups[bp.category] = []; groups[bp.category].push(bp); });
         let html = '';
         Object.entries(groups).forEach(([cat, items]) => {
-            html += `<div style="font-size:0.65rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;padding:8px 4px 4px;">${cat}</div>`;
+            html += `<div style="font-size:var(--fs-xs);font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;padding:8px 4px 4px;">${cat}</div>`;
             html += items.map(bp => {
                 const sel = plannerSelectedBlueprints.has(bp.key) ? ' selected' : '';
                 const safeKey = bp.key.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
@@ -3642,7 +3679,7 @@
             const cls = isCurrent ? 'current-rank' : isLocked ? 'locked-rank' : 'unlocked-rank';
             const youTag = isCurrent ? '<span class="planner-rank-you">◀ YOU</span>' : '';
             const repToNext = (next && isCurrent && rep < next.minRep)
-                ? `<span style="font-size:0.65rem;color:var(--theme);margin-left:6px;">${(next.minRep - rep).toLocaleString()} to next</span>`
+                ? `<span style="font-size:var(--fs-xs);color:var(--theme);margin-left:6px;">${(next.minRep - rep).toLocaleString()} to next</span>`
                 : '';
             html += `<div class="planner-rank-row ${cls}">` +
                       `<span class="planner-rank-name">${row.rank}${repToNext}</span>` +
@@ -3794,7 +3831,7 @@
             const startIdx = ladder.findIndex(r => r.rank === (startRankObj?.rank));
             const endIdx   = ladder.findIndex(r => r.rank === (endRankObj?.rank));
             if (endIdx > startIdx && startIdx >= 0) {
-                html += `<div style="font-size:0.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 8px;">Rank Progression</div>`;
+                html += `<div style="font-size:var(--fs-sm);font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 8px;">Rank Progression</div>`;
                 for (let i = startIdx; i < endIdx && i < ladder.length-1; i++) {
                     const from = ladder[i], to = ladder[i+1];
                     const needed = to.minRep - from.minRep;
@@ -3811,18 +3848,18 @@
         if (!used.length) {
             html += `<div class="planner-results-empty">No contracts available at your current rep. Try lowering your starting rep or selecting different blueprints.</div>`;
         } else {
-            html += `<div style="font-size:0.8rem;color:var(--text-muted);margin:14px 0 8px;font-style:italic;">Contracts in progression order (run these in sequence):</div>`;
+            html += `<div style="font-size:var(--fs-sm);color:var(--text-muted);margin:14px 0 8px;font-style:italic;">Contracts in progression order (run these in sequence):</div>`;
             html += `<div class="planner-contract-list">`;
             used.forEach(c => {
                 const m       = c.mission;
                 const lawful  = m.lawful === true || m.lawful === 'true';
                 const lawBadge = lawful
-                    ? `<span style="font-size:0.6rem;background:rgba(0,229,160,0.15);color:var(--success);border:1px solid rgba(0,229,160,0.35);padding:2px 6px;border-radius:3px;font-weight:700;">✓ LAWFUL</span>`
-                    : `<span style="font-size:0.6rem;background:rgba(239,68,68,0.15);color:var(--warning);border:1px solid rgba(239,68,68,0.35);padding:2px 6px;border-radius:3px;font-weight:700;">⚠ UNLAWFUL</span>`;
+                    ? `<span style="font-size:var(--fs-2xs);background:rgba(0,229,160,0.15);color:var(--success);border:1px solid rgba(0,229,160,0.35);padding:2px 6px;border-radius:3px;font-weight:700;">✓ LAWFUL</span>`
+                    : `<span style="font-size:var(--fs-2xs);background:rgba(239,68,68,0.15);color:var(--warning);border:1px solid rgba(239,68,68,0.35);padding:2px 6px;border-radius:3px;font-weight:700;">⚠ UNLAWFUL</span>`;
                 const sysCls  = (m.system||'').toLowerCase();
-                const sysBadge = sysCls ? `<span class="mission-system-badge ${sysCls}" style="font-size:0.6rem;">${m.system}</span>` : '';
+                const sysBadge = sysCls ? `<span class="mission-system-badge ${sysCls}" style="font-size:var(--fs-2xs);">${m.system}</span>` : '';
                 const rankBadge = m.repStanding
-                    ? `<span style="font-size:0.6rem;background:rgba(0,229,160,0.12);color:var(--accent);border:1px solid rgba(0,229,160,0.35);padding:2px 6px;border-radius:3px;font-weight:700;">${m.repStanding}</span>`
+                    ? `<span style="font-size:var(--fs-2xs);background:rgba(0,229,160,0.12);color:var(--accent);border:1px solid rgba(0,229,160,0.35);padding:2px 6px;border-radius:3px;font-weight:700;">${m.repStanding}</span>`
                     : '';
                 const repLine = m.repReward
                     ? `<span style="color:var(--success);font-weight:600;">+${c.repEarned.toLocaleString()} rep total</span>`
@@ -3831,14 +3868,14 @@
                 const runsLabel   = `<span class="runs">Run ${c.runs}&times;</span>`;
                 const guaranteed  = c.saturated
                     ? `<strong style="color:var(--success);">GUARANTEED</strong>`
-                    : `<span style="color:var(--text-muted);">(partial – RNG)</span>`;
+                    : `<span style="color:var(--text-muted);">(partial, RNG)</span>`;
 
                 let dropsLine = '';
                 if (c.isPrimary) {
                     const names = c.coversBps.map(k => bpNameMap[k]).filter(Boolean).sort().join(', ');
-                    dropsLine = `<div class="planner-contract-items"><strong>Covers:</strong> ${names} — ${guaranteed}</div>`;
+                    dropsLine = `<div class="planner-contract-items"><strong>Covers:</strong> ${names} · ${guaranteed}</div>`;
                 } else {
-                    dropsLine = `<div class="planner-contract-items" style="font-style:italic;color:var(--text-muted);">Rep bridge — unlocks higher-rank contracts</div>`;
+                    dropsLine = `<div class="planner-contract-items" style="font-style:italic;color:var(--text-muted);">Rep bridge: unlocks higher-rank contracts</div>`;
                 }
 
                 const bridgeClass = c.isPrimary ? '' : ' bridge';
@@ -3863,7 +3900,7 @@
     function banner(type, msg) {
         const col = type === 'success' ? 'var(--success)' : 'var(--warning)';
         const bg  = type === 'success' ? 'rgba(0,229,160,0.08)' : 'rgba(239,68,68,0.08)';
-        return `<div style="font-size:0.85rem;color:${col};margin-bottom:14px;line-height:1.5;padding:10px 12px;background:${bg};border-left:3px solid ${col};border-radius:4px;">${msg}</div>`;
+        return `<div style="font-size:var(--fs-md);color:${col};margin-bottom:14px;line-height:1.5;padding:10px 12px;background:${bg};border-left:3px solid ${col};border-radius:4px;">${msg}</div>`;
     }
 
     var craftData      = null;    
@@ -4428,14 +4465,6 @@
         return out;
     }
 
-    /* LINKS OUT TO THE MAP AND THE MINING TOOL.
-       A material that can be mined links to the Location Finder, which shows
-       every body it is found on. Three hand-mined materials are not in the
-       map's list, so those open the Mining Material Finder instead. A
-       material nothing in the mining data yields (a creature part, a shop
-       item) gets no link, because there is nowhere to send the reader.
-       The game writes some names with a suffix, "Saldynium (Ore)"; the other
-       tools use the bare name, so the suffix comes off before a link is made. */
     var TOOL_MAP  = 'https://citizen-starter-guide.com/star-citizen-location-finder/';
     var TOOL_MINE = 'https://citizen-starter-guide.com/star-citizen-mining-material-finder/';
     var MAP_LACKS = { 'Carinite': 1, 'Sadaryx': 1, 'Saldynium': 1 };
@@ -4443,8 +4472,6 @@
         return String(name || '').replace(/\s*\((Ore|Raw)\)\s*$/, '');
     }
     function matMined(name) {
-        /* The three the map lacks are hand mined in caves and stations; the
-           mining tool lists them even where this tool's own table does not. */
         return sourcesFor(name).length > 0 || !!MAP_LACKS[matClean(name)];
     }
     function matMapLink(name) {
@@ -4464,12 +4491,8 @@
     function sourceLink(r) {
         return '<a class="tool-link" target="_blank" rel="noopener" href="' + TOOL_MAP + '#mine/' +
             encodeURIComponent(r.system) + '/' + encodeURIComponent(r.name) +
-            /* the last part tells the map this came from the Blueprint Finder,
-               so it is filed under its Crafting tab */
             '/craft" title="Show ' + r.name + ' on the map"><b>' + r.name + '</b></a>';
     }
-    /* One link that opens the Mining Material Finder's trip planner with every
-       mined material in the cart already chosen. */
     function mineTheseHTML(names) {
         var seen = {}, list = [];
         names.forEach(function (n) {
@@ -4923,7 +4946,7 @@
                 firebase.auth().onAuthStateChanged(function (u) {
                     user = u || null;
                     el('hudSyncBtn').textContent = user ? 'Logout' : 'Login';
-                    if (user) { say('connected — syncing'); pull(); }
+                    if (user) { say('Connected: syncing'); pull(); }
                     else { say(''); }
                 });
             } catch (err) {
@@ -4993,7 +5016,7 @@
                     try { updateInventoryCounts(); } catch (e) {}
                     try { applyViewVisibility(); } catch (e) {}
                 }
-                say('connected — ' + ownedBlueprints.size + ' owned'
+                say('Connected: ' + ownedBlueprints.size + ' owned'
                     + (added ? ' (+' + added + ' synced)' : ''));
                 push();
             }).catch(function (err) {
@@ -5028,7 +5051,7 @@
                     db.ref(path + '/ts').once('value').then(function (sn) {
                         try { localStorage.setItem(SYNC_TS_KEY, String(Number(sn.val() || 0))); } catch (e) {}
                     }).catch(function () {});
-                    say('synced — ' + names.length + ' owned');
+                    say('Synced: ' + names.length + ' owned');
                 }).catch(function (err) {
 
                     
@@ -5039,7 +5062,7 @@
                         owned: names,
                         ts:    firebase.database.ServerValue.TIMESTAMP
                     }).then(function () {
-                        say('synced — ' + names.length + ' owned (names only)');
+                        say('Synced: ' + names.length + ' owned (names only)');
                     }).catch(function () {
                         say('could not save: ' + ((err && err.message) || err), true);
                     });
@@ -5070,6 +5093,97 @@
         setTimeout(function () { try { HUDSync.init(); } catch (e) {} }, 0);
     });
 
+</script>
+<script>
+(function () {
+    var BTN = '.tab, .expand-btn, .armor-tile.interactive, .modal-close';
+    var CHK = '.inventory-item, .planner-bp-item';
+    var MODALS = ['missionModal', 'inventoryModal', 'plannerModal', 'cartModal'];
+    var opener = {};
+    var pending = false;
+    function sync() {
+        pending = false;
+        var b = document.querySelectorAll(BTN);
+        for (var i = 0; i < b.length; i++) {
+            var e = b[i];
+            if (!e.hasAttribute('role')) { e.setAttribute('role', 'button'); }
+            if (!e.hasAttribute('tabindex')) { e.setAttribute('tabindex', '0'); }
+            if (e.classList.contains('modal-close')) { e.setAttribute('aria-label', 'Close'); }
+            if (e.classList.contains('tab')) { e.setAttribute('aria-pressed', e.classList.contains('active') ? 'true' : 'false'); }
+            if (e.classList.contains('armor-tile')) { e.setAttribute('aria-pressed', e.classList.contains('active-piece') ? 'true' : 'false'); }
+        }
+        var f = document.querySelectorAll('.fav-btn');
+        for (var q = 0; q < f.length; q++) {
+            f[q].setAttribute('aria-pressed', f[q].classList.contains('on') ? 'true' : 'false');
+        }
+        var c = document.querySelectorAll(CHK);
+        for (var j = 0; j < c.length; j++) {
+            var k = c[j];
+            if (!k.hasAttribute('role')) { k.setAttribute('role', 'checkbox'); }
+            if (!k.hasAttribute('tabindex')) { k.setAttribute('tabindex', '0'); }
+            var on = k.classList.contains('owned') || k.classList.contains('selected');
+            k.setAttribute('aria-checked', on ? 'true' : 'false');
+        }
+    }
+    function later() { if (!pending) { pending = true; setTimeout(sync, 0); } }
+    function isOpen(m) { return m.style.display === 'flex'; }
+    function watchModal(id) {
+        var m = document.getElementById(id);
+        if (!m) { return; }
+        m.setAttribute('role', 'dialog');
+        m.setAttribute('aria-modal', 'true');
+        var h = m.querySelector('h2, .modal-title');
+        if (h) {
+            if (!h.id) { h.id = id + 'Title'; }
+            m.setAttribute('aria-labelledby', h.id);
+        }
+        var was = isOpen(m);
+        new MutationObserver(function () {
+            var now = isOpen(m);
+            if (now === was) { return; }
+            was = now;
+            if (now) {
+                opener[id] = document.activeElement;
+                var x = m.querySelector('.modal-close, .inventory-close, .planner-close, .cart-close');
+                if (x) { setTimeout(function () { x.focus(); }, 0); }
+            } else {
+                var o = opener[id];
+                if (o) {
+                    if (o.isConnected) { o.focus(); }
+                }
+            }
+        }).observe(m, { attributes: true, attributeFilter: ['style'] });
+    }
+    document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') {
+            for (var i = 0; i < MODALS.length; i++) {
+                var m = document.getElementById(MODALS[i]);
+                if (m) {
+                    if (isOpen(m)) { m.style.display = 'none'; ev.preventDefault(); return; }
+                }
+            }
+            return;
+        }
+        if (ev.key !== 'Enter') {
+            if (ev.key !== ' ') { return; }
+        }
+        var t = ev.target;
+        if (!t) { return; }
+        if (!t.matches) { return; }
+        if (t.matches(BTN + ', ' + CHK)) {
+            ev.preventDefault();
+            if (t.classList.contains('modal-close')) {
+                var mm = document.getElementById('missionModal');
+                if (mm) { mm.style.display = 'none'; }
+                return;
+            }
+            t.click();
+        }
+    });
+    new MutationObserver(later).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    for (var n = 0; n < MODALS.length; n++) { watchModal(MODALS[n]); }
+    sync();
+})();
 </script>
 </body>
 </html>
