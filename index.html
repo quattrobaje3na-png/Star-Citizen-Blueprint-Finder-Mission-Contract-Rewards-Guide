@@ -1737,6 +1737,77 @@
         .src-line b { color: var(--text-main); font-weight: 600; }
         .src-here { color: var(--accent); }
         .src-rate { font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .cart-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .cart-tools select {
+            margin-left: 6px;
+            padding: 6px 8px;
+            background: var(--bg-base);
+            border: 1px solid #54697d;
+            border-radius: 4px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: var(--fs-sm);
+        }
+        .cart-buf { font-size: var(--fs-sm); color: var(--text-muted); margin-right: 6px; }
+        .cart-act {
+            padding: 7px 12px;
+            min-height: 36px;
+            background: rgba(0,229,160,0.08);
+            border: 1px solid rgba(0,229,160,0.45);
+            border-radius: 4px;
+            color: var(--accent);
+            font-family: inherit;
+            font-size: var(--fs-sm);
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .cart-act:hover { background: rgba(0,229,160,0.18); }
+        a.cart-act { text-decoration: none; display: inline-flex; align-items: center; }
+        .cart-act:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+        .cart-share-status { font-size: var(--fs-sm); color: var(--accent); margin: 4px 0; min-height: 1.2em; }
+        .cart-share-text {
+            width: 100%;
+            padding: 8px 10px;
+            background: var(--bg-base);
+            border: 1px solid #54697d;
+            border-radius: 4px;
+            color: var(--text-main);
+            font-family: var(--mono);
+            font-size: var(--fs-xs);
+            margin-bottom: 8px;
+        }
+        .cart-card-img { width: 100%; max-width: 900px; border: 1px solid var(--border); border-radius: 4px; display: block; margin-bottom: 8px; }
+        .minq-note { font-size: var(--fs-sm); color: var(--gold); padding: 2px 0 4px; }
+        .minq-tag {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 0 5px;
+            border: 1px solid rgba(255,149,0,0.5);
+            border-radius: 3px;
+            color: var(--gold);
+            font-size: var(--fs-2xs);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .onestop-line { font-size: var(--fs-sm); color: var(--text-muted); padding: 3px 0; }
+        .onestop-line b { color: var(--text-main); }
+        .have-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: var(--fs-sm);
+            color: var(--text-main);
+        }
+        .have-line small { color: var(--text-muted); font-size: var(--fs-xs); }
         .cart-empty { font-size: var(--fs-read); color: var(--text-muted); }
         .fav-btn {
             background: none;
@@ -4104,7 +4175,7 @@
         var view = document.getElementById('craftView');
         view.innerHTML = '<div class="craft-note">Loading the crafting database...</div>';
         try {
-            const response = await fetch('crafting_bench_data.json?v=4.10.193.11644');
+            const response = await fetch('crafting_bench_data.json?v=4.10.193.11644-s410');
             if (!response.ok) throw new Error('HTTP ' + response.status + ': File not found.');
             const data = await response.json();
             if (!data.blueprints) throw new Error("Missing 'blueprints' array.");
@@ -4226,7 +4297,9 @@
                 var ing = bp.ingredients[slot];
                 return '<div class="mat-row">' +
                          '<span class="mat-name">' + (ing.material_name ? matLinked(ing.material_name) : 'Unknown') +
-                           ' <span class="mat-slot">' + slot + '</span></span>' +
+                           ' <span class="mat-slot">' + slot + '</span>' +
+                           (ing.minQuality ? '<span class="minq-tag" title="This slot needs material of quality ' +
+                             ing.minQuality + ' or better">Quality ' + ing.minQuality + '+</span>' : '') + '</span>' +
                          '<span class="mat-qty">' + ing.quantity + unitLabel(ing) + '</span>' +
                        '</div>';
             }).join('');
@@ -4519,7 +4592,7 @@
         if (!matMined(name)) return '';
         var clean = matClean(name);
         return MAP_LACKS[clean]
-            ? TOOL_MINE + '#plan/' + encodeURIComponent(clean)
+            ? TOOL_MINE + '#ore/' + encodeURIComponent(matMiningName(name) || clean)
             : TOOL_MAP + '#find/' + encodeURIComponent(clean);
     }
     function matLinked(name) {
@@ -4538,11 +4611,11 @@
         var seen = {}, list = [];
         names.forEach(function (n) {
             var c = matClean(n);
-            if (matMined(n) && !seen[c] && list.length < 8) { seen[c] = 1; list.push(c); }
+            if (matMined(n) && !seen[c] && list.length < 3) { seen[c] = 1; list.push(matMiningName(n) || c); }
         });
         if (!list.length) return '';
         return '<div class="tool-link-row"><a class="tool-link-btn" target="_blank" rel="noopener" href="' +
-            TOOL_MINE + '#plan/' + list.map(encodeURIComponent).join(',') +
+            TOOL_MINE + '#ore/' + list.map(encodeURIComponent).join(',') +
             '">Plan A Mining Trip For These</a>' +
             '<span class="tool-link-note">Opens the Mining Material Finder with ' +
             (list.length === 1 ? 'this material' : 'these ' + list.length + ' materials') +
@@ -4552,10 +4625,10 @@
     function matBlockHTML(k) {
         var totals = cartMaterials();
             var parts = k.split('|'), name = parts[0], unit = parts[1];
-            var qty = totals[k];
-            var qtyText = (unit === 'items')
-                ? (Math.round(qty * 100) / 100) + ' ea'
-                : (Math.round(qty * 1000) / 1000) + ' SCU';
+            var qty = totals[k] * (1 + cartBuffer);
+            var qtyText = fmtQty(qty, unit);
+            var mq = cartMinQuality()[name];
+            var mqHTML = mq ? '<div class="minq-note">Quality ' + mq.q + ' or better, for ' + mq.bp + '</div>' : '';
             var src = sourcesFor(name).slice(0, 4);
             var srcHTML = src.length
                 ? src.map(function (r) {
@@ -4568,7 +4641,7 @@
                   'It comes from somewhere else, such as salvage or a shop.</div>';
             return '<div class="mat-block">' +
                      '<div class="mat-block-head"><span>' + matLinked(name) + '</span>' +
-                       '<span class="mat-need">' + qtyText + '</span></div>' + srcHTML +
+                       '<span class="mat-need">' + qtyText + '</span></div>' + mqHTML + srcHTML +
                    '</div>';
     }
 
@@ -4633,10 +4706,442 @@
         if (!box || !craftData) return;
         var totals = cartMaterials();
         var keys = Object.keys(totals).sort(function (a, b) { return totals[b] - totals[a]; });
-        box.innerHTML = '<div class="cart-section-label">Materials needed (' + keys.length + ')</div>' +
-            mineTheseHTML(keys.map(function (k) { return k.split('|')[0]; })) +
+        var names = keys.map(function (k) { return k.split('|')[0]; });
+        box.innerHTML = '<div class="cart-section-label">Shopping list</div>' + cartToolsHTML() +
+            '<div id="cartShareOut"></div>' +
+            oneStopHTML(names) +
+            '<div class="cart-section-label">Materials needed (' + keys.length + ')</div>' +
+            mineTheseHTML(names) +
             keys.map(matBlockHTML).join('');
     }
+
+    var BF_SELF = 'https://quattrobaje3na-png.github.io/Star-Citizen-Blueprint-Finder-Mission-Contract-Rewards-Guide/';
+    var BF_PAGE = 'citizen-starter-guide.com/star-citizen-blueprint-finder/';
+    var MAT_XREF = {"agricium":["Agricium","Agricium"],"aluminum":["Aluminum","Aluminum"],"aphorite":["Aphorite","Aphorite"],"aslarite":["Aslarite","Aslarite"],"beradom":["Beradom","Beradom"],"beryl":["Beryl","Beryl"],"bexalite":["Bexalite","Bexalite"],"borase":["Borase","Borase"],"carinite":["Carinite","Carinite"],"carinite-pure":["","Carinitepure"],"copper":["Copper","Copper"],"corundum":["Corundum","Corundum"],"dolivine":["Dolivine","Dolivine"],"feynmaline":["Feynmaline","Feynmaline"],"glacosite":["Glacosite","Glacosite"],"gold":["Gold","Gold"],"hadanite":["Hadanite","Hadanite"],"hephaestanite":["Hephaestanite","Hephaestanite"],"iron":["Iron","Iron"],"jaclium":["","Jaclium"],"janalite":["Janalite","Janalite"],"laranite":["Laranite","Laranite"],"lindinium":["Lindinium","Lindinium"],"ouratite":["Ouratite","Ouratite"],"pressurized-ice":["Pressurized Ice","Pressurized Ice"],"quantainium":["Quantainium","Quantainium"],"quartz":["Quartz","Quartz"],"riccite":["Riccite","Riccite"],"sadaryx":["Sadaryx","Sadaryx"],"saldynium":["Saldynium (Ore)","Saldynium"],"savrilium":["Savrilium","Savrilium"],"silicon":["Silicon","Silicon"],"stileron":["Stileron","Stileron"],"taranite":["Taranite","Taranite"],"tin":["Tin","Tin"],"titanium":["Titanium","Titanium"],"torite":["Torite","Torite"],"tungsten":["Tungsten","Tungsten"],"yormandi-eye":["Yormandi Eye",""]};
+    var cartBuffer = 0;
+    var CART_PREV_KEY = 'sc_craft_cart_prev_v1';
+
+    function matSlug(v) {
+        return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+    function matResolve(v) {
+        var low = String(v || '').trim().toLowerCase(), k = matSlug(v);
+        if (MAT_XREF[k]) return MAT_XREF[k][0];
+        for (var key in MAT_XREF) {
+            var e = MAT_XREF[key];
+            if (e[0].toLowerCase() === low || e[1].toLowerCase() === low) return e[0];
+        }
+        return '';
+    }
+    function matKnownUnused(v) {
+        var low = String(v || '').trim().toLowerCase(), k = matSlug(v), e = MAT_XREF[k];
+        if (!e) for (var key in MAT_XREF) if (MAT_XREF[key][1].toLowerCase() === low) e = MAT_XREF[key];
+        return e && !e[0] ? (e[1] || v) : '';
+    }
+    function matUnit(benchName) {
+        for (var i = 0; i < craftData.length; i++) {
+            var ings = craftData[i].ingredients;
+            for (var slot in ings) if (ings[slot].material_name === benchName) return ings[slot].quantity_unit || 'SCU';
+        }
+        return 'SCU';
+    }
+    function matMiningName(benchName) {
+        for (var key in MAT_XREF) if (MAT_XREF[key][0] === benchName) return MAT_XREF[key][1];
+        return '';
+    }
+    function fmtQty(qty, unit) {
+        return unit === 'items' ? Math.ceil(qty - 1e-9) + ' ea' : (Math.round(qty * 1000) / 1000) + ' SCU';
+    }
+    function setCartBuffer(v) { cartBuffer = parseFloat(v) || 0; renderCartMats(); }
+
+    function cartMinQuality() {
+        var out = {};
+        if (!craftData) return out;
+        var byId = {};
+        craftData.forEach(function (b) { byId[b.id] = b; });
+        for (var id in craftCart) {
+            var bp = byId[id];
+            if (!bp) continue;
+            for (var slot in bp.ingredients) {
+                var ing = bp.ingredients[slot], q = ing.minQuality || 0;
+                if (q < 2) continue;
+                var cur = out[ing.material_name];
+                if (!cur || q > cur.q) out[ing.material_name] = { q: q, bp: bp.display_name };
+            }
+        }
+        return out;
+    }
+
+    function cartHomeSystem() {
+        var here = (cartLocation || '').trim().toLowerCase(), sys = '';
+        if (!here) return '';
+        craftSources.forEach(function (loc) { if (loc.name.toLowerCase() === here) sys = loc.system; });
+        if (!sys) craftSources.forEach(function (loc) { if (loc.system.toLowerCase() === here) sys = loc.system; });
+        return sys;
+    }
+    function oneStopPlaces(names) {
+        var want = {}, home = cartHomeSystem(), out = [];
+        names.forEach(function (n) { want[n] = 1; });
+        craftSources.forEach(function (loc) {
+            if (home && loc.system !== home) return;
+            var hit = Object.keys(loc.mats).filter(function (m) { return want[m]; });
+            if (hit.length < 2) return;
+            var sum = 0;
+            hit.forEach(function (m) { sum += loc.mats[m][0]; });
+            out.push({ name: loc.name, system: loc.system, mats: hit.sort(), sum: sum });
+        });
+        out.sort(function (a, b) {
+            return b.mats.length - a.mats.length || b.sum - a.sum || a.name.localeCompare(b.name);
+        });
+        return out.slice(0, 5);
+    }
+    function oneStopHTML(names) {
+        var list = oneStopPlaces(names);
+        if (!list.length) return '';
+        return '<div class="cart-section-label">One-stop places</div>' +
+            '<div class="craft-note">Places that yield two or more of these materials' +
+            (cartHomeSystem() ? ', in ' + cartHomeSystem() : '') + '.</div>' +
+            list.map(function (o) {
+                return '<div class="onestop-line">' + sourceLink(o) + ' &middot; ' + o.system + ': ' +
+                    o.mats.join(', ') + '</div>';
+            }).join('');
+    }
+
+    function cartToolsHTML() {
+        var opt = function (v, t) {
+            return '<option value="' + v + '"' + (cartBuffer === v ? ' selected' : '') + '>' + t + '</option>';
+        };
+        return '<div class="cart-tools">' +
+            '<label class="cart-buf">Extra for losses<select onchange="setCartBuffer(this.value)">' +
+              opt(0, 'None') + opt(0.15, '+15%') + opt(0.25, '+25%') + '</select></label>' +
+            '<button type="button" class="cart-act" onclick="cartShare(\'discord\')">Copy For Discord</button>' +
+            '<button type="button" class="cart-act" onclick="cartShare(\'check\')">Copy Checklist</button>' +
+            '<button type="button" class="cart-act" onclick="cartShare(\'link\')">Copy Cart Link</button>' +
+            '<button type="button" class="cart-act" onclick="cartImage()">Make An Image</button>' +
+            '</div>';
+    }
+
+    function cartSummary() {
+        var byId = {}, d = { bps: [], mats: [], one: [] };
+        (craftData || []).forEach(function (b) { byId[b.id] = b; });
+        Object.keys(craftCart).forEach(function (id) {
+            if (byId[id]) d.bps.push([byId[id].display_name, craftCart[id]]);
+        });
+        var totals = cartMaterials();
+        var mq = cartMinQuality();
+        Object.keys(totals).sort(function (a, b) { return totals[b] - totals[a]; }).forEach(function (k) {
+            var p = k.split('|');
+            d.mats.push({ name: p[0], unit: p[1], qty: totals[k] * (1 + cartBuffer),
+                          src: sourcesFor(p[0]).slice(0, 3), mq: mq[p[0]] });
+        });
+        d.one = oneStopPlaces(d.mats.map(function (m) { return m.name; }));
+        return d;
+    }
+    function cartLink() {
+        return BF_SELF + '#cart/' + Object.keys(craftCart).map(function (id) {
+            return encodeURIComponent(id) + 'x' + craftCart[id];
+        }).join(',');
+    }
+    function srcText(m, withRate) {
+        if (!m.src.length) return 'not mined; salvage, loot or a shop';
+        return m.src.map(function (r) {
+            return withRate ? r.name + ' (' + r.method + ', ' + r.chance.toFixed(1) + '%)' : r.name;
+        }).join(', ');
+    }
+    function discordText() {
+        var d = cartSummary(), L = [];
+        L.push('**Crafting list** (' + d.bps.length + ' blueprint' + (d.bps.length === 1 ? '' : 's') + ')');
+        d.bps.forEach(function (b) { L.push('- ' + b[1] + 'x ' + b[0]); });
+        L.push('');
+        L.push('**Materials**' + (cartBuffer ? ' (+' + Math.round(cartBuffer * 100) + '% extra for losses)' : ''));
+        d.mats.forEach(function (m) {
+            L.push('- **' + fmtQty(m.qty, m.unit) + '** ' + m.name + ': ' + srcText(m, true));
+            if (m.mq) L.push('  - Quality ' + m.mq.q + ' or better, for ' + m.mq.bp);
+        });
+        if (d.one.length) {
+            L.push('');
+            L.push('**One-stop places**');
+            d.one.forEach(function (o) { L.push('- ' + o.name + ' (' + o.system + '): ' + o.mats.join(', ')); });
+        }
+        L.push('');
+        L.push('Open this list: <' + cartLink() + '>');
+        return L.join('\n');
+    }
+    function checklistText() {
+        var d = cartSummary(), L = [];
+        L.push('Crafting: ' + d.bps.map(function (b) { return b[1] + 'x ' + b[0]; }).join(', '));
+        d.mats.forEach(function (m) {
+            L.push('[ ] ' + fmtQty(m.qty, m.unit) + ' ' + m.name + ': ' + srcText(m, false) +
+                   (m.mq ? ' (quality ' + m.mq.q + '+)' : ''));
+        });
+        return L.join('\n');
+    }
+    function cartShare(kind) {
+        var out = document.getElementById('cartShareOut');
+        if (!out) return;
+        var text = kind === 'discord' ? discordText() : (kind === 'check' ? checklistText() : cartLink());
+        out.innerHTML = '<div class="cart-share-status" role="status"></div>' +
+            '<textarea class="cart-share-text" readonly rows="' + (kind === 'link' ? 2 : 8) +
+            '" aria-label="Text to copy"></textarea>';
+        var ta = out.querySelector('textarea'), st = out.querySelector('.cart-share-status');
+        ta.value = text;
+        function manual() {
+            ta.focus();
+            ta.select();
+            st.textContent = 'Copying is blocked here. The text is selected: press Ctrl+C, or long-press on a phone.';
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+                st.textContent = 'Copied. Paste it where you need it.';
+            }, manual);
+        } else {
+            manual();
+        }
+    }
+
+    function wrapCanvasText(x, text, maxW) {
+        var words = String(text).split(' '), lines = [], cur = '';
+        words.forEach(function (w) {
+            var t = cur ? cur + ' ' + w : w;
+            if (cur && x.measureText(t).width > maxW) { lines.push(cur); cur = w; } else { cur = t; }
+        });
+        if (cur) lines.push(cur);
+        return lines;
+    }
+    function drawCartCard(d) {
+        var W = 900, S = 2, P = 36, ui = 'Rajdhani, system-ui, sans-serif', mono = "'Share Tech Mono', monospace";
+        var c = document.createElement('canvas'), x = c.getContext('2d');
+        var rows = [];
+        function row(t, o) { o = o || {}; o.t = t; rows.push(o); }
+        row('CRAFTING SHOPPING LIST', { font: '700 26px Orbitron, ' + ui, color: '#00e5a0', h: 40 });
+        x.font = '600 18px ' + ui;
+        wrapCanvasText(x, d.bps.map(function (b) { return b[1] + 'x ' + b[0]; }).join(', '), W - 2 * P)
+            .forEach(function (l) { row(l, { font: '600 18px ' + ui, color: '#e0eaf5', h: 26 }); });
+        row('', { h: 10 });
+        row('MATERIALS' + (cartBuffer ? '  (+' + Math.round(cartBuffer * 100) + '% EXTRA FOR LOSSES)' : ''),
+            { font: '700 15px ' + ui, color: '#7f9bb3', h: 28, rule: true });
+        var shown = d.mats.slice(0, 18);
+        shown.forEach(function (m) {
+            row(m.name, { font: '700 19px ' + ui, color: '#e0eaf5', right: fmtQty(m.qty, m.unit), h: 26 });
+            x.font = '500 16px ' + ui;
+            wrapCanvasText(x, srcText(m, true), W - 2 * P - 16).forEach(function (l) {
+                row(l, { font: '500 16px ' + ui, color: '#9fb6c9', indent: 16, h: 22 });
+            });
+            if (m.mq) row('Quality ' + m.mq.q + ' or better, for ' + m.mq.bp,
+                          { font: '600 16px ' + ui, color: '#ff9500', indent: 16, h: 22 });
+            row('', { h: 6 });
+        });
+        if (d.mats.length > shown.length) {
+            row('+' + (d.mats.length - shown.length) + ' more materials in the cart', { font: '500 16px ' + ui, color: '#9fb6c9', h: 24 });
+        }
+        if (d.one.length) {
+            row('', { h: 6 });
+            row('ONE-STOP PLACES', { font: '700 15px ' + ui, color: '#7f9bb3', h: 28, rule: true });
+            d.one.forEach(function (o) {
+                x.font = '500 16px ' + ui;
+                wrapCanvasText(x, o.name + ' (' + o.system + '): ' + o.mats.join(', '), W - 2 * P).forEach(function (l) {
+                    row(l, { font: '500 16px ' + ui, color: '#e0eaf5', h: 22 });
+                });
+            });
+        }
+        row('', { h: 14 });
+        row('Citizen Starter Guide  |  ' + BF_PAGE, { font: '15px ' + mono, color: '#7f9bb3', h: 24, rule: true });
+        var H = P;
+        rows.forEach(function (r) { H += r.h; });
+        H += P - 10;
+        c.width = W * S;
+        c.height = H * S;
+        x = c.getContext('2d');
+        x.scale(S, S);
+        x.fillStyle = '#050709';
+        x.fillRect(0, 0, W, H);
+        x.fillStyle = '#0c0f14';
+        x.fillRect(12, 12, W - 24, H - 24);
+        x.strokeStyle = '#172030';
+        x.lineWidth = 1;
+        x.strokeRect(12.5, 12.5, W - 25, H - 25);
+        x.fillStyle = '#00e5a0';
+        x.fillRect(12, 12, 4, H - 24);
+        var y = P;
+        x.textBaseline = 'alphabetic';
+        rows.forEach(function (r) {
+            if (r.rule) {
+                x.fillStyle = '#172030';
+                x.fillRect(P, y + 2, W - 2 * P, 1);
+            }
+            if (r.t) {
+                x.font = r.font;
+                x.fillStyle = r.color;
+                x.textAlign = 'left';
+                x.fillText(r.t, P + (r.indent || 0), y + r.h - 7);
+                if (r.right) {
+                    x.textAlign = 'right';
+                    x.fillStyle = '#00e5a0';
+                    x.fillText(r.right, W - P, y + r.h - 7);
+                }
+            }
+            y += r.h;
+        });
+        return c;
+    }
+    function cartImage() {
+        var out = document.getElementById('cartShareOut');
+        if (!out) return;
+        var d = cartSummary();
+        var go = function () {
+            var c = drawCartCard(d);
+            c.toBlob(function (blob) {
+                if (!blob) return;
+                var url = URL.createObjectURL(blob);
+                var canShare = false;
+                try {
+                    canShare = !!(navigator.canShare && navigator.canShare({ files: [new File([blob], 'crafting-list.png', { type: 'image/png' })] }));
+                } catch (e) {}
+                out.innerHTML = '<div class="cart-share-status" role="status">Right-click the image, or long-press on a phone, to copy or save it.</div>' +
+                    '<img class="cart-card-img" src="' + url + '" alt="Shopping list image: ' + d.bps.length +
+                      ' blueprints, ' + d.mats.length + ' materials with where to mine them">' +
+                    '<div class="cart-tools">' +
+                      '<a class="cart-act" download="crafting-list.png" href="' + url + '">Download PNG</a>' +
+                      '<button type="button" class="cart-act" id="cartCopyImg">Copy Image</button>' +
+                      (canShare ? '<button type="button" class="cart-act" id="cartShareImg">Share</button>' : '') +
+                    '</div>';
+                var st = out.querySelector('.cart-share-status');
+                document.getElementById('cartCopyImg').onclick = function () {
+                    if (!(navigator.clipboard && window.ClipboardItem)) {
+                        st.textContent = 'This browser cannot copy images here. Right-click the image, or long-press on a phone.';
+                        return;
+                    }
+                    navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function () {
+                        st.textContent = 'Image copied. Paste it into Discord or a chat.';
+                    }, function () {
+                        st.textContent = 'Copying is blocked here. Right-click the image, or long-press on a phone.';
+                    });
+                };
+                var sh = document.getElementById('cartShareImg');
+                if (sh) sh.onclick = function () {
+                    navigator.share({ files: [new File([blob], 'crafting-list.png', { type: 'image/png' })],
+                                      title: 'Crafting shopping list' }).catch(function () {});
+                };
+            }, 'image/png');
+        };
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+    }
+
+    function whenCraftData(cb) {
+        if (craftData) { cb(); return; }
+        loadCraftData();
+        var tries = 0;
+        var t = setInterval(function () {
+            if (craftData) { clearInterval(t); cb(); }
+            else if (++tries > 150) clearInterval(t);
+        }, 100);
+    }
+    function showCraftMode() {
+        var tab = document.querySelector('.mode-tab[onclick*="\'craft\'"]');
+        if (tab && !tab.classList.contains('active')) switchMode('craft', tab);
+    }
+    function openMaterial(name) {
+        var counts = {};
+        craftData.forEach(function (b) { if (usesMaterial(b, name)) counts[b.kind] = (counts[b.kind] || 0) + 1; });
+        var kind = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0];
+        if (kind) {
+            var el = document.querySelector('#craftTabs .tab[onclick*="\'' + kind + '\'"]');
+            if (el) switchCraftTab(kind, el);
+        }
+        var sel = document.getElementById('craftMaterial');
+        if (sel) { sel.value = name; renderCraft(); }
+        var view = document.getElementById('craftView');
+        if (view) view.scrollIntoView({ block: 'start' });
+    }
+    function openCartLink(body) {
+        var byId = {}, next = {}, n = 0;
+        craftData.forEach(function (b) { byId[b.id] = 1; });
+        body.split(',').forEach(function (part) {
+            var m = part.match(/^(.+)x(\d+)$/);
+            if (!m) return;
+            var id = decodeURIComponent(m[1]), q = Math.min(999, parseInt(m[2], 10) || 0);
+            if (byId[id] && q > 0) { next[id] = q; n++; }
+        });
+        if (!n) return;
+        try {
+            if (Object.keys(craftCart).length) localStorage.setItem(CART_PREV_KEY, JSON.stringify(craftCart));
+        } catch (e) {}
+        craftCart = next;
+        saveCart();
+        updateCartBadge();
+        renderCraft();
+        openCart();
+    }
+    function haveCraftable(have) {
+        var res = [];
+        craftData.forEach(function (bp) {
+            var times = Infinity, any = false;
+            for (var slot in bp.ingredients) {
+                var ing = bp.ingredients[slot], q = ing.quantity || 0;
+                if (!q) continue;
+                any = true;
+                times = Math.min(times, Math.floor((have[ing.material_name] || 0) / q + 1e-9));
+            }
+            if (any && times >= 1) res.push({ bp: bp, times: times });
+        });
+        var times = {};
+        res.forEach(function (r) { times[r.bp.id] = r.times; });
+        return groupBlueprints(res.map(function (r) { return r.bp; })).map(function (g) {
+            return { g: g, times: times[g.rep.id] };
+        }).sort(function (a, b) {
+            return a.g.rep.kind.localeCompare(b.g.rep.kind) || a.g.stem.localeCompare(b.g.stem);
+        });
+    }
+    function openHaveLink(body) {
+        var have = {}, got = [], unknown = [], unused = [];
+        body.split(',').forEach(function (part) {
+            var i = part.lastIndexOf(':');
+            if (i < 1) return;
+            var raw = decodeURIComponent(part.slice(0, i)), q = parseFloat(part.slice(i + 1));
+            var name = matResolve(raw);
+            if (!name) { (matKnownUnused(raw) ? unused.push(matKnownUnused(raw)) : unknown.push(raw)); return; }
+            if (q > 0) { have[name] = (have[name] || 0) + q; }
+        });
+        Object.keys(have).forEach(function (n) { got.push(fmtQty(have[n], matUnit(n)) + ' ' + n); });
+        var list = haveCraftable(have);
+        document.getElementById('cartModal').style.display = 'block';
+        var box = document.getElementById('cartBody');
+        var shown = list.slice(0, 80);
+        box.innerHTML = '<div class="cart-section-label">What you can craft with your cargo</div>' +
+            '<div class="craft-note">Cargo: ' + (got.join(', ') || 'none recognised') +
+            (unused.length ? '. No blueprint uses: ' + unused.join(', ') : '') +
+            (unknown.length ? '. Not recognised: ' + unknown.join(', ') : '') +
+            '. Material quality is not known here, so check each blueprint\'s minimum before you craft.</div>' +
+            (shown.length ? shown.map(function (r) {
+                var g = r.g, bp = g.rep;
+                return '<div class="have-line"><span>' + (g.variants.length > 1 ? g.stem : bp.display_name) +
+                    ' <small>' + (CRAFT_KIND_LABEL[bp.kind] || bp.kind) +
+                    (g.variants.length > 1 ? ', ' + g.variants.length + ' finishes' : '') + '</small></span>' +
+                    '<span>' + r.times + 'x <button type="button" class="cart-act" onclick="addToCart(\'' + enc(bp.id) +
+                    '\')">Add To Cart</button></span></div>';
+            }).join('') : '<div class="cart-empty">That cargo does not cover any whole blueprint.</div>') +
+            (list.length > shown.length ? '<div class="craft-note">' + (list.length - shown.length) + ' more not shown.</div>' : '') +
+            '<div class="cart-tools" style="margin-top:10px;"><button type="button" class="cart-act" onclick="renderCart()">Show My Cart</button></div>';
+    }
+    function handleBfHash() {
+        var raw = (location.hash || '').replace(/^#/, '');
+        var m = raw.match(/^(mat|cart|have)\/(.+)$/);
+        if (!m) return;
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+        showCraftMode();
+        whenCraftData(function () {
+            if (m[1] === 'mat') {
+                var name = matResolve(decodeURIComponent(m[2]));
+                if (name) { closeCart(); openMaterial(name); }
+            } else if (m[1] === 'cart') {
+                openCartLink(m[2]);
+            } else {
+                openHaveLink(m[2]);
+            }
+        });
+    }
+    window.addEventListener('load', function () { setTimeout(handleBfHash, 0); });
+    window.addEventListener('hashchange', handleBfHash);
 
     function fingerprintOf(bp) {
         var rec = [], mods = [];
