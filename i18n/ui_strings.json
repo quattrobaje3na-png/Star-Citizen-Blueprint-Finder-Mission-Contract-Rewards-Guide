@@ -534,6 +534,306 @@
       "fr": "Armes de vaisseau",
       "ja": "シップウェポン",
       "zh": "飞船武器"
+    },
+    "Where Else To Get It": {
+      "de": "Weitere Bezugsquellen",
+      "fr": "Où l'obtenir autrement",
+      "ja": "ほかの入手方法",
+      "zh": "其他获取途径"
+    },
+    "Hide Where Else To Get It": {
+      "de": "Weitere Bezugsquellen ausblenden",
+      "fr": "Masquer les autres sources",
+      "ja": "ほかの入手方法を隠す",
+      "zh": "隐藏其他获取途径"
+    },
+    "Sold At": {
+      "de": "Erhältlich bei",
+      "fr": "En vente à",
+      "ja": "販売場所",
+      "zh": "出售地点"
+    },
+    "Found As Loot": {
+      "de": "Als Beute zu finden",
+      "fr": "Trouvé comme butin",
+      "ja": "戦利品として入手",
+      "zh": "作为战利品获得"
+    },
+    "Contract Rewards": {
+      "de": "Vertragsbelohnungen",
+      "fr": "Récompenses de contrat",
+      "ja": "契約報酬",
+      "zh": "合同奖励"
+    },
+    "Wikelo Trades": {
+      "de": "Wikelo-Tauschgeschäfte",
+      "fr": "Échanges Wikelo",
+      "ja": "Wikelo の交換",
+      "zh": "Wikelo 交易"
+    },
+    "Paid By Contracts": {
+      "de": "Bezahlt durch Verträge",
+      "fr": "Payé par des contrats",
+      "ja": "契約の報酬として支払い",
+      "zh": "由合同支付"
+    },
+    "The percentage is this item’s share of the loot table at that spot, not the chance per box.": {
+      "de": "Der Prozentwert ist der Anteil dieses Gegenstands an der Beutetabelle an diesem Ort, nicht die Chance pro Kiste.",
+      "fr": "Le pourcentage est la part de cet objet dans la table de butin à cet endroit, pas la chance par caisse.",
+      "ja": "パーセンテージはその場所の戦利品テーブルに占めるこのアイテムの割合で、箱ごとの確率ではありません。",
+      "zh": "百分比是该物品在该地点战利品表中的占比，而不是每个箱子的掉落几率。"
+    },
+    "contract needed": {
+      "de": "Vertrag nötig",
+      "fr": "contrat requis",
+      "ja": "契約が必要",
+      "zh": "需要合同"
+    },
+    "Wikelo trades": {
+      "de": "Wikelo tauscht",
+      "fr": "Wikelo échange",
+      "ja": "Wikelo は",
+      "zh": "Wikelo 用"
+    },
+    "Wikelo gives this for": {
+      "de": "Wikelo gibt dies für",
+      "fr": "Wikelo donne ceci contre",
+      "ja": "Wikelo がこれと交換するもの",
+      "zh": "Wikelo 用以下物品交换此物"
+    },
+    "The Item Finder lists no shop, loot spot, contract reward or Wikelo trade for this item. Crafting may be the only way to get it.": {
+      "de": "Der Item Finder kennt für diesen Gegenstand keinen Laden, keinen Beuteort, keine Vertragsbelohnung und keinen Wikelo-Tausch. Vielleicht bekommst du ihn nur durch Herstellen.",
+      "fr": "L'Item Finder ne recense ni boutique, ni lieu de butin, ni récompense de contrat, ni échange Wikelo pour cet objet. La fabrication est peut-être le seul moyen de l'obtenir.",
+      "ja": "Item Finder には、このアイテムの店舗、戦利品の場所、契約報酬、Wikelo の交換が登録されていません。入手方法はクラフトだけかもしれません。",
+      "zh": "Item Finder 中没有该物品的商店、战利品地点、合同奖励或 Wikelo 交易。制造可能是唯一的获取方式。"
+    },
+    "Open In The Item Finder": {
+      "de": "Im Item Finder öffnen",
+      "fr": "Ouvrir dans l'Item Finder",
+      "ja": "Item Finder で開く",
+      "zh": "在 Item Finder 中打开"
+    },
+    "Asking the Item Finder...": {
+      "de": "Frage den Item Finder ab...",
+      "fr": "Interrogation de l'Item Finder...",
+      "ja": "Item Finder に問い合わせ中...",
+      "zh": "正在查询 Item Finder..."
+    },
+    "Loading the crafting database...": {
+      "de": "Lade die Herstellungsdatenbank...",
+      "fr": "Chargement de la base de fabrication...",
+      "ja": "クラフトデータベースを読み込み中...",
+      "zh": "正在加载制造数据库..."
+    },
+    "The crafting database could not be loaded.": {
+      "de": "Die Herstellungsdatenbank konnte nicht geladen werden.",
+      "fr": "La base de fabrication n'a pas pu être chargée.",
+      "ja": "クラフトデータベースを読み込めませんでした。",
+      "zh": "无法加载制造数据库。"
+    },
+    "The Item Finder has no entry for this item.": {
+      "de": "Der Item Finder hat keinen Eintrag für diesen Gegenstand.",
+      "fr": "L'Item Finder n'a aucune fiche pour cet objet.",
+      "ja": "Item Finder にこのアイテムの項目はありません。",
+      "zh": "Item Finder 中没有该物品的条目。"
+    },
+    "The Item Finder is being updated. Try again in a few minutes.": {
+      "de": "Der Item Finder wird gerade aktualisiert. Versuch es in ein paar Minuten noch einmal.",
+      "fr": "L'Item Finder est en cours de mise à jour. Réessayez dans quelques minutes.",
+      "ja": "Item Finder は更新中です。数分後にもう一度お試しください。",
+      "zh": "Item Finder 正在更新，请几分钟后再试。"
+    },
+    "This browser has used today’s Item Finder lookups. Try again tomorrow.": {
+      "de": "Dieser Browser hat die heutigen Item-Finder-Abfragen aufgebraucht. Versuch es morgen wieder.",
+      "fr": "Ce navigateur a utilisé toutes ses recherches Item Finder du jour. Réessayez demain.",
+      "ja": "このブラウザは本日の Item Finder 検索回数を使い切りました。明日もう一度お試しください。",
+      "zh": "此浏览器今天的 Item Finder 查询次数已用完，请明天再试。"
+    },
+    "Too many lookups at once. Wait a moment, then try again.": {
+      "de": "Zu viele Abfragen auf einmal. Warte kurz und versuch es dann noch einmal.",
+      "fr": "Trop de recherches à la fois. Patientez un instant, puis réessayez.",
+      "ja": "一度に検索しすぎています。少し待ってからもう一度お試しください。",
+      "zh": "查询过于频繁，请稍候再试。"
+    },
+    "Could not verify this browser for the Item Finder.": {
+      "de": "Dieser Browser konnte für den Item Finder nicht bestätigt werden.",
+      "fr": "Impossible de vérifier ce navigateur pour l'Item Finder.",
+      "ja": "このブラウザを Item Finder 用に確認できませんでした。",
+      "zh": "无法为 Item Finder 验证此浏览器。"
+    },
+    "The Item Finder could not be reached.": {
+      "de": "Der Item Finder ist nicht erreichbar.",
+      "fr": "L'Item Finder est injoignable.",
+      "ja": "Item Finder に接続できませんでした。",
+      "zh": "无法连接 Item Finder。"
+    },
+    "Try Again": {
+      "de": "Erneut versuchen",
+      "fr": "Réessayer",
+      "ja": "再試行",
+      "zh": "重试"
+    },
+    "Log In With Email": {
+      "de": "Mit E-Mail anmelden",
+      "fr": "Se connecter par e-mail",
+      "ja": "メールでログイン",
+      "zh": "使用邮箱登录"
+    },
+    "Email": {
+      "de": "E-Mail",
+      "fr": "E-mail",
+      "ja": "メール",
+      "zh": "邮箱"
+    },
+    "Password": {
+      "de": "Passwort",
+      "fr": "Mot de passe",
+      "ja": "パスワード",
+      "zh": "密码"
+    },
+    "Log In": {
+      "de": "Anmelden",
+      "fr": "Se connecter",
+      "ja": "ログイン",
+      "zh": "登录"
+    },
+    "The same email and password as My Hangar.": {
+      "de": "Dieselbe E-Mail und dasselbe Passwort wie bei My Hangar.",
+      "fr": "Le même e-mail et le même mot de passe que pour My Hangar.",
+      "ja": "My Hangar と同じメールアドレスとパスワードです。",
+      "zh": "与 My Hangar 相同的邮箱和密码。"
+    },
+    "Enter your email and password.": {
+      "de": "Gib deine E-Mail und dein Passwort ein.",
+      "fr": "Saisissez votre e-mail et votre mot de passe.",
+      "ja": "メールアドレスとパスワードを入力してください。",
+      "zh": "请输入邮箱和密码。"
+    },
+    "That email and password were not accepted.": {
+      "de": "Diese E-Mail und dieses Passwort wurden nicht akzeptiert.",
+      "fr": "Cet e-mail et ce mot de passe n'ont pas été acceptés.",
+      "ja": "そのメールアドレスとパスワードは受け付けられませんでした。",
+      "zh": "该邮箱和密码未被接受。"
+    },
+    "Cart and owned blueprints saved to your account.": {
+      "de": "Warenkorb und eigene Blaupausen in deinem Konto gespeichert.",
+      "fr": "Panier et plans possédés enregistrés sur votre compte.",
+      "ja": "カートと所持ブループリントをアカウントに保存しました。",
+      "zh": "购物车和已拥有的蓝图已保存到你的账户。"
+    },
+    "Your cart could not be saved to your account.": {
+      "de": "Dein Warenkorb konnte nicht in deinem Konto gespeichert werden.",
+      "fr": "Votre panier n'a pas pu être enregistré sur votre compte.",
+      "ja": "カートをアカウントに保存できませんでした。",
+      "zh": "无法将购物车保存到你的账户。"
+    },
+    "Your saved cart could not be read from your account.": {
+      "de": "Dein gespeicherter Warenkorb konnte nicht aus deinem Konto gelesen werden.",
+      "fr": "Le panier enregistré n'a pas pu être lu depuis votre compte.",
+      "ja": "アカウントに保存したカートを読み込めませんでした。",
+      "zh": "无法从你的账户读取已保存的购物车。"
+    },
+    "The cart or blueprint list is too large to save to your account.": {
+      "de": "Warenkorb oder Blaupausenliste sind zu groß, um sie im Konto zu speichern.",
+      "fr": "Le panier ou la liste de plans est trop volumineux pour être enregistré sur votre compte.",
+      "ja": "カートまたはブループリントの一覧が大きすぎてアカウントに保存できません。",
+      "zh": "购物车或蓝图列表太大，无法保存到你的账户。"
+    },
+    "Keep This Browser’s Instead": {
+      "de": "Stattdessen die Daten dieses Browsers behalten",
+      "fr": "Garder plutôt ceux de ce navigateur",
+      "ja": "このブラウザのデータを使う",
+      "zh": "改为保留此浏览器的数据"
+    },
+    "Org stock:": {
+      "de": "Org-Lager:",
+      "fr": "Stock de l'org :",
+      "ja": "組織の在庫：",
+      "zh": "组织库存："
+    },
+    "none": {
+      "de": "keins",
+      "fr": "aucun",
+      "ja": "なし",
+      "zh": "无"
+    },
+    "Your Org’s Stock": {
+      "de": "Lager deiner Org",
+      "fr": "Stock de votre org",
+      "ja": "組織の在庫",
+      "zh": "你的组织库存"
+    },
+    "Mine For This": {
+      "de": "Dafür abbauen",
+      "fr": "Miner pour ceci",
+      "ja": "このために採掘",
+      "zh": "为此采矿"
+    },
+    "Sends each blueprint in the cart to one of your crew sessions in the Mining Material Finder as a crafting order, so the crew can see what the ore is for.": {
+      "de": "Schickt jede Blaupause im Warenkorb als Herstellungsauftrag an eine deiner Crew-Sitzungen im Mining Material Finder, damit die Crew sieht, wofür das Erz gedacht ist.",
+      "fr": "Envoie chaque plan du panier comme commande de fabrication à l'une de vos sessions d'équipage dans le Mining Material Finder, pour que l'équipage sache à quoi sert le minerai.",
+      "ja": "カート内の各ブループリントを、Mining Material Finder のクルーセッションのひとつにクラフト注文として送ります。クルーは鉱石の用途を確認できます。",
+      "zh": "将购物车中的每张蓝图作为制造订单发送到你在 Mining Material Finder 中的一个团队会话，让团队知道矿石的用途。"
+    },
+    "Log in at the top of the page first.": {
+      "de": "Melde dich zuerst oben auf der Seite an.",
+      "fr": "Connectez-vous d'abord en haut de la page.",
+      "ja": "まずページ上部でログインしてください。",
+      "zh": "请先在页面顶部登录。"
+    },
+    "Choose A Crew Session": {
+      "de": "Crew-Sitzung wählen",
+      "fr": "Choisir une session d'équipage",
+      "ja": "クルーセッションを選ぶ",
+      "zh": "选择团队会话"
+    },
+    "You have no open crew session. Start one in the Crew tab of the": {
+      "de": "Du hast keine offene Crew-Sitzung. Starte eine im Crew-Tab des",
+      "fr": "Vous n'avez aucune session d'équipage ouverte. Lancez-en une dans l'onglet Crew du",
+      "ja": "開いているクルーセッションがありません。次のツールの Crew タブで開始してください：",
+      "zh": "你没有进行中的团队会话。请在以下工具的 Crew 标签页中创建一个："
+    },
+    ", then come back.": {
+      "de": " und komm dann zurück.",
+      "fr": ", puis revenez.",
+      "ja": "。その後ここに戻ってください。",
+      "zh": "，然后返回此处。"
+    },
+    "Crew session": {
+      "de": "Crew-Sitzung",
+      "fr": "Session d'équipage",
+      "ja": "クルーセッション",
+      "zh": "团队会话"
+    },
+    "Add Crafting Orders": {
+      "de": "Herstellungsaufträge hinzufügen",
+      "fr": "Ajouter les commandes de fabrication",
+      "ja": "クラフト注文を追加",
+      "zh": "添加制造订单"
+    },
+    "Reading your crew sessions...": {
+      "de": "Lese deine Crew-Sitzungen...",
+      "fr": "Lecture de vos sessions d'équipage...",
+      "ja": "クルーセッションを読み込み中...",
+      "zh": "正在读取你的团队会话..."
+    },
+    "Your crew sessions could not be read.": {
+      "de": "Deine Crew-Sitzungen konnten nicht gelesen werden.",
+      "fr": "Vos sessions d'équipage n'ont pas pu être lues.",
+      "ja": "クルーセッションを読み込めませんでした。",
+      "zh": "无法读取你的团队会话。"
+    },
+    "Open The Session": {
+      "de": "Sitzung öffnen",
+      "fr": "Ouvrir la session",
+      "ja": "セッションを開く",
+      "zh": "打开会话"
+    },
+    "The session refused the orders. Only members of a session can add orders: join it in the Crew tab first.": {
+      "de": "Die Sitzung hat die Aufträge abgelehnt. Nur Mitglieder einer Sitzung können Aufträge hinzufügen: tritt ihr zuerst im Crew-Tab bei.",
+      "fr": "La session a refusé les commandes. Seuls les membres d'une session peuvent ajouter des commandes : rejoignez-la d'abord dans l'onglet Crew.",
+      "ja": "セッションが注文を拒否しました。注文を追加できるのはセッションのメンバーだけです。先に Crew タブで参加してください。",
+      "zh": "会话拒绝了这些订单。只有会话成员才能添加订单：请先在 Crew 标签页中加入。"
     }
   },
   "patterns": [
@@ -926,6 +1226,198 @@
       "fr": "Sac à dos$1",
       "ja": "バックパック$1",
       "zh": "背包$1"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^seen (\\d{4}-\\d{2}-\\d{2})$",
+      "de": "gesehen am $1",
+      "fr": "vu le $1",
+      "ja": "$1 に確認",
+      "zh": "$1 确认"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^Such as (.+)$",
+      "de": "Zum Beispiel $1",
+      "fr": "Par exemple $1",
+      "ja": "例：$1",
+      "zh": "例如 $1"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^\\(([\\d,]+) places\\)$",
+      "de": "($1 Orte)",
+      "fr": "($1 lieux)",
+      "ja": "（$1 か所）",
+      "zh": "（$1 个地点）"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^Contracts that go there: (.+)$",
+      "de": "Verträge, die dorthin führen: $1",
+      "fr": "Contrats qui y mènent : $1",
+      "ja": "そこへ向かう契約：$1",
+      "zh": "前往该地的合同：$1"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^(\\d+) more$",
+      "de": "$1 weitere",
+      "fr": "$1 de plus",
+      "ja": "ほか $1 件",
+      "zh": "另外 $1 项"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^(\\d+) of these for 1 Wikelo Favor$",
+      "de": "$1 Stück gegen 1 Wikelo Favor",
+      "fr": "$1 de ceux-ci contre 1 Wikelo Favor",
+      "ja": "これ $1 個を Wikelo Favor 1 個と交換します",
+      "zh": "$1 个此物品交换 1 个 Wikelo Favor"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^Wikelo takes this in 1 trade$",
+      "de": "Wikelo nimmt dies in 1 Tausch an",
+      "fr": "Wikelo accepte ceci dans 1 échange",
+      "ja": "Wikelo は 1 件の交換でこれを受け取ります",
+      "zh": "Wikelo 在 1 项交易中收取此物"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^Wikelo takes this in (\\d+) trades$",
+      "de": "Wikelo nimmt dies in $1 Tauschgeschäften an",
+      "fr": "Wikelo accepte ceci dans $1 échanges",
+      "ja": "Wikelo は $1 件の交換でこれを受け取ります",
+      "zh": "Wikelo 在 $1 项交易中收取此物"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^takes (\\d+)$",
+      "de": "nimmt $1",
+      "fr": "en prend $1",
+      "ja": "$1 個必要",
+      "zh": "需要 $1 个"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^Gives (.+)$",
+      "de": "Gibt $1",
+      "fr": "Donne $1",
+      "ja": "入手：$1",
+      "zh": "获得 $1"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^Costs (.+)$",
+      "de": "Kostet $1",
+      "fr": "Coûte $1",
+      "ja": "必要：$1",
+      "zh": "花费 $1"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^up to (\\d+) each$",
+      "de": "bis zu $1 je Vertrag",
+      "fr": "jusqu'à $1 chacun",
+      "ja": "1 件につき最大 $1",
+      "zh": "每个最多 $1"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^Loaded the cart and blueprint list saved to your account on (.+), which is newer than this browser’s\\.$",
+      "de": "Warenkorb und Blaupausenliste aus deinem Konto vom $1 geladen; sie sind neuer als die dieses Browsers.",
+      "fr": "Panier et liste de plans enregistrés sur votre compte le $1 chargés : ils sont plus récents que ceux de ce navigateur.",
+      "ja": "アカウントに $1 に保存されたカートとブループリント一覧を読み込みました。このブラウザのものより新しいデータです。",
+      "zh": "已载入你账户中于 $1 保存的购物车和蓝图列表，它们比此浏览器中的更新。"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^Owned in your org by (.+)$",
+      "de": "In deiner Org im Besitz von $1",
+      "fr": "Possédé dans votre org par $1",
+      "ja": "組織内の所持者：$1",
+      "zh": "组织中拥有者：$1"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^and (\\d+) more$",
+      "de": "und $1 weitere",
+      "fr": "et $1 autres",
+      "ja": "ほか $1 人",
+      "zh": "以及另外 $1 人"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^([\\d.]+ (?:SCU|ea)) at quality (\\d+)\\+$",
+      "de": "$1 ab Qualität $2",
+      "fr": "$1 de qualité $2 ou plus",
+      "ja": "品質 $2 以上：$1",
+      "zh": "品质 $2 及以上：$1"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^plus ([\\d.]+ (?:SCU|ea)) raw ore to refine$",
+      "de": "plus $1 Roherz zum Raffinieren",
+      "fr": "plus $1 de minerai brut à raffiner",
+      "ja": "さらに精製待ちの原鉱 $1",
+      "zh": "另有 $1 原矿待精炼"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^What the stock in (.+) covers on its own for each blueprint, counting only material at or above each slot’s minimum quality\\. Raw ore is not counted until it is refined\\.$",
+      "de": "Was das Lager von $1 für jede Blaupause allein abdeckt. Gezählt wird nur Material, das die Mindestqualität des jeweiligen Slots erreicht. Roherz zählt erst nach dem Raffinieren.",
+      "fr": "Ce que le stock de $1 couvre à lui seul pour chaque plan, en ne comptant que le matériau au niveau ou au-dessus de la qualité minimale de chaque emplacement. Le minerai brut n'est compté qu'une fois raffiné.",
+      "ja": "$1 の在庫だけで各ブループリントをどこまで賄えるかを示します。各スロットの最低品質を満たす素材だけを数えます。原鉱は精製するまで数えません。",
+      "zh": "$1 的库存单独能满足每张蓝图的数量，只计算达到各槽位最低品质的材料。原矿在精炼前不计入。"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^1 lot is drawn past empty and counts as nothing\\.$",
+      "de": "1 Posten ist überzogen und zählt als null.",
+      "fr": "1 lot est épuisé au-delà de zéro et compte pour rien.",
+      "ja": "1 件のロットは残量を超えて引き出されており、0 として数えます。",
+      "zh": "1 批库存已透支，按 0 计算。"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^(\\d+) lots are drawn past empty and count as nothing\\.$",
+      "de": "$1 Posten sind überzogen und zählen als null.",
+      "fr": "$1 lots sont épuisés au-delà de zéro et comptent pour rien.",
+      "ja": "$1 件のロットは残量を超えて引き出されており、0 として数えます。",
+      "zh": "$1 批库存已透支，按 0 计算。"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^enough for (\\d+) of (\\d+)$",
+      "de": "reicht für $1 von $2",
+      "fr": "suffit pour $1 sur $2",
+      "ja": "$2 個中 $1 個分",
+      "zh": "足够 $2 个中的 $1 个"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^Adding (\\d+) crafting orders?\\.\\.\\.$",
+      "de": "Füge $1 Herstellungsaufträge hinzu...",
+      "fr": "Ajout de $1 commande(s) de fabrication...",
+      "ja": "クラフト注文を $1 件追加中...",
+      "zh": "正在添加 $1 个制造订单..."
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^Added (\\d+) crafting orders? to (.+)\\.$",
+      "de": "$1 Herstellungsaufträge zu $2 hinzugefügt.",
+      "fr": "$1 commande(s) de fabrication ajoutée(s) à $2.",
+      "ja": "$2 にクラフト注文を $1 件追加しました。",
+      "zh": "已向 $2 添加 $1 个制造订单。"
+    },
+    {
+      "_comment": "Added 2026-12-10 (Item Finder panel, account save, org library, org stock, Mine For This). Hand-written, not machine output; have a native speaker check.",
+      "regex": "^Added (\\d+), then the session refused the rest\\. Only members of a session can add orders: join it in the Crew tab first\\.$",
+      "de": "$1 hinzugefügt, dann hat die Sitzung den Rest abgelehnt. Nur Mitglieder einer Sitzung können Aufträge hinzufügen: tritt ihr zuerst im Crew-Tab bei.",
+      "fr": "$1 ajoutée(s), puis la session a refusé le reste. Seuls les membres d'une session peuvent ajouter des commandes : rejoignez-la d'abord dans l'onglet Crew.",
+      "ja": "$1 件を追加した後、セッションが残りを拒否しました。注文を追加できるのはセッションのメンバーだけです。先に Crew タブで参加してください。",
+      "zh": "已添加 $1 个，之后会话拒绝了其余订单。只有会话成员才能添加订单：请先在 Crew 标签页中加入。"
     }
   ],
   "never_translate": [
