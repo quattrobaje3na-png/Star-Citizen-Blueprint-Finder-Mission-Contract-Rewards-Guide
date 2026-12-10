@@ -1905,6 +1905,40 @@
         input:focus-visible, select:focus-visible, .q-box:focus-visible,
         .cart-loc-input:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
         .tab[role="button"], .expand-btn[role="button"], .modal-close[role="button"] { cursor: pointer; }
+        .if-btn { width: 100%; margin-top: 10px; padding: 8px; background: rgba(96,160,255,.08);
+            border: 1px solid rgba(96,160,255,.45); border-radius: 4px; color: var(--theme);
+            font-family: inherit; font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.08em;
+            text-transform: uppercase; cursor: pointer; min-height: 44px; }
+        .if-btn:hover { background: rgba(96,160,255,.18); }
+        .if-panel { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 4px;
+            background: rgba(255,255,255,.02); font-size: var(--fs-sm); line-height: 1.5; color: var(--text-main); }
+        .if-panel[hidden] { display: none; }
+        .if-sec + .if-sec { margin-top: 10px; }
+        .if-sec-title { font-family: var(--heading); font-size: var(--fs-xs); letter-spacing: 0.08em;
+            text-transform: uppercase; color: var(--theme); margin-bottom: 4px; }
+        .if-sub { margin-top: 6px; color: var(--text-muted); }
+        .if-list { margin: 2px 0 0; padding-left: 18px; }
+        .if-list li { margin: 3px 0; overflow-wrap: anywhere; }
+        .if-dim { color: var(--text-muted); }
+        .if-pct { color: var(--gold); font-variant-numeric: tabular-nums; }
+        .if-more summary { cursor: pointer; color: var(--theme); margin-top: 4px; }
+        .if-foot { margin-top: 10px; }
+        .if-retry { background: none; border: 1px solid var(--border); border-radius: 4px; color: var(--theme);
+            font: inherit; padding: 4px 10px; cursor: pointer; min-height: 32px; }
+        .hud-email { width: 100%; font-size: var(--fs-sm); color: var(--text-muted); }
+        .hud-email summary { cursor: pointer; color: var(--theme); min-height: 32px; display: flex; align-items: center; }
+        .hud-email[open] { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+        .hud-email[open] summary { width: 100%; }
+        .hud-email input { background: var(--bg-card); color: var(--text-main); border: 1px solid #54697d;
+            border-radius: 4px; padding: 6px 8px; font: inherit; min-height: 36px; width: 220px; max-width: 100%; }
+        #craftSyncNote { width: 100%; }
+        #craftSyncNote:empty { display: none; }
+        .org-own { font-size: var(--fs-sm); color: var(--accent); margin: 2px 0 6px; }
+        .stock-note { font-size: var(--fs-sm); color: var(--accent); padding: 2px 0; }
+        .stock-line { display: flex; justify-content: space-between; gap: 10px; font-size: var(--fs-sm); padding: 4px 0;
+            border-bottom: 1px solid var(--border); }
+        .stock-ok { color: var(--accent); white-space: nowrap; }
+        .stock-short { color: var(--gold); white-space: nowrap; }
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
@@ -1935,6 +1969,16 @@
                     <span class="pilot-link-note">Log in with Pilot Link to save your owned blueprints to your account, on any device.</span>
                     <a class="pilot-link-btn" href="https://citizen-starter-guide.com/profile-hangar/#pilot-link" target="_blank" rel="noopener">What Is Pilot Link?</a>
                     <span id="hudSyncState"></span>
+                    <details id="hudEmail" class="hud-email">
+                        <summary>Log In With Email</summary>
+                        <label for="hudEmailAddr">Email</label>
+                        <input id="hudEmailAddr" type="email" autocomplete="username">
+                        <label for="hudEmailPass">Password</label>
+                        <input id="hudEmailPass" type="password" autocomplete="current-password">
+                        <button type="button" class="pilot-link-btn" onclick="CraftSync.emailSignIn()">Log In</button>
+                        <span class="pilot-link-note">The same email and password as My Hangar.</span>
+                    </details>
+                    <div id="craftSyncNote" class="pilot-link-note" role="status"></div>
                 </div>
             </div>
 
@@ -2612,6 +2656,7 @@
                     <div class="mission-scroll-area">${list}</div>
                     ${expandBtn(enc(w.name), enc(subtype), enc(list))}
                     ${wbLinkHTML(String(w.blueprint || '').replace(/^BP_CRAFT_/, ''), null)}
+                    ${ifBlockHTML(ifBpFromTag(w.blueprint), w.name)}
                 </div>`;
         }).join('');
     }
@@ -2635,6 +2680,7 @@
                     </div>
                     <div class="mission-scroll-area">${list}</div>
                     ${expandBtn(enc(a.name), enc(subtype), enc(list))}
+                    ${ifBlockHTML(ifBpFromTag(a.blueprint), a.name)}
                 </div>`;
         }).join('');
     }
@@ -2658,6 +2704,7 @@
                     </div>
                     <div class="mission-scroll-area">${list}</div>
                     ${expandBtn(enc(c.name), enc(subtype), enc(list))}
+                    ${ifBlockHTML(ifBpFromTag(c.blueprint), c.name)}
                 </div>`;
         }).join('');
     }
@@ -2813,6 +2860,7 @@
                     </div>
                     <div class="mission-scroll-area">${list}</div>
                     ${expandBtn(enc(w.name), enc(subtype), enc(list))}
+                    ${ifBlockHTML(ifBpFromTag(w.blueprint), w.name)}
                 </div>`;
         }).join('');
     }
@@ -4169,17 +4217,25 @@
         };
     }
 
-    async function loadCraftData() {
+    var _craftLoadP = null;
+    function loadCraftData() {
+        if (craftData) return Promise.resolve();
+        if (!_craftLoadP) _craftLoadP = loadCraftDataNow().then(function () { _craftLoadP = null; });
+        return _craftLoadP;
+    }
+    async function loadCraftDataNow() {
         if (craftData || craftLoading) return;
         craftLoading = true;
         var view = document.getElementById('craftView');
         view.innerHTML = '<div class="craft-note">Loading the crafting database...</div>';
         try {
-            const response = await fetch('crafting_bench_data.json?v=4.10.193.11644-s410');
+            const response = await fetch('crafting_bench_data.json?v=4.10.200.58746-if1');
             if (!response.ok) throw new Error('HTTP ' + response.status + ': File not found.');
             const data = await response.json();
             if (!data.blueprints) throw new Error("Missing 'blueprints' array.");
             craftData = data.blueprints;
+            ifByBp = null;
+            ifMatIds = (data.item_finder ? data.item_finder.materials : null) || {};
             craftSources = data.sources || [];
             craftBlacklist = data.dismantle_blacklist || [];
             buildMaterialFilter();
@@ -4337,6 +4393,7 @@
                          enc(bp.id) + '\')">★</button>' +
                      '</div>' +
                      '<div class="craft-time">Craft time ' + craftTimeText(bp.craft_time_seconds) + '</div>' +
+                     CraftSync.orgOwnHTML(bp, grp) +
                      (grp && grp.variants.length > 1
                         ? '<div class="variant-line" title="' +
                             grp.variants.map(function (v) { return v.display_name; }).join(', ') +
@@ -4353,6 +4410,7 @@
                        '" onclick="addToCart(\'' + enc(bp.id) + '\')">' + (craftCart[bp.id] ? 'In cart (' + craftCart[bp.id] + ')' : 'Add to cart') +
                      '</button>' +
                      (bp.kind === 'weapon' ? wbLinkHTML(bp.id, qf) : '') +
+                     (bp.ifid ? ifBlockHTML('bp:' + bp.id, bp.display_name) : '') +
                      '<button type="button" class="craft-tune-btn" onclick="toggleCraftTune(\'' +
                        enc(bp.id) + '\')">' + (open ? 'Hide material quality' : 'Tune material quality') + '</button>' +
                      tuneHTML +
@@ -4476,6 +4534,7 @@
     }
     function saveCart() {
         try { localStorage.setItem(CART_KEY, JSON.stringify(craftCart)); } catch (e) {}
+        try { CraftSync.touch(); } catch (e) {}
     }
     function updateCartBadge() {
         var n = 0;
@@ -4511,7 +4570,7 @@
     function closeCart() { document.getElementById('cartModal').style.display = 'none'; }
     function cartOverlay(e) { if (e.target.id === 'cartModal') closeCart(); }
 
-    function setCartLocation(v) { cartLocation = v; renderCartMats(); }
+    function setCartLocation(v) { cartLocation = v; renderCartMats(); try { CraftSync.touch(); } catch (e) {} }
 
     
     
@@ -4581,6 +4640,265 @@
             (qf ? 'Opens the Weapon Builder on this gun with the material quality set here'
                 : 'Opens the Weapon Builder on this gun') + '">See It In The Weapon Builder</a>';
     }
+    var IF_URL = (function () {
+        try {
+            var o = new URLSearchParams(window.location.search).get('ifApi');
+            if (o) { if (/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(o)) return o; }
+        } catch (e) {}
+        return 'https://get-item-2vdenqio6q-uc.a.run.app';
+    })();
+    var IF_LOCAL = IF_URL.indexOf('https://') !== 0;
+    var IF_PAGE = 'https://quattrobaje3na-png.github.io/Star-Citizen-Loot-Item-Finder-Weapon-Armor-Drop-Rates/';
+    var IF_CB = 'https://citizen-starter-guide.com/star-citizen-contract-browser/';
+    var IF_CONFIG = {
+        apiKey: 'AIzaSyCze-3N9iOc9RiEtfOdEtVxGZ0u5_tDHk8',
+        authDomain: 'sc-item-finder-a1b2c.firebaseapp.com',
+        projectId: 'sc-item-finder-a1b2c',
+        storageBucket: 'sc-item-finder-a1b2c.firebasestorage.app',
+        messagingSenderId: '357662794043',
+        appId: '1:357662794043:web:22d56634ff45dc0e57571e'
+    };
+    var IF_SITE_KEY = '6LdRB0wtAAAAAOdRCtC31Ye5tbjdLUmG7uLItCnZ';
+    var IF_CACHE_MS = 6 * 3600 * 1000;
+    var ifState = {};
+    var ifOpen = {};
+    var ifMatIds = {};
+    var ifByBp = null;
+    var _ifToken = null, _ifTokenLoading = null;
+
+    function ifEsc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+    function ifIdForBp(bpId) {
+        if (!craftData) return null;
+        if (!ifByBp) {
+            ifByBp = {};
+            craftData.forEach(function (b) { if (b.ifid) ifByBp[b.id] = b.ifid; });
+        }
+        return ifByBp[bpId] || null;
+    }
+    function ifLoadScript(src) {
+        return new Promise(function (res, rej) {
+            var s = document.createElement('script');
+            s.src = src; s.onload = res; s.onerror = function () { rej(new Error('script')); };
+            document.head.appendChild(s);
+        });
+    }
+    function ifTokenGet() {
+        if (IF_LOCAL) return Promise.resolve(null);
+        if (_ifToken) return _ifToken();
+        if (!_ifTokenLoading) {
+            var base = 'https://www.gstatic.com/firebasejs/10.8.1/';
+            var ready = (typeof firebase !== 'undefined' ? Promise.resolve()
+                                                         : ifLoadScript(base + 'firebase-app-compat.js'));
+            _ifTokenLoading = ready
+                .then(function () { return firebase.appCheck ? null : ifLoadScript(base + 'firebase-app-check-compat.js'); })
+                .then(function () {
+                    var app = firebase.apps.filter(function (a) { return a.name === 'bpf-if'; })[0] ||
+                              firebase.initializeApp(IF_CONFIG, 'bpf-if');
+                    var ac = firebase.appCheck(app);
+                    ac.activate(new firebase.appCheck.ReCaptchaV3Provider(IF_SITE_KEY), true);
+                    _ifToken = function () { return ac.getToken(false).then(function (r) { return r.token; }); };
+                    return _ifToken;
+                })
+                .catch(function (e) { _ifTokenLoading = null; throw e; });
+        }
+        return _ifTokenLoading.then(function (f) { return f(); });
+    }
+    function ifCacheGet(id) {
+        try {
+            var v = JSON.parse(localStorage.getItem('scBpIf:' + id) || 'null');
+            if (v) { if (v.t) { if (Date.now() - v.t < IF_CACHE_MS) { if (v.d) return v; } } }
+        } catch (e) {}
+        return null;
+    }
+    function ifCachePut(id, d) {
+        try { localStorage.setItem('scBpIf:' + id, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+    }
+    function ifFetch(id) {
+        var hit = ifCacheGet(id);
+        if (hit) return Promise.resolve(hit.d);
+        return ifTokenGet()
+            .catch(function () { var e = new Error('verify'); e.status = 'verify'; throw e; })
+            .then(function (tok) {
+                return fetch(IF_URL + '?id=' + encodeURIComponent(id),
+                             { headers: tok ? { 'X-Firebase-AppCheck': tok } : {} });
+            })
+            .then(function (resp) {
+                if (!resp.ok) {
+                    var e = new Error('http ' + resp.status); e.status = resp.status;
+                    return resp.json().catch(function () { return {}; })
+                        .then(function (b) { e.reason = b ? b.reason : null; throw e; });
+                }
+                return resp.json();
+            })
+            .then(function (d) { ifCachePut(id, d); return d; });
+    }
+    function ifErrText(err) {
+        var s = err ? err.status : null;
+        if (s === 503) return 'The Item Finder is being updated. Try again in a few minutes.';
+        if (s === 429) return err.reason === 'day'
+            ? 'This browser has used today\u2019s Item Finder lookups. Try again tomorrow.'
+            : 'Too many lookups at once. Wait a moment, then try again.';
+        if (s === 401 || s === 403 || s === 'verify') return 'Could not verify this browser for the Item Finder.';
+        if (s === 404) return 'The Item Finder has no entry for this item.';
+        return 'The Item Finder could not be reached.';
+    }
+    function ifPlace(r) {
+        var p = (r.path ? r.path : []).filter(Boolean);
+        return p.length ? p.join(' \u203a ') : (r.location || '');
+    }
+    function ifMore(list, shown, row) {
+        var head = list.slice(0, shown).map(row).join('');
+        if (list.length <= shown) return '<ul class="if-list">' + head + '</ul>';
+        return '<ul class="if-list">' + head + '</ul><details class="if-more"><summary>' +
+               (list.length - shown) + ' more</summary><ul class="if-list">' +
+               list.slice(shown).map(row).join('') + '</ul></details>';
+    }
+    function ifCountText(list) {
+        return list.filter(function (x) { return x ? x[0] : false; })
+            .map(function (x) { return ifEsc(String(x[1])) + ' &times; ' + ifEsc(x[0]); }).join(', ');
+    }
+    function ifAnswerHTML(id, d) {
+        var out = '';
+        var sp = d.shop_prices || {};
+        var seen = {}, shops = [];
+        (sp.all_prices || []).forEach(function (r) {
+            var k = ifPlace(r);
+            if (k) { if (!seen[k]) { seen[k] = 1; shops.push(r); } }
+        });
+        if (shops.length) {
+            out += '<div class="if-sec"><div class="if-sec-title">Sold At</div>' +
+                ifMore(shops, 5, function (r) {
+                    var price = typeof r.price === 'number' ? ' &middot; ' + Math.round(r.price).toLocaleString() + ' aUEC' : '';
+                    return '<li>' + ifEsc(ifPlace(r)) + price +
+                           (r.real_date ? ' <span class="if-dim">seen ' + ifEsc(r.real_date) + '</span>' : '') + '</li>';
+                }) + '</div>';
+        }
+        var loot = (d.loot_locations || []).slice().sort(function (a, b) { return (b.pct || 0) - (a.pct || 0); });
+        if (loot.length) {
+            out += '<div class="if-sec"><div class="if-sec-title">Found As Loot</div>' +
+                '<div class="if-dim">The percentage is this item\u2019s share of the loot table at that spot, ' +
+                'not the chance per box.</div>' +
+                ifMore(loot, 4, function (l) {
+                    var ex = (l.example_locations || []).slice(0, 3);
+                    var ms = (l.loot_missions || []).slice(0, 3).map(function (m) { return m.name; });
+                    return '<li><b>' + ifEsc(l.location_hint || 'Loot') + '</b>' +
+                        (typeof l.pct === 'number' ? ' <span class="if-pct">' + l.pct.toFixed(1) + '%</span>' : '') +
+                        (l.reachability === 'contract_only' ? ' <span class="if-dim">contract needed</span>' : '') +
+                        (ex.length ? '<div class="if-dim"><span>Such as ' + ifEsc(ex.join(', ')) + '</span>' +
+                            (l.total_location_count > ex.length ? ' <span>(' + l.total_location_count + ' places)</span>' : '') + '</div>' : '') +
+                        (ms.length ? '<div class="if-dim">Contracts that go there: ' + ifEsc(ms.join(', ')) + '</div>' : '') +
+                        '</li>';
+                }) + '</div>';
+        }
+        var rm = d.related_missions || [];
+        if (rm.length) {
+            out += '<div class="if-sec"><div class="if-sec-title">Contract Rewards</div>' +
+                ifMore(rm, 5, function (m) {
+                    return '<li>' + ifEsc(m.name) + (m.region ? ' <span class="if-dim">' + ifEsc(m.region) + '</span>' : '') + '</li>';
+                }) + '</div>';
+        }
+        var src = d.item_sources || {};
+        var takes = src.takes || [], gives = src.gives || [], paid = src.paid || [];
+        if (takes.length + gives.length || src.favor) {
+            out += '<div class="if-sec"><div class="if-sec-title">Wikelo Trades</div>';
+            if (typeof src.favor === 'number') {
+                if (src.favor > 0) out += '<div>Wikelo trades <b>' + src.favor + ' of these for 1 Wikelo Favor</b>.</div>';
+            }
+            if (gives.length) {
+                out += '<div class="if-sub">Wikelo gives this for</div>' + ifMore(gives, 4, function (t) {
+                    return '<li><b>' + ifEsc(t.t || 'Trade') + '</b>' +
+                           (t.give ? '<div class="if-dim">Costs ' + ifCountText(t.give) + '</div>' : '') + '</li>';
+                });
+            }
+            if (takes.length) {
+                out += '<div class="if-sub">Wikelo takes this in ' + (takes.length === 1 ? '1 trade' : takes.length + ' trades') +
+                    '</div>' + ifMore(takes, 4, function (t) {
+                        return '<li><b>' + ifEsc(t.t || 'Trade') + '</b> <span class="if-dim">takes ' + ifEsc(String(t.n)) + '</span>' +
+                               (t.get ? '<div class="if-dim">Gives ' + ifCountText(t.get) + '</div>' : '') + '</li>';
+                    });
+            }
+            out += '</div>';
+        }
+        paid = paid.filter(function (p) { return p ? /^[a-z0-9-]+\/[a-z0-9-]+$/.test(String(p.f)) : false; });
+        if (paid.length) {
+            out += '<div class="if-sec"><div class="if-sec-title">Paid By Contracts</div>' +
+                ifMore(paid, 4, function (p) {
+                    var fam = [p.org, p.fam].filter(Boolean).join(': ') || 'Contracts';
+                    return '<li><a class="tool-link" target="_blank" rel="noopener" href="' + IF_CB + '#f/' + ifEsc(p.f) + '">' +
+                           ifEsc(fam) + '</a>' + (typeof p.n === 'number' ? ' <span class="if-dim">up to ' + p.n + ' each</span>' : '') + '</li>';
+                }) + '</div>';
+        }
+        if (!out) out = '<div class="if-dim">The Item Finder lists no shop, loot spot, contract reward or Wikelo trade for this item. ' +
+                        'Crafting may be the only way to get it.</div>';
+        return out + '<div class="if-foot"><a class="tool-link" target="_blank" rel="noopener" href="' + IF_PAGE + '#item/' +
+               encodeURIComponent(id) + '">Open In The Item Finder</a></div>';
+    }
+    function ifPanelInner(id) {
+        var st = ifState[id];
+        if (!st || st.s === 'load') return '<div class="if-dim" role="status">Asking the Item Finder...</div>';
+        if (st.s === 'err') return '<div class="if-dim" role="status">' + ifEsc(st.msg) +
+            ' <button type="button" class="if-retry" onclick="ifRetry(\'' + id + '\')">Try Again</button></div>';
+        return ifAnswerHTML(id, st.d);
+    }
+    function ifBlockHTML(key, label) {
+        var id = ifKeyToId(key);
+        var open = id ? !!ifOpen[id] : false;
+        return '<button type="button" class="if-btn" aria-expanded="' + open + '" data-ifkey="' + ifEsc(key) +
+               '" onclick="ifToggle(this)">' + (open ? 'Hide Where Else To Get It' : 'Where Else To Get It') +
+               '</button><div class="if-panel"' + (id ? ' data-if="' + id + '"' : '') + (open ? '' : ' hidden') +
+               ' aria-live="polite" aria-label="' + ifEsc('Where else to get ' + (label || 'this')) + '">' +
+               (open ? ifPanelInner(id) : '') + '</div>';
+    }
+    function ifKeyToId(key) {
+        if (key.indexOf('mat:') === 0) return ifMatIds[key.slice(4)] || null;
+        return ifIdForBp(key.slice(3));
+    }
+    function ifRepaint(id) {
+        Array.prototype.forEach.call(document.querySelectorAll('.if-panel[data-if="' + id + '"]'), function (p) {
+            if (!p.hidden) p.innerHTML = ifPanelInner(id);
+        });
+    }
+    function ifLoad(id) {
+        if (ifState[id]) { if (ifState[id].s !== 'err') return; }
+        ifState[id] = { s: 'load' };
+        ifRepaint(id);
+        ifFetch(id).then(function (d) { ifState[id] = { s: 'ok', d: d }; ifRepaint(id); })
+            .catch(function (e) { ifState[id] = { s: 'err', msg: ifErrText(e) }; ifRepaint(id); });
+    }
+    function ifRetry(id) { ifState[id] = null; ifLoad(id); }
+    function ifToggle(btn) {
+        var key = btn.getAttribute('data-ifkey');
+        var panel = btn.nextElementSibling;
+        var go = function () {
+            var id = ifKeyToId(key);
+            if (!id) {
+                panel.hidden = !panel.hidden;
+                panel.innerHTML = '<div class="if-dim">The Item Finder has no entry for this item.</div>';
+                btn.setAttribute('aria-expanded', String(!panel.hidden));
+                return;
+            }
+            panel.setAttribute('data-if', id);
+            ifOpen[id] = panel.hidden;
+            panel.hidden = !ifOpen[id];
+            btn.setAttribute('aria-expanded', String(ifOpen[id]));
+            btn.textContent = ifOpen[id] ? 'Hide Where Else To Get It' : 'Where Else To Get It';
+            if (ifOpen[id]) { panel.innerHTML = ifPanelInner(id); ifLoad(id); }
+        };
+        if (craftData) { go(); return; }
+        panel.hidden = false;
+        panel.innerHTML = '<div class="if-dim" role="status">Loading the crafting database...</div>';
+        loadCraftData().then(function () {
+            panel.hidden = true;
+            if (craftData) go();
+            else { panel.hidden = false; panel.innerHTML = '<div class="if-dim">The crafting database could not be loaded.</div>'; }
+        });
+    }
+    function ifBpFromTag(tag) { return 'bp:' + String(tag || '').replace(/^BP_CRAFT_/, ''); }
+
     var MAP_LACKS = { 'Carinite': 1, 'Sadaryx': 1, 'Saldynium': 1 };
     function matClean(name) {
         return String(name || '').replace(/\s*\((Ore|Raw)\)\s*$/, '');
@@ -4642,6 +4960,8 @@
             return '<div class="mat-block">' +
                      '<div class="mat-block-head"><span>' + matLinked(name) + '</span>' +
                        '<span class="mat-need">' + qtyText + '</span></div>' + mqHTML + srcHTML +
+                     CraftSync.stockMatHTML(name, unit) +
+                     (ifMatIds[name] ? ifBlockHTML('mat:' + name, name) : '') +
                    '</div>';
     }
 
@@ -4685,6 +5005,7 @@
             '<div class="cart-line" style="border-bottom:0;justify-content:flex-end;">' +
               '<button type="button" class="craft-tune-btn" style="width:auto;margin:0;" ' +
               'onclick="clearCart()">Empty the cart</button></div>' +
+            CraftSync.cartExtrasHTML(byId) +
             '<div class="cart-section-label">Where are you starting from?</div>' +
             '<div class="cart-loc-row">' +
               '<input type="text" class="cart-loc-input" list="cartLocList" value="' +
@@ -4715,7 +5036,7 @@
             keys.map(matBlockHTML).join('');
     }
 
-    var BF_SELF = 'https://quattrobaje3na-png.github.io/Star-Citizen-Blueprint-Finder-Mission-Contract-Rewards-Guide/';
+    var BF_SELF = 'https://citizen-starter-guide.com/star-citizen-blueprint-finder/';
     var BF_PAGE = 'citizen-starter-guide.com/star-citizen-blueprint-finder/';
     var MAT_XREF = {"agricium":["Agricium","Agricium"],"aluminum":["Aluminum","Aluminum"],"aphorite":["Aphorite","Aphorite"],"aslarite":["Aslarite","Aslarite"],"beradom":["Beradom","Beradom"],"beryl":["Beryl","Beryl"],"bexalite":["Bexalite","Bexalite"],"borase":["Borase","Borase"],"carinite":["Carinite","Carinite"],"carinite-pure":["","Carinitepure"],"copper":["Copper","Copper"],"corundum":["Corundum","Corundum"],"dolivine":["Dolivine","Dolivine"],"feynmaline":["Feynmaline","Feynmaline"],"glacosite":["Glacosite","Glacosite"],"gold":["Gold","Gold"],"hadanite":["Hadanite","Hadanite"],"hephaestanite":["Hephaestanite","Hephaestanite"],"iron":["Iron","Iron"],"jaclium":["","Jaclium"],"janalite":["Janalite","Janalite"],"laranite":["Laranite","Laranite"],"lindinium":["Lindinium","Lindinium"],"ouratite":["Ouratite","Ouratite"],"pressurized-ice":["Pressurized Ice","Pressurized Ice"],"quantainium":["Quantainium","Quantainium"],"quartz":["Quartz","Quartz"],"riccite":["Riccite","Riccite"],"sadaryx":["Sadaryx","Sadaryx"],"saldynium":["Saldynium (Ore)","Saldynium"],"savrilium":["Savrilium","Savrilium"],"silicon":["Silicon","Silicon"],"stileron":["Stileron","Stileron"],"taranite":["Taranite","Taranite"],"tin":["Tin","Tin"],"titanium":["Titanium","Titanium"],"torite":["Torite","Torite"],"tungsten":["Tungsten","Tungsten"],"yormandi-eye":["Yormandi Eye",""]};
     var cartBuffer = 0;
@@ -5372,6 +5693,373 @@
         if (input && input.value) applySearchFilter(input.value);
     }
 
+    var CRAFT_TEST = !!(window.__craftTest ? window.__craftTest.flags : false);
+    var CRAFT_ACCOUNT_LIVE = true;
+    var ORG_STOCK_LIVE = true;
+    var SESSION_CRAFT_LIVE = true;
+    var CraftSync = (function () {
+        var ORG_RE = /^o_[0-9A-Z]{6}$/;
+        var SID_RE = /^ms_[a-z2-7]{12}$/;
+        var LOCAL_TS_KEY = 'scBlueprintFinder.craftLocalTs.v1';
+        var st = { user: null, db: null, org: '', orgName: '', orgRows: null, stock: null, offs: [],
+                   conflict: null, pushT: null, sessions: null, sessMsg: '', quiet: false, clockOff: 0 };
+        function ref(p) { return st.db.ref(p); }
+        function esc(s) { return ifEsc(s); }
+        function serverNow() { return Date.now() + st.clockOff; }
+        function localTs() { try { return Number(localStorage.getItem(LOCAL_TS_KEY) || 0); } catch (e) { return 0; } }
+        function setLocalTs(t) { try { localStorage.setItem(LOCAL_TS_KEY, String(Number(t) || 0)); } catch (e) {} }
+        function cartIsOpen() { var m = document.getElementById('cartModal'); return m ? m.style.display === 'block' : false; }
+        function repaint(cards) {
+            try {
+                if (!craftData) return;
+                if (cards) renderCraft();
+                if (cartIsOpen()) renderCart();
+            } catch (e) {}
+        }
+        function note(msg, withKeep) {
+            var e = document.getElementById('craftSyncNote');
+            if (!e) return;
+            e.innerHTML = msg ? esc(msg) + (withKeep
+                ? ' <button type="button" class="pilot-link-btn" onclick="CraftSync.keepLocal()">Keep This Browser\u2019s Instead</button>' : '') : '';
+        }
+        function touch() {
+            if (st.quiet) return;
+            setLocalTs(serverNow());
+            schedulePush(false);
+        }
+        function packCart() {
+            var body = Object.keys(craftCart).filter(function (id) { return /^[A-Za-z0-9_]{2,64}$/.test(id); })
+                .map(function (id) { return id + 'x' + craftCart[id]; }).join(',');
+            var loc = String(cartLocation || '').trim().slice(0, 60);
+            var s = 'c1;' + body + (loc ? '|' + encodeURIComponent(loc) : '');
+            return s.length <= 8000 ? s : null;
+        }
+        function unpackCart(s) {
+            if (typeof s !== 'string') return null;
+            if (s.indexOf('c1;') !== 0) return null;
+            var out = { cart: {}, loc: '' }, parts = s.slice(3).split('|');
+            parts[0].split(',').forEach(function (t) {
+                var m = /^([A-Za-z0-9_]{2,64})x(\d{1,4})$/.exec(t);
+                if (m) out.cart[m[1]] = Math.min(999, Math.max(1, parseInt(m[2], 10)));
+            });
+            if (parts[1]) { try { out.loc = decodeURIComponent(parts[1]).slice(0, 60); } catch (e) {} }
+            return out;
+        }
+        function ownedIds() {
+            var ids = {};
+            ownedBlueprints.forEach(function (k) {
+                var t = bpTagByKey[k];
+                if (t) ids[String(t).replace(/^BP_CRAFT_/, '')] = 1;
+            });
+            return Object.keys(ids).sort();
+        }
+        function packOwned() { var s = 'b1;' + ownedIds().join(','); return s.length <= 60000 ? s : null; }
+        function unpackOwned(s) {
+            if (typeof s !== 'string') return null;
+            if (s.indexOf('b1;') !== 0) return null;
+            var keys = [];
+            s.slice(3).split(',').forEach(function (id) {
+                if (!id) return;
+                var k = HUDSync.keyForTag('BP_CRAFT_' + id);
+                if (k) keys.push(k);
+            });
+            return keys;
+        }
+        function applyRemote(v) {
+            var c = unpackCart(v.c), b = unpackOwned(v.b);
+            st.quiet = true;
+            try {
+                if (c) { craftCart = c.cart; cartLocation = c.loc; saveCart(); updateCartBadge(); }
+                if (b) {
+                    ownedBlueprints = new Set(b);
+                    saveOwnedBlueprints();
+                    try { updateInventoryCounts(); } catch (e) {}
+                    try { afterOwnershipChange(); } catch (e) {}
+                }
+            } finally { st.quiet = false; }
+            setLocalTs(v.ts);
+            repaint(true);
+        }
+        function keepLocal() {
+            var k = st.conflict;
+            if (!k) return;
+            st.conflict = null;
+            st.quiet = true;
+            try {
+                craftCart = k.cart; cartLocation = k.loc; saveCart(); updateCartBadge();
+                ownedBlueprints = new Set(k.owned); saveOwnedBlueprints();
+                try { updateInventoryCounts(); } catch (e) {}
+                try { afterOwnershipChange(); } catch (e) {}
+            } finally { st.quiet = false; }
+            setLocalTs(serverNow());
+            repaint(true);
+            pushAccount();
+        }
+        function loadAccount() {
+            if (!CRAFT_ACCOUNT_LIVE) return Promise.resolve();
+            return ref('hauling/users/' + st.user.uid + '/craft').once('value').then(function (snap) {
+                var v = snap.val();
+                if (!v) { schedulePush(true); return; }
+                if (typeof v.c !== 'string') { schedulePush(true); return; }
+                if (v.c === packCart()) { if (v.b === packOwned()) { setLocalTs(v.ts); return; } }
+                var rt = Number(v.ts) || 0;
+                if (rt < localTs()) { schedulePush(true); return; }
+                var hadLocal = Object.keys(craftCart).length > 0 || ownedBlueprints.size > 0;
+                var keep = { cart: JSON.parse(JSON.stringify(craftCart)), loc: cartLocation, owned: Array.from(ownedBlueprints) };
+                applyRemote(v);
+                if (hadLocal) {
+                    st.conflict = keep;
+                    note('Loaded the cart and blueprint list saved to your account on ' +
+                         new Date(rt).toLocaleString() + ', which is newer than this browser\u2019s.', true);
+                }
+            }).catch(function () { note('Your saved cart could not be read from your account.'); });
+        }
+        function schedulePush(soon) {
+            if (!CRAFT_ACCOUNT_LIVE) return;
+            if (!st.user) return;
+            clearTimeout(st.pushT);
+            st.pushT = setTimeout(pushAccount, soon ? 0 : 1500);
+        }
+        function pushAccount() {
+            if (!st.user) return;
+            var c = packCart(), b = packOwned();
+            if (c === null || b === null) { note('The cart or blueprint list is too large to save to your account.'); return; }
+            var path = 'hauling/users/' + st.user.uid + '/craft';
+            ref(path).set({ c: c, b: b, ts: firebase.database.ServerValue.TIMESTAMP })
+                .then(function () { return ref(path + '/ts').once('value'); })
+                .then(function (s) {
+                    setLocalTs(s.val());
+                    if (!st.conflict) note('Cart and owned blueprints saved to your account.');
+                })
+                .catch(function () { note('Your cart could not be saved to your account.'); });
+        }
+        function loadOrg() {
+            return ref('hauling/users/' + st.user.uid + '/hangar').once('value').then(function (snap) {
+                var v = snap.val(), d = v ? (v.data || null) : null, code = '';
+                if (d) {
+                    st.orgName = String(d.profile_org || '').slice(0, 60);
+                    var t = String(d.sc_hangar || '');
+                    if (t.indexOf('h1;') === 0) {
+                        var m = t.slice(3).split(';')[0].split('|');
+                        if (m[6]) code = 'o_' + m[6];
+                    } else if (t.charAt(0) === '{') {
+                        try { code = String(JSON.parse(t).org || ''); } catch (e) { code = ''; }
+                    }
+                }
+                return code;
+            }).catch(function () { return ''; }).then(function (code) {
+                if (!ORG_RE.test(code)) code = HUDSync.localOrg() || '';
+                st.org = ORG_RE.test(code) ? code : '';
+                if (st.org) watchOrg();
+            });
+        }
+        function watch(path, fn) {
+            var r = ref(path);
+            r.on('value', function (snap) { fn(snap.val()); }, function () { fn(null); });
+            st.offs.push(function () { r.off(); });
+        }
+        function watchOrg() {
+            watch('orgs/' + st.org + '/blueprints', function (v) { st.orgRows = v; repaint(true); });
+            if (ORG_STOCK_LIVE) watch('orgs/' + st.org + '/stock', function (v) { st.stock = v; repaint(false); });
+        }
+        function detach() {
+            st.offs.forEach(function (f) { try { f(); } catch (e) {} });
+            st.offs = [];
+            st.org = ''; st.orgRows = null; st.stock = null; st.sessions = null; st.sessMsg = ''; st.conflict = null;
+        }
+        function onUser(user, db) {
+            detach();
+            st.user = user || null;
+            st.db = db || st.db;
+            var box = document.getElementById('hudEmail');
+            if (box) box.hidden = !!st.user;
+            if (!st.user) { note(''); repaint(true); return Promise.resolve(); }
+            ref('.info/serverTimeOffset').once('value').then(function (s) { st.clockOff = Number(s.val()) || 0; }).catch(function () {});
+            return loadOrg().then(loadAccount).catch(function () {});
+        }
+        function orgOwners(bp) {
+            if (!st.orgRows) return [];
+            var out = [];
+            Object.keys(st.orgRows).forEach(function (uid) {
+                var r = st.orgRows[uid] || {};
+                var tags = Array.isArray(r.tags) ? r.tags : (r.tags ? Object.keys(r.tags).map(function (k) { return r.tags[k]; }) : []);
+                var names = Array.isArray(r.owned) ? r.owned : [];
+                var has = tags.indexOf(bp.tag) >= 0 || (tags.length === 0 ? names.indexOf(bp.display_name) >= 0 : false);
+                if (has) out.push(String(r.name || 'A member').slice(0, 40));
+            });
+            return out;
+        }
+        function orgOwnHTML(bp, grp) {
+            var list = grp ? (grp.variants.length > 1 ? grp.variants : [bp]) : [bp], who = [];
+            list.forEach(function (v) {
+                orgOwners(v).forEach(function (n) {
+                    var t = list.length > 1 ? n + ' (' + v.display_name + ')' : n;
+                    if (who.indexOf(t) < 0) who.push(t);
+                });
+            });
+            if (!who.length) return '';
+            return '<div class="org-own"><span>Owned in your org by ' + esc(who.slice(0, 4).join(', ')) + '</span>' +
+                   (who.length > 4 ? ' <span>and ' + (who.length - 4) + ' more</span>' : '') + '</div>';
+        }
+        function xrefKey(benchName) {
+            for (var k in MAT_XREF) if (MAT_XREF[k][0] === benchName) return k;
+            return '';
+        }
+        function stockIndex() {
+            var lots = (st.stock ? st.stock.lots : null) || {}, use = (st.stock ? st.stock.use : null) || {};
+            var left = {}, over = 0, by = {};
+            Object.keys(lots).forEach(function (id) { var l = lots[id]; if (l) { if (typeof l.scu === 'number') left[id] = l.scu; } });
+            Object.keys(use).forEach(function (u) {
+                var x = use[u];
+                if (!x) return;
+                if (left.hasOwnProperty(x.lot)) { if (typeof x.scu === 'number') left[x.lot] -= x.scu; }
+            });
+            Object.keys(left).forEach(function (id) {
+                var l = lots[id], n = left[id];
+                if (n < 0) over++;
+                if (n <= 0) return;
+                var e = by[l.mat] || (by[l.mat] = { usable: [], raw: 0 });
+                if (l.k === 'ore') e.raw += n;
+                else e.usable.push({ scu: n, q: typeof l.q === 'number' ? l.q : null });
+            });
+            return { by: by, over: over };
+        }
+        function availAt(list, minQ) {
+            var t = 0;
+            list.forEach(function (x) {
+                if (minQ < 2) { t += x.scu; return; }
+                if (x.q !== null) { if (x.q >= minQ) t += x.scu; }
+            });
+            return t;
+        }
+        function stockOn() { return ORG_STOCK_LIVE ? (st.org ? !!st.stock : false) : false; }
+        function stockMatHTML(name, unit) {
+            if (!stockOn()) return '';
+            var e = stockIndex().by[xrefKey(name)];
+            if (!e) return '<div class="stock-note"><span>Org stock:</span> <span>none</span></div>';
+            var all = availAt(e.usable, 0), mq = cartMinQuality()[name];
+            var parts = ['<span>' + esc(fmtQty(all, unit)) + '</span>'];
+            if (mq) parts.push('<span>' + esc(fmtQty(availAt(e.usable, mq.q), unit) + ' at quality ' + mq.q + '+') + '</span>');
+            if (e.raw > 0) parts.push('<span>' + esc('plus ' + fmtQty(e.raw, unit) + ' raw ore to refine') + '</span>');
+            return '<div class="stock-note"><span>Org stock:</span> ' + parts.join('; ') + '</div>';
+        }
+        function stockCartHTML(byId) {
+            if (!stockOn()) return '';
+            var idx = stockIndex();
+            var rows = Object.keys(craftCart).map(function (id) {
+                var bp = byId[id];
+                if (!bp) return '';
+                var can = Infinity;
+                Object.keys(bp.ingredients).forEach(function (slot) {
+                    var ing = bp.ingredients[slot], e = idx.by[xrefKey(ing.material_name)];
+                    var have = e ? availAt(e.usable, ing.minQuality || 0) : 0;
+                    can = Math.min(can, ing.quantity > 0 ? Math.floor(have / ing.quantity + 1e-9) : Infinity);
+                });
+                if (can === Infinity) can = 0;
+                var want = craftCart[id];
+                return '<div class="stock-line"><span>' + esc(bp.display_name) + '</span><span class="' +
+                       (can >= want ? 'stock-ok' : 'stock-short') + '">enough for ' + can + ' of ' + want + '</span></div>';
+            }).join('');
+            return '<div class="cart-section-label">Your Org\u2019s Stock</div>' +
+                '<div class="craft-note"><span>What the stock in ' + esc(st.orgName || 'your org') + ' covers on its own for each blueprint, ' +
+                'counting only material at or above each slot\u2019s minimum quality. Raw ore is not counted until it is refined.</span>' +
+                (idx.over ? ' <span>' + idx.over + (idx.over === 1 ? ' lot is drawn past empty and counts' : ' lots are drawn past empty and count') + ' as nothing.</span>' : '') +
+                '</div>' + rows;
+        }
+        function rid() {
+            var a = 'abcdefghijklmnopqrstuvwxyz0123456789', out = 'c', b = new Uint8Array(10);
+            crypto.getRandomValues(b);
+            for (var i = 0; i < b.length; i++) out += a[b[i] % a.length];
+            return out;
+        }
+        function mineHTML() {
+            if (!SESSION_CRAFT_LIVE) return '';
+            if (!Object.keys(craftCart).length) return '';
+            var head = '<div class="cart-section-label">Mine For This</div>' +
+                '<div class="craft-note">Sends each blueprint in the cart to one of your crew sessions in the Mining Material ' +
+                'Finder as a crafting order, so the crew can see what the ore is for.</div>';
+            if (!st.user) return head + '<div class="craft-note">Log in at the top of the page first.</div>';
+            var body;
+            if (st.sessions === null) {
+                body = '<button type="button" class="craft-tune-btn" onclick="CraftSync.loadSessions()">Choose A Crew Session</button>';
+            } else if (!st.sessions.length) {
+                body = '<div class="craft-note">You have no open crew session. Start one in the Crew tab of the ' +
+                    '<a class="tool-link" target="_blank" rel="noopener" href="' + TOOL_MINE + '">Mining Material Finder</a>, then come back.</div>';
+            } else {
+                body = '<label class="craft-note" for="craftSessPick">Crew session</label> ' +
+                    '<select id="craftSessPick" class="craft-select">' + st.sessions.map(function (s) {
+                        return '<option value="' + s.sid + '">' + esc(s.name) + '</option>';
+                    }).join('') + '</select> ' +
+                    '<button type="button" class="craft-tune-btn" onclick="CraftSync.sendOrders()">Add Crafting Orders</button>';
+            }
+            return head + body + (st.sessMsg ? '<div class="craft-note" role="status">' + st.sessMsg + '</div>' : '');
+        }
+        function loadSessions() {
+            if (!st.user) return;
+            st.sessMsg = 'Reading your crew sessions...';
+            repaint(false);
+            ref('hauling/users/' + st.user.uid + '/msess').once('value').then(function (snap) {
+                var v = snap.val(), s = v ? String(v.s || '') : '';
+                var ids = s.indexOf('m1;') === 0 ? s.slice(3).split(',').filter(function (x) { return SID_RE.test(x); }) : [];
+                return Promise.all(ids.slice(-40).map(function (sid) {
+                    return ref('sessions/' + sid + '/meta').once('value').then(function (m) {
+                        var mv = m.val();
+                        return mv ? (mv.state === 'open' ? { sid: sid, name: String(mv.name || sid).slice(0, 60) } : null) : null;
+                    }).catch(function () { return null; });
+                }));
+            }).then(function (list) {
+                st.sessions = list.filter(Boolean).reverse();
+                st.sessMsg = '';
+                repaint(false);
+            }).catch(function () { st.sessions = null; st.sessMsg = 'Your crew sessions could not be read.'; repaint(false); });
+        }
+        function sendOrders() {
+            var pick = document.getElementById('craftSessPick');
+            if (!pick) return;
+            if (!st.user) return;
+            var sid = pick.value, s = (st.sessions || []).filter(function (x) { return x.sid === sid; })[0];
+            if (!s) return;
+            var byId = {};
+            craftData.forEach(function (b) { byId[b.id] = b; });
+            var ids = Object.keys(craftCart).filter(function (id) { return byId[id] ? /^[A-Za-z0-9_]{2,64}$/.test(id) : false; });
+            st.sessMsg = 'Adding ' + ids.length + ' crafting order' + (ids.length === 1 ? '' : 's') + '...';
+            repaint(false);
+            var done = 0;
+            Promise.all(ids.map(function (id) {
+                var bp = byId[id], q = 0;
+                Object.keys(bp.ingredients).forEach(function (k) { q = Math.max(q, bp.ingredients[k].minQuality || 0); });
+                var rec = { by: st.user.uid, bp: id, count: Math.min(1000, craftCart[id]),
+                            label: String(bp.display_name).slice(0, 60), ts: firebase.database.ServerValue.TIMESTAMP };
+                if (q >= 2) rec.q = Math.min(1000, q);
+                return ref('sessions/' + sid + '/craft/' + rid()).set(rec).then(function () { done++; });
+            })).then(function () {
+                st.sessMsg = 'Added ' + done + ' crafting order' + (done === 1 ? '' : 's') + ' to ' + esc(s.name) + '. ' +
+                    '<a class="tool-link" target="_blank" rel="noopener" href="' + TOOL_MINE + '#crew/' + sid + '/' +
+                    encodeURIComponent(s.name) + '">Open The Session</a>';
+                repaint(false);
+            }).catch(function () {
+                st.sessMsg = (done ? 'Added ' + done + ', then the session refused the rest. ' : 'The session refused the orders. ') +
+                    'Only members of a session can add orders: join it in the Crew tab first.';
+                repaint(false);
+            });
+        }
+        function cartExtrasHTML(byId) { return stockCartHTML(byId) + mineHTML(); }
+        function emailSignIn() {
+            var em = document.getElementById('hudEmailAddr'), pw = document.getElementById('hudEmailPass');
+            if (!em) return;
+            if (!em.value) { note('Enter your email and password.'); return; }
+            if (!pw.value) { note('Enter your email and password.'); return; }
+            firebase.auth().signInWithEmailAndPassword(em.value.trim(), pw.value).then(function () {
+                pw.value = ''; note('');
+            }).catch(function () { note('That email and password were not accepted.'); });
+        }
+        return { onUser: onUser, touch: touch, keepLocal: keepLocal, org: function () { return st.org; },
+                 orgOwnHTML: orgOwnHTML, stockMatHTML: stockMatHTML, cartExtrasHTML: cartExtrasHTML,
+                 loadSessions: loadSessions, sendOrders: sendOrders, emailSignIn: emailSignIn,
+                 _pack: function () { return { c: packCart(), b: packOwned() }; }, _unpackCart: unpackCart,
+                 _stock: function () { return stockIndex(); } };
+    })();
+
     const HUDSync = (function () {
         const CFG = {
             apiKey:            "AIzaSyBGFyBVTX6kDWpbY1bSkmo9fzdmkFBeQws",
@@ -5450,12 +6138,16 @@
 
         function nodePath() {
             if (!user) return null;
-            let raw = '';
-            try { raw = (localStorage.getItem(ORG_KEY) || '').trim(); } catch (e) {}
-            const org = normaliseOrgCode(raw);
+            const org = CraftSync.org() || localOrg();
             if (org) return 'orgs/' + org + '/blueprints/' + user.uid;
             
             return 'rooms/u_' + user.uid + '/blueprints/' + user.uid;
+        }
+
+        function localOrg() {
+            let raw = '';
+            try { raw = (localStorage.getItem(ORG_KEY) || '').trim(); } catch (e) {}
+            return normaliseOrgCode(raw);
         }
 
         function bareName(key) {
@@ -5492,8 +6184,8 @@
                 firebase.auth().onAuthStateChanged(function (u) {
                     user = u || null;
                     el('hudSyncBtn').textContent = user ? 'Logout' : 'Login';
-                    if (user) { say('Connected: syncing'); pull(); }
-                    else { say(''); }
+                    if (user) { say('Connected: syncing'); CraftSync.onUser(user, db).then(pull); }
+                    else { say(''); CraftSync.onUser(null, db); }
                 });
             } catch (err) {
                 console.warn('HUD sync unavailable:', err);
@@ -5622,7 +6314,7 @@
         
         return { init: init, onLocalChange: onLocalChange,
                  keysForName: keysForName, keyForTag: keyForTag,
-                 normaliseOrgCode: normaliseOrgCode,
+                 normaliseOrgCode: normaliseOrgCode, localOrg: localOrg,
                  selfTest: ORG_CODE_SELF_TEST,
                  selfTestResult: ORG_CODE_SELF_TEST() };
     })();
@@ -5632,6 +6324,7 @@
         saveOwnedBlueprints = function () {
             _save.apply(this, arguments);
             try { HUDSync.onLocalChange(); } catch (e) {}
+            try { CraftSync.touch(); } catch (e) {}
         };
     })();
 
