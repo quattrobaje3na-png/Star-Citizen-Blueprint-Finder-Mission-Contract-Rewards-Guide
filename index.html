@@ -1876,6 +1876,8 @@
             color: var(--text-muted);
         }
         .craft-note b { color: var(--text-main); }
+        .bf-link-note { margin: 0 0 12px; padding: 12px 14px; border: 1px solid var(--accent, #00e5a0); border-radius: 8px; }
+        .craft-card.bf-linked { outline: 2px solid var(--accent, #00e5a0); outline-offset: 2px; }
 
         .mission-meta-right { flex-wrap: wrap; row-gap: 4px; min-width: 0; flex-shrink: 1; }
         .mission-title-text { line-height: 1.4; }
@@ -4380,6 +4382,7 @@
                 }).join('') + '</div>' : '';
 
             return '<div class="blueprint-card craft-card ' + (CRAFT_KIND_CLASS[bp.kind] || '') +
+                     (bp.id === window.bfLinkedCardId ? ' bf-linked' : '') +
                      ' search-target" id="craft-' + bp.id + '">' +
                      '<div class="card-header">' +
                        '<span class="card-name search-text">' +
@@ -5446,12 +5449,14 @@
     }
     function handleBfHash() {
         var raw = (location.hash || '').replace(/^#/, '');
-        var m = raw.match(/^(mat|cart|have)\/(.+)$/);
+        var m = raw.match(/^(mat|cart|have|craft)\/(.+)$/);
         if (!m) return;
         try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
         showCraftMode();
         whenCraftData(function () {
-            if (m[1] === 'mat') {
+            if (m[1] === 'craft') {
+                openCraftLink(decodeURIComponent(m[2]));
+            } else if (m[1] === 'mat') {
                 var name = matResolve(decodeURIComponent(m[2]));
                 if (name) { closeCart(); openMaterial(name); }
             } else if (m[1] === 'cart') {
@@ -5460,6 +5465,65 @@
                 openHaveLink(m[2]);
             }
         });
+    }
+    /* #craft/<Item Finder id> (2026-12-14): the Item Finder's craft rows open the Crafting Bench on
+       that item's blueprint, with a note on how to unlock it and what it takes to craft. */
+    window.bfLinkedCardId = null;   /* the card a #craft/ link opened; renderCraft keeps it marked */
+    function openCraftLink(ifid) {
+        var bp = null;
+        craftData.forEach(function (b) { if (!bp && b.ifid === ifid) bp = b; });
+        var view = document.getElementById('craftView');
+        var old = document.getElementById('bfLinkNote');
+        if (old) old.parentNode.removeChild(old);
+        var note = document.createElement('div');
+        note.id = 'bfLinkNote';
+        note.className = 'craft-note bf-link-note';
+        if (!bp) {
+            window.bfLinkedCardId = null;
+            note.textContent = 'This item has no blueprint in the Crafting Bench, so it cannot be crafted yet.';
+            if (view) view.parentNode.insertBefore(note, view);
+            return;
+        }
+        var tabEl = document.querySelector('#craftTabs .tab[onclick*="\'' + bp.kind + '\'"]');
+        if (tabEl) switchCraftTab(bp.kind, tabEl);
+        var sel = document.getElementById('craftMaterial');
+        if (sel) sel.value = '';
+        var search = document.getElementById('searchInput');
+        if (search) { if (search.value) { search.value = ''; onSearchInput(''); } }
+        craftOwnedOnly = false;
+        craftFavOnly = false;
+        renderCraft();
+        var cardId = bp.id;
+        Object.keys(craftGroupIndex).forEach(function (rep) {
+            (craftGroupIndex[rep].variants || []).forEach(function (v) { if (v.id === bp.id) cardId = rep; });
+        });
+        var name = ifEsc(bp.display_name);
+        note.innerHTML = '<b>' + name + '</b>, from the Item Finder. ' +
+            'Unlock its blueprint first: the Blueprints tab shows the contracts that give it. ' +
+            'Then add it to your cart to see every material and how much of each you need.' +
+            '<div class="cart-tools" style="margin-top:8px;">' +
+              '<button type="button" class="cart-act" id="bfLinkFind">Find The Contracts That Unlock It</button> ' +
+              '<button type="button" class="cart-act" id="bfLinkCart">Add To Cart</button>' +
+            '</div>';
+        if (view) view.parentNode.insertBefore(note, view);
+        document.getElementById('bfLinkFind').addEventListener('click', function () {
+            var tab = document.getElementById('modeTabBlueprints');
+            if (tab) switchMode('blueprints', tab);
+            var box = document.getElementById('searchInput');
+            if (box) { box.value = bp.display_name; onSearchInput(bp.display_name); box.focus(); }
+        });
+        document.getElementById('bfLinkCart').addEventListener('click', function () {
+            addToCart(enc(bp.id));
+            openCart();
+        });
+        window.bfLinkedCardId = cardId;
+        renderCraft();
+        /* the page can render the bench again as its data settles: scroll once that is done */
+        setTimeout(function () {
+            var card = document.getElementById('craft-' + cardId);
+            if (card) card.scrollIntoView({ block: 'center' });
+            else if (view) view.scrollIntoView({ block: 'start' });
+        }, 400);
     }
     window.addEventListener('load', function () { setTimeout(handleBfHash, 0); });
     window.addEventListener('hashchange', handleBfHash);
