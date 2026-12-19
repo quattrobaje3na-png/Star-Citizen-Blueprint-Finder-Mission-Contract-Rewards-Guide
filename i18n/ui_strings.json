@@ -834,6 +834,42 @@
       "fr": "La session a refusé les commandes. Seuls les membres d'une session peuvent ajouter des commandes : rejoignez-la d'abord dans l'onglet Crew.",
       "ja": "セッションが注文を拒否しました。注文を追加できるのはセッションのメンバーだけです。先に Crew タブで参加してください。",
       "zh": "会话拒绝了这些订单。只有会话成员才能添加订单：请先在 Crew 标签页中加入。"
+    },
+    "ATTACHMENTS": {
+      "de": "AUFSÄTZE",
+      "fr": "ACCESSOIRES",
+      "ja": "アタッチメント",
+      "zh": "配件"
+    },
+    "TOOLS & REFILLS": {
+      "de": "WERKZEUGE & NACHFÜLLUNGEN",
+      "fr": "OUTILS ET RECHARGES",
+      "ja": "ツールと補充品",
+      "zh": "工具与补充品"
+    },
+    "MISSION ITEMS": {
+      "de": "MISSIONSGEGENSTÄNDE",
+      "fr": "OBJETS DE MISSION",
+      "ja": "ミッションアイテム",
+      "zh": "任务物品"
+    },
+    "Attachment": {
+      "de": "Aufsatz",
+      "fr": "Accessoire",
+      "ja": "アタッチメント",
+      "zh": "配件"
+    },
+    "Tool or Refill": {
+      "de": "Werkzeug oder Nachfüllung",
+      "fr": "Outil ou recharge",
+      "ja": "ツール・補充品",
+      "zh": "工具或补充品"
+    },
+    "Mission Item": {
+      "de": "Missionsgegenstand",
+      "fr": "Objet de mission",
+      "ja": "ミッションアイテム",
+      "zh": "任务物品"
     }
   },
   "patterns": [
@@ -1418,6 +1454,14 @@
       "fr": "$1 ajoutée(s), puis la session a refusé le reste. Seuls les membres d'une session peuvent ajouter des commandes : rejoignez-la d'abord dans l'onglet Crew.",
       "ja": "$1 件を追加した後、セッションが残りを拒否しました。注文を追加できるのはセッションのメンバーだけです。先に Crew タブで参加してください。",
       "zh": "已添加 $1 个，之后会话拒绝了其余订单。只有会话成员才能添加订单：请先在 Crew 标签页中加入。"
+    },
+    {
+      "_comment": "Finder status line since 5.0 (three extra tabs), all-numeric captures.",
+      "regex": "^Loaded (\\d+) weapons, (\\d+) ammo, (\\d+) armor sets, (\\d+) flight suits, (\\d+) ship weapons, (\\d+) components, (\\d+) attachments, (\\d+) tools and refills, (\\d+) mission items\\.$",
+      "de": "Geladen: $1 Waffen, $2 Munitionstypen, $3 Rüstungssets, $4 Fluganzüge, $5 Schiffswaffen, $6 Komponenten, $7 Aufsätze, $8 Werkzeuge und Nachfüllungen, $9 Missionsgegenstände.",
+      "fr": "Chargé : $1 armes, $2 munitions, $3 sets d'armure, $4 combinaisons de vol, $5 armes de vaisseau, $6 composants, $7 accessoires, $8 outils et recharges, $9 objets de mission.",
+      "ja": "読み込み完了：武器 $1、弾薬 $2、アーマーセット $3、フライトスーツ $4、シップウェポン $5、コンポーネント $6、アタッチメント $7、ツールと補充品 $8、ミッションアイテム $9。",
+      "zh": "已加载：武器 $1 件、弹药 $2 种、护甲套装 $3 套、飞行服 $4 套、飞船武器 $5 件、部件 $6 个、配件 $7 个、工具与补充品 $8 个、任务物品 $9 个。"
     }
   ],
   "never_translate": [

@@ -333,6 +333,8 @@
             border-left: 4px solid var(--armor-color);
         }
         .blueprint-card.missionitem { border-left: 4px solid var(--gold); }
+        .blueprint-card.attachment { border-left: 4px solid var(--weapon-color); }
+        .blueprint-card.utility { border-left: 4px solid var(--component-color); }
         .armor-set-box {
             background: rgba(167,139,250,0.04);
             border-color: rgba(167,139,250,0.3);
@@ -2113,6 +2115,9 @@
                 <div class="tab"        onclick="switchTab('components', this)">SHIP COMPONENTS</div>
                 <div class="tab"        onclick="switchTab('flightsuits', this)">FLIGHT SUITS</div>
                 <div class="tab"        onclick="switchTab('shipweapons', this)">SHIP WEAPONS</div>
+                <div class="tab"        onclick="switchTab('attachments', this)">ATTACHMENTS</div>
+                <div class="tab"        onclick="switchTab('utility', this)">TOOLS &amp; REFILLS</div>
+                <div class="tab"        onclick="switchTab('missionitems', this)">MISSION ITEMS</div>
             </div>
 
             <div class="system-filters">
@@ -2216,6 +2221,8 @@
                     <div class="tab"        onclick="switchCraftTab('shipcomponent', this)">SHIP COMPONENTS</div>
                     <div class="tab"        onclick="switchCraftTab('flightsuit', this)">FLIGHT SUITS</div>
                     <div class="tab"        onclick="switchCraftTab('shipweapon', this)">SHIP WEAPONS</div>
+                    <div class="tab"        onclick="switchCraftTab('attachment', this)">ATTACHMENTS</div>
+                    <div class="tab"        onclick="switchCraftTab('utility', this)">TOOLS &amp; REFILLS</div>
                     <div class="tab"        onclick="switchCraftTab('other', this)">MISSION ITEMS</div>
                 </div>
             </div>
@@ -2280,6 +2287,9 @@
     <div id="componentsView" class="item-group" style="display:none;"></div>
     <div id="flightsuitsView" class="item-group" style="display:none;"></div>
     <div id="shipweaponsView" class="item-group" style="display:none;"></div>
+    <div id="attachmentsView" class="item-group" style="display:none;"></div>
+    <div id="utilityView" class="item-group" style="display:none;"></div>
+    <div id="missionitemsView" class="item-group" style="display:none;"></div>
 
 </div>
 
@@ -2289,6 +2299,12 @@
     let armorSets   = {};
     let ammoList    = [];
     let shipComponentsList = [];
+    const EXTRA_KINDS = [
+        { type: 'attachment',  tab: 'attachments',  view: 'attachmentsView',  prefix: 'attachment::', label: 'Attachment',     css: 'attachment',  list: [] },
+        { type: 'utility',     tab: 'utility',      view: 'utilityView',      prefix: 'utility::',    label: 'Tool or Refill', css: 'utility',     list: [] },
+        { type: 'missionitem', tab: 'missionitems', view: 'missionitemsView', prefix: 'mission::',    label: 'Mission Item',   css: 'missionitem', list: [] }
+    ];
+    function extraItems() { return EXTRA_KINDS.flatMap(k => k.list); }
 
     let bpTagByKey = {};      
     let bpKeyByTag = {};      
@@ -2348,7 +2364,7 @@
     loadCart();
     loadFavs();
         try {
-            const response = await fetch('blueprint_explorer_data.json?v=4.10.193.11644');
+            const response = await fetch('blueprint_explorer_data.json?v=5.0.205.33738-k2');
             if (!response.ok) throw new Error(`HTTP ${response.status}: File not found.`);
 
             const data = await response.json();
@@ -2390,6 +2406,7 @@
         armorSets   = {};
         ammoList    = [];
         shipComponentsList = [];
+        EXTRA_KINDS.forEach(k => { k.list = []; });
         bpTagByKey = {}; bpKeyByTag = {}; bpKeysByNorm = {};
 
         items.forEach(item => {
@@ -2406,6 +2423,10 @@
             } else if (type === 'shipcomponent') {
                 shipComponentsList.push(item);
                 indexBlueprint('component::' + name, item);
+            } else if (EXTRA_KINDS.some(k => k.type === type)) {
+                const k = EXTRA_KINDS.find(k => k.type === type);
+                k.list.push(item);
+                indexBlueprint(k.prefix + name, item);
             } else if (type === 'armor' || type === 'armour') {
                 let setName = item.armorSet;
 
@@ -2466,6 +2487,9 @@
         document.getElementById('componentsView').style.display = (view === 'components') ? 'grid' : 'none';
         document.getElementById('flightsuitsView').style.display = (view === 'flightsuits') ? 'grid' : 'none';
         document.getElementById('shipweaponsView').style.display = (view === 'shipweapons') ? 'grid' : 'none';
+        EXTRA_KINDS.forEach(k => {
+            document.getElementById(k.view).style.display = (view === k.tab) ? 'grid' : 'none';
+        });
     }
 
     function openModal(titleEnc, tagEnc, listEnc) {
@@ -2579,6 +2603,7 @@
         renderArmor();
         renderFlightSuits();
         renderShipWeapons();
+        EXTRA_KINDS.forEach(renderExtraKind);
         updateInventoryCounts();
 
         const wCount = weaponsList.filter(w => {
@@ -2621,7 +2646,9 @@
 
         const status = document.getElementById('statusIndicator');
         status.style.color = 'var(--success)';
-        status.textContent = `Loaded ${wCount} weapons, ${aCount} ammo, ${sCount} armor sets, ${fsCount} flight suits, ${swCount} ship weapons, ${cCount} components.`;
+        const xCount = k => k.list.filter(i => isOwnedBp(k.prefix + i.name) ? false : filterMissionsBySystem(i.missions).length > 0).length;
+        status.textContent = `Loaded ${wCount} weapons, ${aCount} ammo, ${sCount} armor sets, ${fsCount} flight suits, ${swCount} ship weapons, ${cCount} components, ` +
+            `${xCount(EXTRA_KINDS[0])} attachments, ${xCount(EXTRA_KINDS[1])} tools and refills, ${xCount(EXTRA_KINDS[2])} mission items.`;
 
         
         rebuildSearchTargetCache();
@@ -2700,6 +2727,28 @@
             const list    = missionListHTML('Obtained From:', filteredMissions);
             return `
                 <div class="blueprint-card shipcomponent search-target">
+                    <div class="card-header">
+                        <span class="card-name search-text">${c.name}</span>
+                        <span class="tag">${subtype}</span>
+                    </div>
+                    <div class="mission-scroll-area">${list}</div>
+                    ${expandBtn(enc(c.name), enc(subtype), enc(list))}
+                    ${ifBlockHTML(ifBpFromTag(c.blueprint), c.name)}
+                </div>`;
+        }).join('');
+    }
+
+    function renderExtraKind(k) {
+        const items = k.list.filter(c => {
+            if (isOwnedBp(k.prefix + c.name)) return false;
+            return filterMissionsBySystem(c.missions).length > 0;
+        });
+        document.getElementById(k.view).innerHTML = items.map(c => {
+            const filteredMissions = filterMissionsBySystem(c.missions);
+            const subtype = c.subtype || k.label;
+            const list    = missionListHTML('Obtained From:', filteredMissions);
+            return `
+                <div class="blueprint-card ${k.css} search-target">
                     <div class="card-header">
                         <span class="card-name search-text">${c.name}</span>
                         <span class="tag">${subtype}</span>
@@ -3051,6 +3100,7 @@
         });
         ammoList.forEach(a => add(`ammo::${a.name}`, a.name, 'Ammo'));
         shipComponentsList.forEach(c => add(`component::${c.name}`, c.name, 'Ship Component'));
+        EXTRA_KINDS.forEach(k => k.list.forEach(c => add(k.prefix + c.name, c.name, k.label)));
         Object.values(armorSets).forEach(set =>
             set.parts.forEach(p => add(`armor::${p}`, p, 'Armor'))
         );
@@ -3321,6 +3371,10 @@
             if (!c.name) return;
             searchIndex.push({ label: c.name, meta: c.subtype || 'Component', type: 'item', matchKey: c.name.toLowerCase() });
         });
+        EXTRA_KINDS.forEach(k => k.list.forEach(c => {
+            if (!c.name) return;
+            searchIndex.push({ label: c.name, meta: c.subtype || k.label, type: 'item', matchKey: c.name.toLowerCase() });
+        }));
 
         const setsSeen = new Set();
         Object.entries(armorSets).forEach(([setName, set]) => {
@@ -3334,7 +3388,7 @@
         });
 
         const factionsSeen = new Set();
-        const allItems = [...weaponsList, ...ammoList, ...shipComponentsList,
+        const allItems = [...weaponsList, ...ammoList, ...shipComponentsList, ...extraItems(),
             ...Object.values(armorSets).flatMap(s => s.parts.map(p => ({ missions: s.partsData[p] || [] })))];
         allItems.forEach(item => {
             (item.missions || []).forEach(m => {
@@ -3499,7 +3553,7 @@
             if (hit) {
                 const tabs = document.querySelectorAll('#craftTabs .tab');
                 const order = ['weapon', 'armor', 'ammo', 'shipcomponent',
-                               'flightsuit', 'shipweapon', 'other'];
+                               'flightsuit', 'shipweapon', 'attachment', 'utility', 'other'];
                 const i = order.indexOf(hit.kind);
                 if (i >= 0 && tabs[i] && !tabs[i].classList.contains('active')) tabs[i].click();
                 applySearchFilter(label);
@@ -3597,6 +3651,7 @@
         weaponsList.forEach(w        => add(`weapon::${w.name}`,    w.missions));
         ammoList.forEach(a           => add(`ammo::${a.name}`,      a.missions));
         shipComponentsList.forEach(c => add(`component::${c.name}`, c.missions));
+        EXTRA_KINDS.forEach(k => k.list.forEach(c => add(k.prefix + c.name, c.missions)));
         Object.entries(armorSets).forEach(([, set]) =>
             set.parts.forEach(p => add(`armor::${p}`, set.partsData[p]))
         );
@@ -3639,6 +3694,9 @@
         shipComponentsList.forEach(c => {
             if (c.missions?.length) addEntry(`component::${c.name}`, c.name, 'Ship Component', c.missions);
         });
+        EXTRA_KINDS.forEach(k => k.list.forEach(c => {
+            if (c.missions?.length) addEntry(k.prefix + c.name, c.name, k.label, c.missions);
+        }));
         Object.entries(armorSets).forEach(([, set]) =>
             set.parts.forEach(p => {
                 const pm = set.partsData[p] || [];
@@ -3866,6 +3924,7 @@
         weaponsList.forEach(w        => addFC(w.missions));
         ammoList.forEach(a           => addFC(a.missions));
         shipComponentsList.forEach(c => addFC(c.missions));
+        extraItems().forEach(c => addFC(c.missions));
         Object.values(armorSets).forEach(s => s.parts.forEach(p => addFC(s.partsData[p])));
         
         primaryContracts.forEach(pc => { if (allFactionMap[pc.key]) allFactionMap[pc.key].coversBps = pc.coversBps; });
@@ -4070,6 +4129,11 @@
         "Weapon_Spread":                   "Spread",
         "Weapon_Tractor_FullStrengthDist": "Tractor Full-Strength Range",
         "Weapon_Tractor_MaxDist":          "Tractor Max Range",
+        "Weapon_Tractor_Force":            "Tractor Force",
+        "Weapon_Tractor_MaxVolume":        "Tractor Max Volume",
+        "Weapon_HullScraping_Efficiency":  "Scraping Efficiency",
+        "Weapon_HullScraping_Radius":      "Scraping Radius",
+        "Weapon_HullScraping_Speed":       "Scraping Speed",
         "Armor_DamageMitigation":          "Mitigation",
         "Armor_TemperatureMax":            "Heat Resist",
         "Armor_TemperatureMin":            "Cold Resist",
@@ -4103,12 +4167,13 @@
     var CRAFT_KIND_CLASS = {
         weapon: 'weapon', shipweapon: 'weapon', ammo: 'ammo',
         shipcomponent: 'shipcomponent', armor: 'armor', flightsuit: 'armor',
-        other: 'missionitem'
+        attachment: 'attachment', utility: 'utility', other: 'missionitem'
     };
 
     var CRAFT_KIND_LABEL = {
         weapon: 'Weapon', armor: 'Armor', flightsuit: 'Flight Suit', ammo: 'Ammo',
-        shipweapon: 'Ship Weapon', shipcomponent: 'Ship Component', other: 'Mission Item'
+        shipweapon: 'Ship Weapon', shipcomponent: 'Ship Component',
+        attachment: 'Attachment', utility: 'Tool or Refill', other: 'Mission Item'
     };
 
     function pickBand(bands, q) {
@@ -4231,7 +4296,7 @@
         var view = document.getElementById('craftView');
         view.innerHTML = '<div class="craft-note">Loading the crafting database...</div>';
         try {
-            const response = await fetch('crafting_bench_data.json?v=4.10.200.58746-if1');
+            const response = await fetch('crafting_bench_data.json?v=5.0.205.33738-k2');
             if (!response.ok) throw new Error('HTTP ' + response.status + ': File not found.');
             const data = await response.json();
             if (!data.blueprints) throw new Error("Missing 'blueprints' array.");
@@ -5724,7 +5789,8 @@
         
 
         var VIEWS = ['weaponsView', 'armorView', 'ammoView', 'componentsView',
-                     'flightsuitsView', 'shipweaponsView'];
+                     'flightsuitsView', 'shipweaponsView', 'attachmentsView',
+                     'utilityView', 'missionitemsView'];
         if (craft) {
             blueprintViewsShown = VIEWS.filter(function (id) {
                 var n = document.getElementById(id);
