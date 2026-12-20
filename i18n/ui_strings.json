@@ -883,29 +883,29 @@
       "ja": "ギルド契約",
       "zh": "公会合同"
     },
-    "Guild Contracts Board": {
-      "de": "Gildenauftragsbrett",
-      "fr": "Tableau des contrats de guilde",
-      "ja": "ギルド契約ボード",
-      "zh": "公会合同公告板"
-    },
-    "Offered on a guild's contracts board in a guild hall, and listed in mobiGlas under Guild Contracts. The guild is shown on hover. [TARGET] and [LOCATION] are picked by the game when the contract is offered.": {
-      "de": "Wird am Auftragsbrett einer Gilde in einer Gildenhalle angeboten und in mobiGlas unter Gildenaufträge aufgeführt. Die Gilde wird beim Darüberfahren angezeigt. [TARGET] und [LOCATION] wählt das Spiel, wenn der Auftrag angeboten wird.",
-      "fr": "Proposé sur le tableau des contrats d'une guilde, dans une maison de guilde, et listé dans mobiGlas sous Contrats de guilde. La guilde s'affiche au survol. [TARGET] et [LOCATION] sont choisis par le jeu quand le contrat est proposé.",
-      "ja": "ギルドホールにあるギルドの契約ボードで提示され、mobiGlasのギルド契約に表示されます。ギルド名はカーソルを合わせると表示されます。[TARGET]と[LOCATION]は契約が提示されたときにゲームが決めます。",
-      "zh": "在公会大厅的公会合同公告板上提供，并在mobiGlas的公会合同中列出。将鼠标悬停可查看公会。[TARGET]和[LOCATION]由游戏在提供合同时决定。"
-    },
     "GUILD CONTRACTS ONLY": {
       "de": "NUR GILDENAUFTRÄGE",
       "fr": "CONTRATS DE GUILDE SEULEMENT",
       "ja": "ギルド契約のみ",
       "zh": "仅公会合同"
     },
-    "Show only contracts from the guild boards in guild halls": {
-      "de": "Nur Aufträge von den Gildenbrettern in Gildenhallen zeigen",
-      "fr": "Afficher uniquement les contrats des tableaux de guilde dans les maisons de guilde",
-      "ja": "ギルドホールのギルドボードの契約だけを表示",
-      "zh": "只显示公会大厅公会公告板上的合同"
+    "Career Contract Board": {
+      "de": "Karriere-Auftragsbrett",
+      "fr": "Tableau des contrats de carrière",
+      "ja": "キャリア契約ボード",
+      "zh": "职业合同公告板"
+    },
+    "Show only Guild Contracts from the Career Contract Boards in guild halls": {
+      "de": "Nur Gildenaufträge von den Karriere-Auftragsbrettern in Gildenhallen zeigen",
+      "fr": "Afficher uniquement les contrats de guilde des tableaux des contrats de carrière dans les maisons de guilde",
+      "ja": "ギルドホールのキャリア契約ボードにあるギルド契約だけを表示",
+      "zh": "只显示公会大厅职业合同公告板上的公会合同"
+    },
+    "Offered at a Career Contract Board in a guild hall. Most of these do not appear in mobiGlas, so go to the board. The guild is shown on hover. [TARGET] and [LOCATION] are picked by the game when the contract is offered.": {
+      "de": "Wird an einem Karriere-Auftragsbrett in einer Gildenhalle angeboten. Die meisten erscheinen nicht in mobiGlas, also geh zum Brett. Die Gilde wird beim Darüberfahren angezeigt. [TARGET] und [LOCATION] wählt das Spiel, wenn der Auftrag angeboten wird.",
+      "fr": "Proposé sur un tableau des contrats de carrière, dans une maison de guilde. La plupart n'apparaissent pas dans mobiGlas : rendez-vous au tableau. La guilde s'affiche au survol. [TARGET] et [LOCATION] sont choisis par le jeu quand le contrat est proposé.",
+      "ja": "ギルドホールのキャリア契約ボードで提示されます。ほとんどはmobiGlasに表示されないので、ボードへ行ってください。ギルド名はカーソルを合わせると表示されます。[TARGET]と[LOCATION]は契約が提示されたときにゲームが決めます。",
+      "zh": "在公会大厅的职业合同公告板上提供。大多数不会出现在mobiGlas中，请前往公告板。将鼠标悬停可查看公会。[TARGET]和[LOCATION]由游戏在提供合同时决定。"
     }
   },
   "patterns": [

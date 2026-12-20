@@ -2131,8 +2131,8 @@
                     <span class="mission-board-badge" style="margin-top:0;">Guild Contracts</span>
                 </div>
                 <div class="legend-text">
-                    <strong>Guild Contracts Board</strong>
-                    <span>Offered on a guild's contracts board in a guild hall, and listed in mobiGlas under Guild Contracts. The guild is shown on hover. [TARGET] and [LOCATION] are picked by the game when the contract is offered.</span>
+                    <strong>Career Contract Board</strong>
+                    <span>Offered at a Career Contract Board in a guild hall. Most of these do not appear in mobiGlas, so go to the board. The guild is shown on hover. [TARGET] and [LOCATION] are picked by the game when the contract is offered.</span>
                 </div>
             </div>
         </div>
@@ -2157,7 +2157,7 @@
                 <button class="system-filter-btn stanton active" onclick="toggleSystemFilter('stanton', this)">STANTON</button>
                 <button class="system-filter-btn pyro active" onclick="toggleSystemFilter('pyro', this)">PYRO</button>
                 <button class="system-filter-btn nyx active" onclick="toggleSystemFilter('nyx', this)">NYX</button>
-                <button class="system-filter-btn guild" id="guildOnlyBtn" aria-pressed="false" title="Show only contracts from the guild boards in guild halls" onclick="toggleGuildOnly(this)">GUILD CONTRACTS ONLY</button>
+                <button class="system-filter-btn guild" id="guildOnlyBtn" aria-pressed="false" title="Show only Guild Contracts from the Career Contract Boards in guild halls" onclick="toggleGuildOnly(this)">GUILD CONTRACTS ONLY</button>
             </div>
 
             <button class="inventory-btn" onclick="openInventory()">&#x2713; MY INVENTORY <span class="inv-count" id="invBtnCount">0</span></button>
@@ -2597,7 +2597,7 @@
         if (m.partialMinPct !== undefined) {
             partialBadge = `<span class="mission-partial-badge" title="This contract supports partial completion. Turn in ${m.partialMinPct}%+ of the objective to receive a reward.">PARTIAL ${m.partialMinPct}%+</span>`;
         }
-        const boardBadge = m.board ? `<span class="mission-board-badge" title="${m.board} contracts board">GUILD CONTRACTS</span>` : '';
+        const boardBadge = m.board ? `<span class="mission-board-badge" title="${m.board}, Career Contract Board">GUILD CONTRACTS</span>` : '';
 
         return `<li class="${liClass}${hasRep ? ' has-rep' : ''}" data-system="${system}">` +
                    `<div class="mission-meta">` +
