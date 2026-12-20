@@ -870,6 +870,30 @@
       "fr": "Objet de mission",
       "ja": "ミッションアイテム",
       "zh": "任务物品"
+    },
+    "GUILD CONTRACTS": {
+      "de": "GILDENAUFTRÄGE",
+      "fr": "CONTRATS DE GUILDE",
+      "ja": "ギルド契約",
+      "zh": "公会合同"
+    },
+    "Guild Contracts": {
+      "de": "Gildenaufträge",
+      "fr": "Contrats de guilde",
+      "ja": "ギルド契約",
+      "zh": "公会合同"
+    },
+    "Guild Contracts Board": {
+      "de": "Gildenauftragsbrett",
+      "fr": "Tableau des contrats de guilde",
+      "ja": "ギルド契約ボード",
+      "zh": "公会合同公告板"
+    },
+    "Offered on a guild's contracts board in a guild hall, and listed in mobiGlas under Guild Contracts. The guild is shown on hover. [TARGET] and [LOCATION] are picked by the game when the contract is offered.": {
+      "de": "Wird am Auftragsbrett einer Gilde in einer Gildenhalle angeboten und in mobiGlas unter Gildenaufträge aufgeführt. Die Gilde wird beim Darüberfahren angezeigt. [TARGET] und [LOCATION] wählt das Spiel, wenn der Auftrag angeboten wird.",
+      "fr": "Proposé sur le tableau des contrats d'une guilde, dans une maison de guilde, et listé dans mobiGlas sous Contrats de guilde. La guilde s'affiche au survol. [TARGET] et [LOCATION] sont choisis par le jeu quand le contrat est proposé.",
+      "ja": "ギルドホールにあるギルドの契約ボードで提示され、mobiGlasのギルド契約に表示されます。ギルド名はカーソルを合わせると表示されます。[TARGET]と[LOCATION]は契約が提示されたときにゲームが決めます。",
+      "zh": "在公会大厅的公会合同公告板上提供，并在mobiGlas的公会合同中列出。将鼠标悬停可查看公会。[TARGET]和[LOCATION]由游戏在提供合同时决定。"
     }
   },
   "patterns": [

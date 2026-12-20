@@ -1053,6 +1053,22 @@
         .mission-partial-line {
             margin-top: 3px;
         }
+        .mission-board-badge {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: var(--fs-2xs);
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+            background: rgba(0,229,160,0.10);
+            color: var(--accent);
+            border: 1px solid rgba(0,229,160,0.4);
+            cursor: default;
+            margin-top: 4px;
+        }
 
         /* ── Autocomplete Search ─────────────────────────────────────────── */
         .search-wrapper {
@@ -2103,6 +2119,15 @@
                     <span>This contract can be turned in incomplete. The % shown is the minimum you must deliver to still receive a reward.</span>
                 </div>
             </div>
+            <div class="legend-item">
+                <div class="legend-swatch">
+                    <span class="mission-board-badge" style="margin-top:0;">Guild Contracts</span>
+                </div>
+                <div class="legend-text">
+                    <strong>Guild Contracts Board</strong>
+                    <span>Offered on a guild's contracts board in a guild hall, and listed in mobiGlas under Guild Contracts. The guild is shown on hover. [TARGET] and [LOCATION] are picked by the game when the contract is offered.</span>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -2364,7 +2389,7 @@
     loadCart();
     loadFavs();
         try {
-            const response = await fetch('blueprint_explorer_data.json?v=5.0.205.33738-k2');
+            const response = await fetch('blueprint_explorer_data.json?v=5.0.205.33738-k3');
             if (!response.ok) throw new Error(`HTTP ${response.status}: File not found.`);
 
             const data = await response.json();
@@ -2555,6 +2580,7 @@
         if (m.partialMinPct !== undefined) {
             partialBadge = `<span class="mission-partial-badge" title="This contract supports partial completion. Turn in ${m.partialMinPct}%+ of the objective to receive a reward.">PARTIAL ${m.partialMinPct}%+</span>`;
         }
+        const boardBadge = m.board ? `<span class="mission-board-badge" title="${m.board} contracts board">GUILD CONTRACTS</span>` : '';
 
         return `<li class="${liClass}${hasRep ? ' has-rep' : ''}" data-system="${system}">` +
                    `<div class="mission-meta">` +
@@ -2570,6 +2596,7 @@
                    `</div>` +
                    `<div class="mission-title-text">${m.title}</div>` +
                    (partialBadge ? `<div class="mission-partial-line">${partialBadge}</div>` : '') +
+                   (boardBadge ? `<div class="mission-partial-line">${boardBadge}</div>` : '') +
                `</li>`;
     }
 
@@ -3408,6 +3435,7 @@
         });
 
         searchIndex.unshift({ label: 'Partial Completion', meta: 'Filter', type: 'filter', matchKey: 'partial completion' });
+        searchIndex.unshift({ label: 'Guild Contracts', meta: 'Filter', type: 'filter', matchKey: 'guild contracts' });
     }
 
     function highlightMatch(text, query) {
@@ -3510,7 +3538,8 @@
                 name: nameEl ? nameEl.textContent.toLowerCase() : '',
                 tag: tagEl ? tagEl.textContent.toLowerCase() : '',
                 factions,
-                hasPartial: el.querySelector('.mission-partial-badge') !== null
+                hasPartial: el.querySelector('.mission-partial-badge') !== null,
+                hasBoard: el.querySelector('.mission-board-badge') !== null
             };
         });
     }
@@ -3526,12 +3555,15 @@
         }
 
         const isPartialSearch = q === 'partial' || q === 'partial completion' || q === 'partial complete';
+        const isBoardSearch = q === 'guild contracts' || q === 'guild contract' || q === 'guild board';
 
         
         searchTargetCache.forEach(entry => {
             let match;
             if (isPartialSearch) {
                 match = entry.hasPartial;
+            } else if (isBoardSearch) {
+                match = entry.hasBoard;
             } else {
                 match = entry.name.includes(q) || entry.tag.includes(q) || entry.factions.some(f => f.includes(q));
             }
@@ -4296,7 +4328,7 @@
         var view = document.getElementById('craftView');
         view.innerHTML = '<div class="craft-note">Loading the crafting database...</div>';
         try {
-            const response = await fetch('crafting_bench_data.json?v=5.0.205.33738-k2');
+            const response = await fetch('crafting_bench_data.json?v=5.0.205.33738-k3');
             if (!response.ok) throw new Error('HTTP ' + response.status + ': File not found.');
             const data = await response.json();
             if (!data.blueprints) throw new Error("Missing 'blueprints' array.");
