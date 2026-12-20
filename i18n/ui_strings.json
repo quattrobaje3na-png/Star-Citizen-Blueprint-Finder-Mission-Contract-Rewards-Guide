@@ -894,6 +894,18 @@
       "fr": "Proposé sur le tableau des contrats d'une guilde, dans une maison de guilde, et listé dans mobiGlas sous Contrats de guilde. La guilde s'affiche au survol. [TARGET] et [LOCATION] sont choisis par le jeu quand le contrat est proposé.",
       "ja": "ギルドホールにあるギルドの契約ボードで提示され、mobiGlasのギルド契約に表示されます。ギルド名はカーソルを合わせると表示されます。[TARGET]と[LOCATION]は契約が提示されたときにゲームが決めます。",
       "zh": "在公会大厅的公会合同公告板上提供，并在mobiGlas的公会合同中列出。将鼠标悬停可查看公会。[TARGET]和[LOCATION]由游戏在提供合同时决定。"
+    },
+    "GUILD CONTRACTS ONLY": {
+      "de": "NUR GILDENAUFTRÄGE",
+      "fr": "CONTRATS DE GUILDE SEULEMENT",
+      "ja": "ギルド契約のみ",
+      "zh": "仅公会合同"
+    },
+    "Show only contracts from the guild boards in guild halls": {
+      "de": "Nur Aufträge von den Gildenbrettern in Gildenhallen zeigen",
+      "fr": "Afficher uniquement les contrats des tableaux de guilde dans les maisons de guilde",
+      "ja": "ギルドホールのギルドボードの契約だけを表示",
+      "zh": "只显示公会大厅公会公告板上的合同"
     }
   },
   "patterns": [

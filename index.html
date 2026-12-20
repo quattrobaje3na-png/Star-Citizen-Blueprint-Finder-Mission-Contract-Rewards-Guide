@@ -300,6 +300,13 @@
             background: rgba(167,139,250,0.15);
             border-color: var(--nyx-color);
         }
+        .system-filter-btn.guild {
+            color: var(--accent);
+        }
+        .system-filter-btn.guild.active {
+            background: rgba(0,229,160,0.15);
+            border-color: var(--accent);
+        }
 
         /* ── Cards ──────────────────────────────────────────────────────── */
         .blueprint-card,
@@ -2150,6 +2157,7 @@
                 <button class="system-filter-btn stanton active" onclick="toggleSystemFilter('stanton', this)">STANTON</button>
                 <button class="system-filter-btn pyro active" onclick="toggleSystemFilter('pyro', this)">PYRO</button>
                 <button class="system-filter-btn nyx active" onclick="toggleSystemFilter('nyx', this)">NYX</button>
+                <button class="system-filter-btn guild" id="guildOnlyBtn" aria-pressed="false" title="Show only contracts from the guild boards in guild halls" onclick="toggleGuildOnly(this)">GUILD CONTRACTS ONLY</button>
             </div>
 
             <button class="inventory-btn" onclick="openInventory()">&#x2713; MY INVENTORY <span class="inv-count" id="invBtnCount">0</span></button>
@@ -2416,9 +2424,18 @@
         render(); 
     }
 
+    let guildOnly = false;
+    function toggleGuildOnly(btn) {
+        guildOnly = !guildOnly;
+        btn.classList.toggle('active', guildOnly);
+        btn.setAttribute('aria-pressed', guildOnly ? 'true' : 'false');
+        render();
+    }
+
     function filterMissionsBySystem(missions) {
         if (activeSystemFilters.size === 0) return []; 
         return missions.filter(m => {
+            if (guildOnly ? !m.board : false) return false;
             const system = (m.system || '').toLowerCase();
             
             if (system === 'unknown' || system === '') return true;
