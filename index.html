@@ -1646,6 +1646,11 @@
             text-decoration: none;
         }
         a.wb-link:hover { background: rgba(0,229,160,0.12); }
+        .share-btn { min-height: 44px; margin-top: 10px; padding: 8px 16px; background: transparent; border: 1px solid var(--accent);
+                     border-radius: 4px; color: var(--accent); font-family: var(--ui); font-size: 1rem; font-weight: 600; cursor: pointer; }
+        .blueprint-card > .share-btn, .armor-set-box > .share-btn { width: 100%; flex-shrink: 0; }
+        .share-btn:hover { background: rgba(0,229,160,0.12); }
+        .share-btn:focus-visible { outline: 2px solid var(--theme); outline-offset: 2px; }
         .cart-modal {
             display: none;
             position: fixed;
@@ -2397,7 +2402,7 @@
     loadCart();
     loadFavs();
         try {
-            const response = await fetch('blueprint_explorer_data.json?v=5.0.205.33738-k3');
+            const response = await fetch('blueprint_explorer_data.json?v=5.0.205.33738-k4');
             if (!response.ok) throw new Error(`HTTP ${response.status}: File not found.`);
 
             const data = await response.json();
@@ -2517,6 +2522,7 @@
 
         computeContractPools();
         buildSearchIndex();
+        buildShareIndex(items);
         render();
     }
 
@@ -2626,6 +2632,143 @@
         return `<div class="expand-btn" onclick="openModal('${titleEnc}','${tagEnc}','${listEnc}')">&#x2922; Show full list</div>`;
     }
 
+    /* Sharing (2026-12-28): one button per blueprint. share_card.js holds the window and the
+       picture, and loads on the first press. A key is type::name, or set::name for an armor set. */
+    function shareBtnHTML(key) {
+        if (!key) return '';
+        return '<button type="button" class="share-btn" data-share="' + enc(key) + '" aria-label="' +
+            ifEsc('Share the ' + key.slice(key.indexOf('::') + 2) + ' blueprint') + '">Share</button>';
+    }
+    function shareItem(key) {
+        var name = key.slice(key.indexOf('::') + 2), kind = key.slice(0, key.indexOf('::'));
+        if (kind === 'set') {
+            var s = armorSets[name];
+            return s ? { name: name + ' Set', set: true, kind: 'Armor set, ' + s.parts.length + (s.parts.length === 1 ? ' piece' : ' pieces'),
+                         parts: s.parts, missions: s.missions, materials: [] } : null;
+        }
+        if (kind === 'armor') {
+            var home = Object.keys(armorSets).filter(function (n) { return armorSets[n].parts.indexOf(name) >= 0; })[0];
+            return home ? { name: name, kind: 'Armor', parts: [name], missions: armorSets[home].partsData[name],
+                            materials: shareMats[name] || [] } : null;
+        }
+        var it = weaponsList.concat(ammoList, shipComponentsList, extraItems())
+            .filter(function (x) { return x.name === name; })[0];
+        if (!it) return null;
+        var label = { weapon: it.craftKind === 'shipweapon' ? 'Ship weapon' : 'Weapon', ammo: 'Magazine', component: 'Ship component',
+                      attachment: 'Weapon attachment', utility: 'Tool or refill', mission: 'Mission item' }[kind] || '';
+        var sub = String(it.subtype || '').replace(/^size(\d+)$/, 'size $1');
+        return { name: name, kind: label + (sub ? ', ' + sub : ''), parts: [name], missions: it.missions || [], materials: it.materials || [] };
+    }
+    var shareMats = {}, shareSlugs = {};
+    function shareSlug(key) {
+        return normBpName(key.slice(key.indexOf('::') + 2)).replace(/ /g, '-') + (key.indexOf('set::') === 0 ? '-set' : '');
+    }
+    function buildShareIndex(items) {
+        shareMats = {}; shareSlugs = {};
+        items.forEach(function (x) { shareMats[x.name] = x.materials || []; });
+        Object.keys(bpTagByKey).concat(Object.keys(armorSets).map(function (s) { return 'set::' + s; })).forEach(function (k) {
+            var s = shareSlug(k), had = shareSlugs[s];
+            if (!had) { shareSlugs[s] = k; return; }
+            var a = shareItem(had), b = shareItem(k);
+            if (a && b && !a.missions.length && b.missions.length) shareSlugs[s] = k;
+        });
+    }
+    /* One row per contract: the systems joined, the lowest rank kept, easiest first. */
+    function shareContracts(missions) {
+        var by = {};
+        missions.forEach(function (m) {
+            var t = String(m.title).replace(/ at \[LOCATION\]/g, '').replace(/\[LOCATION\]/g, 'A Location').replace(/\[CARGO\]/g, 'Cargo');
+            var k = t + '|' + (m.faction || ''), rep = m.minRep || 0;
+            var g = by[k] || (by[k] = { title: t, faction: m.faction || '', systems: [], rep: rep, rank: m.repStanding || '',
+                                        lawful: m.lawful === true || String(m.lawful).toLowerCase() === 'true' });
+            (m.systems && m.systems.length ? m.systems : [m.system]).forEach(function (s) {
+                if (/^(stanton|pyro|nyx)$/i.test(s || '') && g.systems.indexOf(s) < 0) g.systems.push(s);
+            });
+            if (rep < g.rep) { g.rep = rep; g.rank = m.repStanding || ''; }
+        });
+        return Object.keys(by).map(function (k) {
+            var g = by[k];
+            g.systems.sort();
+            if (!g.rep) g.rank = '';
+            return g;
+        }).sort(function (a, b) { return (b.lawful - a.lawful) || (a.rep - b.rep) || a.title.localeCompare(b.title); });
+    }
+    function shareRecord(key) {
+        var it = shareItem(key);
+        if (!it) return null;
+        return { slug: shareSlug(key), name: it.name, set: !!it.set, kind: it.kind, parts: it.parts, contracts: shareContracts(it.missions),
+                 mats: it.materials.reduce(function (out, m) {
+                     var had = out.filter(function (o) { return o.name === m.resource; })[0];
+                     if (had) had.n += m.quantity; else out.push({ name: m.resource, n: m.quantity });
+                     return out;
+                 }, []) };
+    }
+    var shareLoading = null;
+    function loadShareCard() {
+        if (window.BFShare) return Promise.resolve();
+        if (!shareLoading) {
+            shareLoading = new Promise(function (ok, no) {
+                var s = document.createElement('script');
+                s.src = (/\/(de|fr|ja|zh)\/[^\/]*$/.test(location.pathname) ? '../' : '') + 'share_card.js?v=20261228';
+                s.onload = ok;
+                s.onerror = function () { shareLoading = null; no(); };
+                document.head.appendChild(s);
+            });
+        }
+        return shareLoading;
+    }
+    document.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('[data-share]') : null;
+        if (!b) return;
+        var rec = shareRecord(dec(b.getAttribute('data-share')));
+        if (!rec) return;
+        b.textContent = 'Opening...';
+        loadShareCard().then(function () { return BFShare.open(rec); }).then(function () { b.textContent = 'Share'; },
+                             function () { b.textContent = 'Could not load. Try again'; });
+    });
+    /* #bp/<name>, sent by the page for ?bp=<name>: show that blueprint in the list. */
+    function openBpLink(slug) {
+        var key = shareSlugs[String(slug).toLowerCase()], old = document.getElementById('bfSharedNote');
+        if (old) old.parentNode.removeChild(old);
+        var modeTab = document.getElementById('modeTabBlueprints');
+        if (modeTab && !modeTab.classList.contains('active')) switchMode('blueprints', modeTab);
+        var rec = key ? shareRecord(key) : null, input = document.getElementById('searchInput');
+        var note = document.createElement('div');
+        note.id = 'bfSharedNote';
+        note.className = 'craft-note bf-link-note';
+        if (!rec) {
+            note.textContent = 'That blueprint is not in the list. Its name may have changed, so try the search box.';
+        } else {
+            var kind = key.slice(0, key.indexOf('::')), item = shareItem(key);
+            var home = kind === 'armor' ? Object.keys(armorSets).filter(function (n) { return armorSets[n].parts.indexOf(rec.name) >= 0; })[0]
+                                        : key.slice(key.indexOf('::') + 2);
+            var view = { weapon: /^Ship/.test(item.kind) ? 'shipweapons' : 'weapons', ammo: 'ammo', component: 'components', armor: 'armor',
+                         set: 'armor', attachment: 'attachments', utility: 'utility', mission: 'missionitems' }[kind];
+            var tab = document.querySelector('.tab[onclick*="switchTab(\'' + view + '\'"]');
+            if (tab) switchTab(view, tab);
+            input.value = home;
+            document.getElementById('searchClearBtn').style.display = 'block';
+            applySearchFilter(home);
+            var box = document.getElementById(view + 'View');
+            var seen = box ? Array.prototype.some.call(box.children, function (c) { return c.style.display !== 'none'; }) : false;
+            var n = rec.contracts.length;
+            note.innerHTML = '<b>' + ifEsc(rec.name) + '</b>: ' +
+                (n ? (n === 1 ? '1 contract gives' : n + ' contracts give') + ' this blueprint. ' : 'no contract we list gives this blueprint yet. ') +
+                (n && !seen ? 'It is hidden below by your owned blueprints or system filters. ' : '') +
+                '<div class="cart-tools" style="margin-top:8px;"><button type="button" class="share-btn" data-share="' + enc(key) + '">Share</button> ' +
+                '<button type="button" class="cart-act" id="bfSharedAll">Show All Blueprints</button></div>';
+        }
+        var first = document.getElementById('weaponsView');
+        first.parentNode.insertBefore(note, first);
+        var all = document.getElementById('bfSharedAll');
+        if (all) all.onclick = function () { note.parentNode.removeChild(note); clearSearch(); };
+        note.scrollIntoView({ block: 'start' });
+    }
+    function whenBlueprints(cb) {
+        var tries = 0;
+        (function go() { if (Object.keys(shareSlugs).length) cb(); else if (++tries < 150) setTimeout(go, 100); })();
+    }
+
     function unownedArmorParts(set) {
         return set.parts.filter(p => !isOwnedBp('armor::' + p));
     }
@@ -2728,6 +2871,7 @@
                     </div>
                     <div class="mission-scroll-area">${list}</div>
                     ${expandBtn(enc(w.name), enc(subtype), enc(list))}
+                    ${shareBtnHTML('weapon::' + w.name)}
                     ${wbLinkHTML(String(w.blueprint || '').replace(/^BP_CRAFT_/, ''), null)}
                     ${ifBlockHTML(ifBpFromTag(w.blueprint), w.name)}
                 </div>`;
@@ -2753,6 +2897,7 @@
                     </div>
                     <div class="mission-scroll-area">${list}</div>
                     ${expandBtn(enc(a.name), enc(subtype), enc(list))}
+                    ${shareBtnHTML('ammo::' + a.name)}
                     ${ifBlockHTML(ifBpFromTag(a.blueprint), a.name)}
                 </div>`;
         }).join('');
@@ -2777,6 +2922,7 @@
                     </div>
                     <div class="mission-scroll-area">${list}</div>
                     ${expandBtn(enc(c.name), enc(subtype), enc(list))}
+                    ${shareBtnHTML('component::' + c.name)}
                     ${ifBlockHTML(ifBpFromTag(c.blueprint), c.name)}
                 </div>`;
         }).join('');
@@ -2799,6 +2945,7 @@
                     </div>
                     <div class="mission-scroll-area">${list}</div>
                     ${expandBtn(enc(c.name), enc(subtype), enc(list))}
+                    ${shareBtnHTML(k.prefix + c.name)}
                     ${ifBlockHTML(ifBpFromTag(c.blueprint), c.name)}
                 </div>`;
         }).join('');
@@ -2924,6 +3071,7 @@
                         ${defaultContainerHTML}
                         ${specificContainersHTML}
                     </div>
+                    ${shareBtnHTML('set::' + setName)}
                 </div>`;
         }).join('');
     }
@@ -2955,6 +3103,7 @@
                     </div>
                     <div class="mission-scroll-area">${list}</div>
                     ${expandBtn(enc(w.name), enc(subtype), enc(list))}
+                    ${shareBtnHTML('weapon::' + w.name)}
                     ${ifBlockHTML(ifBpFromTag(w.blueprint), w.name)}
                 </div>`;
         }).join('');
@@ -3128,6 +3277,7 @@
                         ${defaultContainerHTML}
                         ${specificContainersHTML}
                     </div>
+                    ${shareBtnHTML('set::' + setName)}
                 </div>`;
         }).join('');
     }
@@ -4345,7 +4495,7 @@
         var view = document.getElementById('craftView');
         view.innerHTML = '<div class="craft-note">Loading the crafting database...</div>';
         try {
-            const response = await fetch('crafting_bench_data.json?v=5.0.205.33738-k3');
+            const response = await fetch('crafting_bench_data.json?v=5.0.205.33738-k4');
             if (!response.ok) throw new Error('HTTP ' + response.status + ': File not found.');
             const data = await response.json();
             if (!data.blueprints) throw new Error("Missing 'blueprints' array.");
@@ -4526,6 +4676,7 @@
                      '<button type="button" class="craft-add-btn' + (craftCart[bp.id] ? ' in-cart' : '') +
                        '" onclick="addToCart(\'' + enc(bp.id) + '\')">' + (craftCart[bp.id] ? 'In cart (' + craftCart[bp.id] + ')' : 'Add to cart') +
                      '</button>' +
+                     shareBtnHTML(bpKeyByTag['BP_CRAFT_' + bp.id] || '') +
                      (bp.kind === 'weapon' ? wbLinkHTML(bp.id, qf) : '') +
                      (bp.ifid ? ifBlockHTML('bp:' + bp.id, bp.display_name) : '') +
                      '<button type="button" class="craft-tune-btn" onclick="toggleCraftTune(\'' +
@@ -5563,9 +5714,10 @@
     }
     function handleBfHash() {
         var raw = (location.hash || '').replace(/^#/, '');
-        var m = raw.match(/^(mat|cart|have|craft)\/(.+)$/);
+        var m = raw.match(/^(mat|cart|have|craft|bp)\/(.+)$/);
         if (!m) return;
         try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+        if (m[1] === 'bp') { whenBlueprints(function () { openBpLink(decodeURIComponent(m[2])); }); return; }
         showCraftMode();
         whenCraftData(function () {
             if (m[1] === 'craft') {
