@@ -343,7 +343,7 @@ window.CSG_FLEET_BRAND={"logo":"data:image/webp;base64,UklGRngwAABXRUJQVlA4WAoAA
       (ROUTES.items[p]||[]).forEach(function(i){
         var v=ROUTES.ways[i],k=v.o+'|'+v.t+'|'+v.g,o=by[k];
         if(!o){
-          o=by[k]={t:v.t,org:v.o,bad:!!v.u,rank:v.k,rep:v.g,pool:v.n,p:0,hits:0,guild:v.x,once:v.once,tag:v.tag,after:v.a,sys:v.s,dif:v.d,
+          o=by[k]={t:v.t,org:v.o,bad:!!v.u,rank:v.k,rep:v.g,pool:v.n,p:0,hits:0,guild:v.x,once:v.once,tag:v.tag,after:v.a,sys:v.s,dif:v.d,hall:v.b,
             easy:v.w?ROUTES.ways[v.w[0]]:null,few:v.w?ROUTES.ways[v.w[1]]:null};
           out.push(o);
         }
@@ -358,7 +358,7 @@ window.CSG_FLEET_BRAND={"logo":"data:image/webp;base64,UklGRngwAABXRUJQVlA4WAoAA
   function chance(r,o){
     return r.set?'About '+pct(o.p)+' a run for a piece of this set ('+o.hits+' of '+r.parts.length+' pieces)':pct(o.p)+' chance a run, '+(o.pool>1?'one of '+o.pool+' blueprints it can give':'the only blueprint it gives');
   }
-  function place(o){return [o.sys.length?o.sys.join(', '):'',o.dif?o.dif+' ship combat':''].filter(Boolean).join('. ');}
+  function place(o){return [o.sys.length?o.sys.join(', '):'',o.dif?o.dif+' ship combat':'',o.hall?'Pick it up at the '+o.hall+' contract board, not in mobiGlas':''].filter(Boolean).join('. ');}
   function gate(o){
     var g=Object.keys(o.guild).map(function(k){return num(o.guild[k])+' with the '+k;});
     return (o.rep?o.rank+', '+num(o.rep)+' reputation':(o.rank&&o.rank!=='Not Eligible'?o.rank+', open from the start':'No reputation needed'))+(g.length?', and '+list(g):'');
@@ -593,7 +593,7 @@ window.CSG_FLEET_BRAND={"logo":"data:image/webp;base64,UklGRngwAABXRUJQVlA4WAoAA
   window.BFShare={discord:discord,link:link,open:function(r){
     if(!dlg){build();}
     if(!ROUTES){
-      return fetch(BASE+'blueprint_routes.json?v=e2cbad2a00').then(function(q){if(!q.ok){throw new Error(q.status);}return q.json();}).then(function(d){ROUTES=d;return window.BFShare.open(r);});
+      return fetch(BASE+'blueprint_routes.json?v=0d5e99ae30').then(function(q){if(!q.ok){throw new Error(q.status);}return q.json();}).then(function(d){ROUTES=d;return window.BFShare.open(r);});
     }
     cur=r;pick=0;opt=options(r);
     var sel=dlg.querySelector('[data-pick]');

@@ -2402,7 +2402,7 @@
     loadCart();
     loadFavs();
         try {
-            const response = await fetch('blueprint_explorer_data.json?v=5.0.205.33738-k4');
+            const response = await fetch('blueprint_explorer_data.json?v=5.0.205.33738-k5');
             if (!response.ok) throw new Error(`HTTP ${response.status}: File not found.`);
 
             const data = await response.json();
@@ -2709,7 +2709,7 @@
         if (!shareLoading) {
             shareLoading = new Promise(function (ok, no) {
                 var s = document.createElement('script');
-                s.src = (/\/(de|fr|ja|zh)\/[^\/]*$/.test(location.pathname) ? '../' : '') + 'share_card.js?v=20261228';
+                s.src = (/\/(de|fr|ja|zh)\/[^\/]*$/.test(location.pathname) ? '../' : '') + 'share_card.js?v=20261228b';
                 s.onload = ok;
                 s.onerror = function () { shareLoading = null; no(); };
                 document.head.appendChild(s);
