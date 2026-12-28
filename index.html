@@ -2402,7 +2402,7 @@
     loadCart();
     loadFavs();
         try {
-            const response = await fetch('blueprint_explorer_data.json?v=5.0.205.33738-k5');
+            const response = await fetch('blueprint_explorer_data.json?v=5.0.205.33738-k6');
             if (!response.ok) throw new Error(`HTTP ${response.status}: File not found.`);
 
             const data = await response.json();
@@ -2699,7 +2699,8 @@
         return { slug: shareSlug(key), name: it.name, set: !!it.set, kind: it.kind, parts: it.parts, contracts: shareContracts(it.missions),
                  mats: it.materials.reduce(function (out, m) {
                      var had = out.filter(function (o) { return o.name === m.resource; })[0];
-                     if (had) had.n += m.quantity; else out.push({ name: m.resource, n: m.quantity });
+                     var or = (m.alternatives || []).map(function (a) { return ' or ' + a.quantity + ' ' + a.resource; }).join('');
+                     if (had) had.n += m.quantity; else out.push({ name: m.resource + or, n: m.quantity });
                      return out;
                  }, []) };
     }
@@ -2709,7 +2710,7 @@
         if (!shareLoading) {
             shareLoading = new Promise(function (ok, no) {
                 var s = document.createElement('script');
-                s.src = (/\/(de|fr|ja|zh)\/[^\/]*$/.test(location.pathname) ? '../' : '') + 'share_card.js?v=20261228b';
+                s.src = (/\/(de|fr|ja|zh)\/[^\/]*$/.test(location.pathname) ? '../' : '') + 'share_card.js?v=20261228c';
                 s.onload = ok;
                 s.onerror = function () { shareLoading = null; no(); };
                 document.head.appendChild(s);
@@ -4468,6 +4469,12 @@
     function unitLabel(ing) {
         return ing && ing.quantity_unit === 'items' ? ' ea' : ' SCU';
     }
+    // A few slots take one material OR another (Metamaterial Test #188). Totals use the first one.
+    function altText(ing) {
+        return (ing.alternatives || []).map(function (a) {
+            return 'or ' + a.quantity + unitLabel(a) + ' ' + a.material_name;
+        }).join(', ');
+    }
     function craftTimeText(sec) {
         if (!sec) return 'Instant';
         if (sec < 60) return sec + 's';
@@ -4495,7 +4502,7 @@
         var view = document.getElementById('craftView');
         view.innerHTML = '<div class="craft-note">Loading the crafting database...</div>';
         try {
-            const response = await fetch('crafting_bench_data.json?v=5.0.205.33738-k4');
+            const response = await fetch('crafting_bench_data.json?v=5.0.205.33738-k5');
             if (!response.ok) throw new Error('HTTP ' + response.status + ': File not found.');
             const data = await response.json();
             if (!data.blueprints) throw new Error("Missing 'blueprints' array.");
@@ -4623,7 +4630,8 @@
                            (ing.minQuality ? '<span class="minq-tag" title="This slot needs material of quality ' +
                              ing.minQuality + ' or better">Quality ' + ing.minQuality + '+</span>' : '') + '</span>' +
                          '<span class="mat-qty">' + ing.quantity + unitLabel(ing) + '</span>' +
-                       '</div>';
+                       '</div>' +
+                       (ing.alternatives ? '<div class="craft-note mat-alt">' + altText(ing) + '</div>' : '');
             }).join('');
 
             var grp  = craftGroupIndex[bp.id];
@@ -4676,7 +4684,7 @@
                      '<button type="button" class="craft-add-btn' + (craftCart[bp.id] ? ' in-cart' : '') +
                        '" onclick="addToCart(\'' + enc(bp.id) + '\')">' + (craftCart[bp.id] ? 'In cart (' + craftCart[bp.id] + ')' : 'Add to cart') +
                      '</button>' +
-                     shareBtnHTML(bpKeyByTag['BP_CRAFT_' + bp.id] || '') +
+                     shareBtnHTML(bpKeyByTag[bp.tag] || '') +
                      (bp.kind === 'weapon' ? wbLinkHTML(bp.id, qf) : '') +
                      (bp.ifid ? ifBlockHTML('bp:' + bp.id, bp.display_name) : '') +
                      '<button type="button" class="craft-tune-btn" onclick="toggleCraftTune(\'' +
@@ -5251,13 +5259,19 @@
         var lines = ids.map(function (id) {
             var bp = byId[id];
             var nm = bp ? bp.display_name : id;
+            var swap = bp ? Object.keys(bp.ingredients).filter(function (k) { return bp.ingredients[k].alternatives; })
+                .map(function (k) {
+                    var i = bp.ingredients[k];
+                    return '<div class="craft-note mat-alt">Each one takes ' + i.quantity + unitLabel(i) + ' ' + i.material_name +
+                           ' ' + altText(i) + '. The list below counts ' + i.material_name + '.</div>';
+                }).join('') : '';
             return '<div class="cart-line">' +
                      '<span class="cart-line-name">' + nm + '</span>' +
                      '<input type="number" class="cart-qty" min="1" max="999" value="' + craftCart[id] +
                        '" aria-label="How many to craft" oninput="setCartQty(\'' + enc(id) + '\', this.value)">' +
                      '<button type="button" class="cart-remove" title="Remove" ' +
                        'onclick="removeFromCart(\'' + enc(id) + '\')">&times;</button>' +
-                   '</div>';
+                   '</div>' + swap;
         }).join('');
 
         var datalist = '<datalist id="cartLocList">' +
@@ -5918,8 +5932,10 @@
         var seen = {};
         craftData.forEach(function (b) {
             for (var slot in b.ingredients) {
-                var n = b.ingredients[slot].material_name;
-                if (n) seen[n] = (seen[n] || 0) + 1;
+                [b.ingredients[slot]].concat(b.ingredients[slot].alternatives || []).forEach(function (i) {
+                    var n = i.material_name;
+                    if (n) seen[n] = (seen[n] || 0) + 1;
+                });
             }
         });
         Object.keys(seen).sort().forEach(function (n) {
@@ -5933,6 +5949,7 @@
     function usesMaterial(bp, name) {
         for (var slot in bp.ingredients) {
             if (bp.ingredients[slot].material_name === name) return true;
+            if ((bp.ingredients[slot].alternatives || []).some(function (a) { return a.material_name === name; })) return true;
         }
         return false;
     }
@@ -6091,7 +6108,7 @@
             var keys = [];
             s.slice(3).split(',').forEach(function (id) {
                 if (!id) return;
-                var k = HUDSync.keyForTag('BP_CRAFT_' + id);
+                var k = HUDSync.keyForTag('BP_CRAFT_' + id) || HUDSync.keyForTag(id);
                 if (k) keys.push(k);
             });
             return keys;
