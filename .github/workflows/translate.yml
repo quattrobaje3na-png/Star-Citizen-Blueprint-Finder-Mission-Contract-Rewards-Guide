@@ -78,6 +78,7 @@ jobs:
           cp crafting_bench_data.json _site/
           cp share_card.js _site/
           cp blueprint_routes.json _site/
+          cp lists.html _site/
           [ -f README.md ] && cp README.md _site/ || true
           # Linked from the README for the translation licences.
           [ -f THIRD-PARTY-NOTICES.md ] && cp THIRD-PARTY-NOTICES.md _site/ || true

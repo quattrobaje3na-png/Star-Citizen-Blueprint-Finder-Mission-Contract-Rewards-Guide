@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Blueprint Finder saved lists</title>
+</head>
+<body>
+<p>The Blueprint Finder has moved to <a href="https://citizen-starter-guide.com/star-citizen-blueprint-finder/">citizen-starter-guide.com</a>.</p>
+<script>
+/* The new page opens this one once, out of sight, to copy the lists a player saved here.
+   It answers that site only. It reads, and never changes or deletes anything. */
+(function () {
+  var SITE = 'https://citizen-starter-guide.com';
+  var KEYS = ['scBlueprintFinder.ownedBlueprints.v1', 'sc_craft_cart_v1', 'sc_craft_favs_v1',
+    'scBlueprintFinder.orgKey.v1', 'sc_craft_cart_prev_v1',
+    'scBlueprintFinder.craftLocalTs.v1', 'scBlueprintFinder.syncTs.v1'];
+  window.addEventListener('message', function (e) {
+    if (e.origin !== SITE || e.source !== window.parent) return;
+    if (!e.data || e.data.type !== 'csg-bp-lists?') return;
+    var lists = {};
+    KEYS.forEach(function (k) {
+      var v = null;
+      try { v = localStorage.getItem(k); } catch (err) {}
+      if (v !== null) lists[k] = v;
+    });
+    e.source.postMessage({ type: 'csg-bp-lists', lists: lists }, SITE);
+  });
+})();
+</script>
+</body>
+</html>
